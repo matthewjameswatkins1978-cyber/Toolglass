@@ -24,6 +24,9 @@ a publishing commitment. Existing rows retain their historical labels.
 | Toka | toka | Scout Note | DESK REVIEW / NOT TESTED | yes | Lucy | PUBLISHED | /radar/toka/ | 23 November 2026 |
 | Clavicula Turing | clavicula-turing | Scout Note | DESK REVIEW / NOT TESTED | yes | Lucy | PUBLISHED | /radar/clavicula-turing/ | 23 November 2026 |
 
+| Free as in Labour | free-as-in-labour | Perspective | DESK-RESEARCHED / PUBLISHED STUDIES | yes | Lucy | INTEGRATED | /articles/free-as-in-labour/ | 7 December 2026 |
+| Mark Tarver and the Art of Thinking Otherwise | mark-tarver-and-the-art-of-thinking-otherwise | Person Profile | SOURCE-CHECKED / NO INTERVIEW | yes | Lucy | INTEGRATED | /articles/mark-tarver-and-the-art-of-thinking-otherwise/ | 7 December 2026 |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.
