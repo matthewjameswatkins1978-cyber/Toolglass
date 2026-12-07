@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Terminal 03 | Toolglass</title>
 <style>
-  :root { color-scheme: light; --paper:#f4f2e9; --ink:#171b18; --blue:#213cab; --crt:#08160f; --green:#bcf8ba; --dim:#a1bdac; }
+  :root { color-scheme: light; --paper:#f4f2e9; --ink:#171b18; --blue:#213cab; --crt:#07120b; --green:#c4eec1; --dim:#aabea8; }
   *, *::before, *::after { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 system-ui,sans-serif; }
   .wrap { width:min(100% - 2rem, 63rem); margin:2.3rem auto 3rem; }
@@ -18,28 +18,47 @@
   .sleeve { margin:2.15rem 0 1.25rem; }
   h1 { font:normal clamp(2.6rem,8vw,5.2rem)/.95 Georgia,serif; letter-spacing:-.055em; margin:.2em 0; }
   .sleeve p { max-width:38ch; margin:.6rem 0 0; }
-  .terminal { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(1rem,4vw,3rem); padding:clamp(1.1rem,4vw,2.8rem); border:1px solid #253e2d; border-radius:.45rem; background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px),var(--crt); color:var(--green); box-shadow:inset 0 0 2.5rem #0008; font-family:ui-monospace,'Courier New',monospace; }
-  .terminal .label { color:var(--dim); margin:0 0 1rem; }
-  .terminal .label::before { content:'● '; color:#b9ff8c; }
-  #line { min-height:5.2em; margin:0; font-size:clamp(1rem,2.6vw,1.35rem); overflow-wrap:anywhere; }
+  .terminal {
+    position:relative; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    gap:clamp(1rem,4vw,2.7rem); margin:0; padding:clamp(1rem,4vw,2.4rem);
+    border:1px solid #292b27; border-radius:.26rem;
+    background:linear-gradient(145deg,#67645a,#3b3c35 68%,#33362f);
+    box-shadow:inset 0 1px #9e9988,0 .45rem 1.1rem #1a201b26;
+    color:var(--green); font-family:ui-monospace,'Courier New',monospace;
+  }
+  .terminal::before, .terminal::after { content:''; position:absolute; top:.43rem; width:.42rem; height:.42rem; background:linear-gradient(150deg,#9e9988 41%,#292c26 45% 55%,#817b6e 60%); border-radius:50%; }
+  .terminal::before { left:.5rem; } .terminal::after { right:.5rem; }
+  .monitor { min-width:0; min-height:15rem; display:flex; flex-direction:column; padding:clamp(.85rem,2.8vw,1.45rem); border:4px solid #292d24; border-radius:.75rem .65rem .82rem .65rem; background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 3px),radial-gradient(ellipse at 48% 38%,#172717,var(--crt) 78%); box-shadow:inset 0 0 2rem #000a,0 1px #838475; }
+  .terminal .label { color:var(--dim); margin:0; }
+  .monitor .label { display:flex; align-items:center; gap:.45rem; margin:0 0 1rem; }
+  .monitor .label::before { content:''; flex:none; width:.46rem; height:.46rem; border-radius:50%; background:#eeb768; box-shadow:0 0 .45rem #eeb76890; }
+  .terminal[data-busy="true"] .monitor .label::before { background:#f3de98; box-shadow:0 0 .65rem #e9cc70; }
+  #line { min-height:4.5em; margin:0; font-size:clamp(1rem,2.6vw,1.35rem); overflow-wrap:anywhere; text-shadow:0 0 .42rem #b2f0a22b; }
   #line::before { content:'> '; color:var(--dim); }
-  .instructions { color:var(--dim); max-width:30ch; font-size:.86rem; }
-  .board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.34rem; max-width:23rem; }
+  #line[data-printing="true"]::after { content:'▌'; color:#e9ffd9; }
+  .sr { position:absolute; width:1px; height:1px; margin:-1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
+  .mode { display:flex; align-items:center; gap:.4rem; margin-top:auto; padding-top:1rem; color:var(--dim); font-size:.73rem; letter-spacing:.045em; }
+  .mode input { margin:0; accent-color:#cfddba; }
+  .keys { min-width:0; padding-top:.15rem; }
+  .keys .label { margin-bottom:.5rem; color:#f0edde; }
+  .board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.36rem; max-width:21rem; }
   button { font:inherit; color:inherit; background:transparent; border:1px solid #63916e; cursor:pointer; }
-  button:hover:not([aria-disabled='true']) { background:#235036; }
+  button:hover:not([aria-disabled='true']) { background:#284530; }
   button:focus-visible, a:focus-visible { outline:2px solid #4b6fff; outline-offset:3px; }
-  .terminal button:focus-visible { outline-color:#f5ffe0; }
-  .cell { min-width:0; aspect-ratio:1; font-size:clamp(1.6rem,7vw,3.1rem); line-height:1; background:#0f2719; }
+  .terminal button:focus-visible, .terminal input:focus-visible { outline:2px solid #fff1a3; outline-offset:3px; }
+  .cell { position:relative; min-width:0; aspect-ratio:1; font-size:clamp(1.6rem,7vw,3.1rem); line-height:1; background:#142119; border-color:#859078; border-radius:2px; box-shadow:inset 0 -3px #0006; }
+  .cell::before { content:attr(data-key); color:#a8b39d; position:absolute; top:.22rem; left:.28rem; font-size:.63rem; }
   .cell[data-mark="O"] { color:#f8e29a; }
   .cell[data-win="true"] { background:#2a5135; }
   .cell[aria-disabled="true"] { cursor:default; }
-  .cell:not([data-mark])::after { content:'·'; color:#749583; }
-  .controls { min-height:2.6rem; margin-top:.9rem; display:flex; flex-wrap:wrap; gap:.45rem; align-items:start; }
-  .controls button { min-height:2.55rem; padding:.45rem .75rem; }
+  .cell:not([data-mark])::after { content:'·'; color:#96a78d; }
+  .controls { min-height:2.75rem; margin-top:.78rem; display:flex; flex-wrap:wrap; gap:.45rem; align-items:start; }
+  .controls button { min-height:2.75rem; padding:.45rem .75rem; background:#241e18; color:#f5e4af; border-color:#b3a782; }
+  .controls button:hover { background:#392f21; }
   [hidden] { display:none !important; }
   .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem; margin-top:1rem; padding-top:.65rem; border-top:1px solid; }
   .foot a { color:var(--blue); text-underline-offset:.2em; }
-  @media (max-width: 42rem) { .wrap { margin-top:1rem; } .terminal { grid-template-columns:1fr; } #line { min-height:3.1em; } }
+  @media (max-width:42rem) { .wrap { margin-top:1rem; } .terminal { grid-template-columns:1fr; } .monitor { min-height:10rem; } #line { min-height:3.7em; } }
 </style>
 </head>
 <body>
@@ -48,16 +67,18 @@
   <section class="sleeve" aria-labelledby="title">
     <span class="tag">FIG. 03 / FIELD NOTES</span>
     <h1 id="title">Terminal 03.</h1>
-    <p>We found it in the back of the archive. It was still running.</p>
+
   </section>
   <section class="terminal" aria-label="Noughts and crosses terminal">
-    <div>
-      <p class="label" id="signal">CARRIER DETECTED</p>
-      <p id="line" role="status" aria-live="polite" aria-atomic="true">Shall we play a game?</p>
-      <p class="instructions">Noughts and crosses. You are X. The terminal is O. Pick an empty square.</p>
+    <div class="monitor">
+      <p class="label" id="signal">LINE OPEN</p>
+      <p id="line" aria-hidden="true">SHALL WE PLAY A GAME?</p>
+      <p id="status" class="sr" role="status" aria-live="polite" aria-atomic="true">Shall we play a game?</p>
+      <label class="mode"><input type="checkbox" id="instant"> INSTANT PRINT</label>
       <noscript>This terminal needs JavaScript to play.</noscript>
     </div>
-    <div>
+    <div class="keys">
+      <p class="label">INPUT / 1–9 <span class="sr">Pick an empty square. You are X.</span></p>
       <div class="board" id="board" role="group" aria-label="Noughts and crosses board"></div>
       <div class="controls">
         <button type="button" id="again" hidden>PLAY AGAIN ↵</button>
@@ -66,7 +87,7 @@
       </div>
     </div>
   </section>
-  <footer class="foot"><span>TOOLGLASS / NO NETWORK REQUIRED</span><a id="exit" href="../glassary/">RETURN TO THE GLASSARY ↗</a></footer>
+  <footer class="foot"><span>TOOLGLASS / CONSOLE 03</span><a id="exit" href="../glassary/">RETURN TO THE GLASSARY ↗</a></footer>
 </main>
 
 <script id="terminal-core">
@@ -139,21 +160,54 @@ const Terminal03 = (() => {
   const key = 'toolglass.terminal03.v1';
   const byId = id => document.getElementById(id);
   const line = byId('line');
+  const status = byId('status');
+  const instant = byId('instant');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  instant.checked = motion.matches;
+  let printTimer;
+  let currentLine = '';
+
+  function print(message, redraw = false) {
+    if (message === currentLine && !redraw) return;
+    if (!redraw) status.textContent = message;
+    currentLine = message;
+    clearTimeout(printTimer);
+    const output = message.toUpperCase();
+    if (instant.checked || motion.matches) {
+      line.textContent = output;
+      line.dataset.printing = 'false';
+      return;
+    }
+    line.textContent = '';
+    line.dataset.printing = 'true';
+    let i = 0;
+    function advance() {
+      const mark = output[i++];
+      line.textContent += mark;
+      if (i < output.length) printTimer = setTimeout(advance, /[.!?]/.test(mark) ? 155 : 66);
+      else line.dataset.printing = 'false';
+    }
+    printTimer = setTimeout(advance, 190);
+  }
+
+  instant.addEventListener('change', () => print(currentLine, true));
+  motion.addEventListener?.('change', () => print(currentLine, true));
   const buttonAgain = byId('again');
   const yes = byId('yes');
   const no = byId('no');
   const replies = [
-    'That is one way to do it.',
-    'Input received. I have drawn no conclusions.',
-    'Interesting. The last visitor tried that too.',
-    'Your move. I have all night.',
-    'Would you like me to pretend to think longer?',
-    'Nothing to report. I am reporting it anyway.'
+    'INPUT ACCEPTED. THAT WAS NOT A RECOMMENDATION.',
+    'PROCEED. I AM KEEPING A RECORD.',
+    'THE LAST OPERATOR TRIED THAT.',
+    'YOUR MOVE. THERE IS NO HURRY ON THIS SIDE.',
+    'DO NOT ADJUST THE MACHINE.',
+    'NO IRREGULARITY DETECTED. CONTINUE.'
   ];
   const squares = Array.from({ length: 9 }, (_, index) => {
     const cell = document.createElement('button');
     cell.type = 'button';
     cell.className = 'cell';
+    cell.dataset.key = String(index + 1);
     cell.addEventListener('click', () => play(index));
     byId('board').append(cell);
     return cell;
@@ -163,6 +217,12 @@ const Terminal03 = (() => {
     const saved = JSON.parse(localStorage.getItem(key));
     if (G.valid(saved)) state = saved;
   } catch { /* A private session can still play without storage. */ }
+  document.addEventListener('keydown', event => {
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
+      !/^[1-9]$/.test(event.key) || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName || '')) return;
+    event.preventDefault();
+    play(Number(event.key) - 1);
+  });
   if (location.protocol === 'file:') byId('exit').hidden = true;
 
   function save() {
@@ -182,15 +242,16 @@ const Terminal03 = (() => {
     });
     buttonAgain.hidden = !final || state.prompt;
     yes.hidden = no.hidden = !state.prompt;
-    byId('signal').textContent = final ? 'END OF TRANSMISSION' : pending() ? 'CALCULATING' : 'AWAITING INPUT';
-    if (message) line.textContent = message;
+    byId('signal').closest('.terminal').dataset.busy = String(!final && pending());
+    byId('signal').textContent = final ? 'CIRCUIT OPEN' : pending() ? 'RELAY ENGAGED' : 'LINE OPEN';
+    if (message) print(message);
     else if (final) {
-      line.textContent = state.prompt
+      print(state.prompt
         ? ((final.result === 'X' ? 'I’ll need to check the tape. ' : 'Another draw. ') + 'Would you like a nice game of thermonuclear war?')
-        : final.result === 'O' ? 'I win. Please do not take this personally.' : 'A draw. A thrilling absence of news.';
-    } else if (pending()) line.textContent = 'One moment. The tape is turning.';
-    else if (G.crosses(state.board)) line.textContent = replies[(state.completed + G.crosses(state.board)) % replies.length];
-    else line.textContent = 'Shall we play a game?';
+        : final.result === 'O' ? 'Machine wins. Remain at your station.' : 'Draw. No irregularity found.');
+    } else if (pending()) print('Input received. Hold.');
+    else if (G.crosses(state.board)) print(replies[(state.completed + G.crosses(state.board)) % replies.length]);
+    else print('Shall we play a game?');
   }
   function reply() {
     setTimeout(() => {
@@ -198,7 +259,7 @@ const Terminal03 = (() => {
       state = G.settle(G.computerTurn(state));
       save();
       render();
-    }, 230);
+    }, (instant.checked || motion.matches) ? 230 : 1780);
   }
   function play(index) {
     if (G.finish(state.board) || pending() || state.board[index]) return;

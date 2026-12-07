@@ -44,9 +44,11 @@ test('first opening waits 30–40 completed rounds; consumes just one opening th
   }
 });
 
-function page(initial) {
+function page(initial, reduced = true) {
   const storage = new Map(initial);
+  const terminal = { dataset: {} };
   const make = () => ({
+    closest: () => terminal,
     handlers: {}, dataset: {}, attributes: {}, children: [],
     addEventListener(type, fn) { this.handlers[type] = fn; },
     append(child) { this.children.push(child); },
@@ -54,14 +56,22 @@ function page(initial) {
     focus() { this.focused = true; },
     click() { this.handlers.click?.(); },
   });
-  const elements = Object.fromEntries(['line','again','yes','no','board','signal','exit'].map(id => [id, make()]));
+  const elements = Object.fromEntries(['line','status','instant','again','yes','no','board','signal','exit'].map(id => [id, make()]));
   const timers = [];
-  const document = { getElementById: id => elements[id], createElement: make };
+  const keyHandlers = {};
+  const document = {
+    getElementById: id => elements[id],
+    createElement: make,
+    addEventListener: (key, fn) => { keyHandlers[key] = fn; },
+  };
   const localStorage = { getItem: k => storage.get(k) ?? null, setItem: (k, v) => storage.set(k, v) };
   vm.runInNewContext(core + '\n' + script('terminal-ui'), {
-    document, localStorage, location: { protocol: 'file:' }, setTimeout: fn => timers.push(fn),
+    document, localStorage, location: { protocol: 'file:' },
+    window: { matchMedia: () => ({ matches: reduced }) },
+    setTimeout(fn) { timers.push(fn); return timers.length - 1; },
+    clearTimeout(i) { if (timers[i]) timers[i] = () => {}; },
   });
-  return { elements, storage, timers, state: () => JSON.parse([...storage.values()][0]) };
+  return { elements, storage, timers, keyHandlers, state: () => JSON.parse([...storage.values()][0]) };
 }
 
 test('the standalone UI preserves a pending move on reload and ignores double input', () => {
@@ -85,10 +95,38 @@ test('a draw advances the count one time and the WarGames answer just starts a b
   initial.elements.board.children[8].click();
   const settled = page(initial.storage);
   assert.equal(settled.state().completed, 9);
-  assert.match(settled.elements.line.textContent, /thermonuclear war/);
+  assert.match(settled.elements.line.textContent, /thermonuclear war/i);
   assert.equal(settled.elements.yes.hidden, false);
   settled.elements.yes.click();
   assert.equal(settled.state().completed, 9);
   assert(settled.state().board.every(mark => mark === ''));
-  assert.match(settled.elements.line.textContent, /Only noughts and crosses/);
+  assert.match(settled.elements.line.textContent, /Only noughts and crosses/i);
+});
+
+
+test('the console prints in order, announces complete lines and offers instant print', () => {
+  const loaded = page(undefined, false);
+  const { elements, timers } = loaded;
+  assert.equal(elements.status.textContent, 'Shall we play a game?');
+  assert.equal(elements.line.textContent, '');
+  timers.shift()();
+  assert.equal(elements.line.textContent, 'S');
+  timers.shift()();
+  assert.equal(elements.line.textContent, 'SH');
+  elements.instant.checked = true;
+  elements.instant.handlers.change();
+  assert.equal(elements.line.textContent, 'SHALL WE PLAY A GAME?');
+  assert.equal(elements.line.dataset.printing, 'false');
+});
+
+test('number keys select a square; modified and held keys do not', () => {
+  const loaded = page();
+  let prevented = false;
+  const preventDefault = () => { prevented = true; };
+  loaded.keyHandlers.keydown({ key: '5', repeat: true, preventDefault });
+  loaded.keyHandlers.keydown({ key: '5', ctrlKey: true, preventDefault });
+  assert.equal(prevented, false);
+  loaded.keyHandlers.keydown({ key: '5', preventDefault });
+  assert(prevented);
+  assert.equal(loaded.state().board[4], 'X');
 });
