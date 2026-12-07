@@ -4,6 +4,7 @@ import ToolglassReceipt from '@/components/ToolglassReceipt';
 import EditorialArt from '@/components/EditorialArt';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
+import ArticleShare from '@/components/ArticleShare';
 
 function ReviewVisual({ kind }: { kind: 'spaghetti' | 'atlas' | 'termai' }) {
   if (kind === 'spaghetti') {
@@ -127,6 +128,7 @@ export default async function ReviewPage({
   const { slug } = await params;
   const r = reviews.find((r) => r.slug === slug);
   if (!r) notFound();
+  const articleUrl = `${publicSiteUrl}/reviews/${r.slug}/`;
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -135,7 +137,7 @@ export default async function ReviewPage({
     image: [`${publicSiteUrl}/og/${r.slug}.svg`],
     datePublished: r.reviewedDate ? new Date(`${r.reviewedDate} 12:00:00 GMT`).toISOString() : undefined,
     dateModified: r.reviewedDate ? new Date(`${r.reviewedDate} 12:00:00 GMT`).toISOString() : undefined,
-    mainEntityOfPage: `${publicSiteUrl}/reviews/${r.slug}/`,
+    mainEntityOfPage: articleUrl,
     author: { '@type': 'Person', name: 'Matthew Watkins', url: 'https://github.com/matthewjameswatkins1978-cyber' },
     publisher: { '@type': 'Organization', name: 'Toolglass', url: `${publicSiteUrl}/` },
   };
@@ -243,6 +245,7 @@ export default async function ReviewPage({
               Support Toolglass ↗
             </a>
           </div>
+          <ArticleShare title={r.headline} url={articleUrl} />
         </article>
         <aside aria-label="Software facts">
           <p className="eyebrow">AT A GLANCE / {r.name}</p>

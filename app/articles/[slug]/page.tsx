@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { articles } from '@/content/articles-all';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
+import ArticleShare from '@/components/ArticleShare';
 import EditorialArt from '@/components/EditorialArt';
 import AnvilDiagram from '@/components/AnvilDiagram';
 
@@ -73,6 +74,7 @@ export default async function ArticlePage({
     `${article.publishedDate} 12:00:00 GMT`,
   ).toISOString();
 
+  const articleUrl = `${publicSiteUrl}/articles/${article.slug}/`;
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -80,7 +82,7 @@ export default async function ArticlePage({
     description: article.summary,
     datePublished: publishedIso,
     dateModified: publishedIso,
-    mainEntityOfPage: `${publicSiteUrl}/articles/${article.slug}/`,
+    mainEntityOfPage: articleUrl,
     author: article.byline.startsWith('Toolglass')
       ? { '@type': 'Organization', name: article.byline }
       : {
@@ -247,6 +249,7 @@ export default async function ArticlePage({
               Support Toolglass ↗
             </a>
           </div>
+          <ArticleShare title={article.title} url={articleUrl} />
         </article>
 
         <aside aria-label="Article notes">
