@@ -23,7 +23,7 @@ for (const discoveryFile of ['sitemap.xml', 'robots.txt', 'feed.xml', 'atom.xml'
 if (fs.existsSync(path.join(source, 'og'))) {
   fs.cpSync(path.join(source, 'og'), path.join(target, 'og'), { recursive: true });
 }
-for (const publicDirectory of ['art', 'radar']) {
+for (const publicDirectory of ['art', 'radar', 'terminal-03']) {
   if (fs.existsSync(path.join(source, publicDirectory))) {
     fs.cpSync(path.join(source, publicDirectory), path.join(target, publicDirectory), { recursive: true });
   }

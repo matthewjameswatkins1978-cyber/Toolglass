@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Terminal 03 | Toolglass</title>
+<style>
+  :root { color-scheme: light; --paper:#f4f2e9; --ink:#171b18; --blue:#213cab; --crt:#08160f; --green:#bcf8ba; --dim:#a1bdac; }
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.5 system-ui,sans-serif; }
+  .wrap { width:min(100% - 2rem, 63rem); margin:2.3rem auto 3rem; }
+  .label, .tag, .foot { font:600 .75rem/1.5 ui-monospace,monospace; letter-spacing:.09em; }
+  .mast { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1.25rem; padding:.6rem 0; border-top:3px solid; border-bottom:1px solid; }
+  .mast strong { font-size:clamp(1.5rem,5vw,2.4rem); letter-spacing:-.09em; }
+  .mast strong span { color:var(--blue); }
+  .mast .label, .tag { color:var(--blue); }
+  .sleeve { margin:2.15rem 0 1.25rem; }
+  h1 { font:normal clamp(2.6rem,8vw,5.2rem)/.95 Georgia,serif; letter-spacing:-.055em; margin:.2em 0; }
+  .sleeve p { max-width:38ch; margin:.6rem 0 0; }
+  .terminal { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(1rem,4vw,3rem); padding:clamp(1.1rem,4vw,2.8rem); border:1px solid #253e2d; border-radius:.45rem; background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px),var(--crt); color:var(--green); box-shadow:inset 0 0 2.5rem #0008; font-family:ui-monospace,'Courier New',monospace; }
+  .terminal .label { color:var(--dim); margin:0 0 1rem; }
+  .terminal .label::before { content:'● '; color:#b9ff8c; }
+  #line { min-height:5.2em; margin:0; font-size:clamp(1rem,2.6vw,1.35rem); overflow-wrap:anywhere; }
+  #line::before { content:'> '; color:var(--dim); }
+  .instructions { color:var(--dim); max-width:30ch; font-size:.86rem; }
+  .board { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.34rem; max-width:23rem; }
+  button { font:inherit; color:inherit; background:transparent; border:1px solid #63916e; cursor:pointer; }
+  button:hover:not([aria-disabled='true']) { background:#235036; }
+  button:focus-visible, a:focus-visible { outline:2px solid #4b6fff; outline-offset:3px; }
+  .terminal button:focus-visible { outline-color:#f5ffe0; }
+  .cell { min-width:0; aspect-ratio:1; font-size:clamp(1.6rem,7vw,3.1rem); line-height:1; background:#0f2719; }
+  .cell[data-mark="O"] { color:#f8e29a; }
+  .cell[data-win="true"] { background:#2a5135; }
+  .cell[aria-disabled="true"] { cursor:default; }
+  .cell:not([data-mark])::after { content:'·'; color:#749583; }
+  .controls { min-height:2.6rem; margin-top:.9rem; display:flex; flex-wrap:wrap; gap:.45rem; align-items:start; }
+  .controls button { min-height:2.55rem; padding:.45rem .75rem; }
+  [hidden] { display:none !important; }
+  .foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.7rem; margin-top:1rem; padding-top:.65rem; border-top:1px solid; }
+  .foot a { color:var(--blue); text-underline-offset:.2em; }
+  @media (max-width: 42rem) { .wrap { margin-top:1rem; } .terminal { grid-template-columns:1fr; } #line { min-height:3.1em; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="mast"><strong>TOOLGLASS<span aria-hidden="true">↗</span></strong><span class="label">MACHINE FOLKLORE / AUXILIARY EQUIPMENT</span></header>
+  <section class="sleeve" aria-labelledby="title">
+    <span class="tag">FIG. 03 / FIELD NOTES</span>
+    <h1 id="title">Terminal 03.</h1>
+    <p>We found it in the back of the archive. It was still running.</p>
+  </section>
+  <section class="terminal" aria-label="Noughts and crosses terminal">
+    <div>
+      <p class="label" id="signal">CARRIER DETECTED</p>
+      <p id="line" role="status" aria-live="polite" aria-atomic="true">Shall we play a game?</p>
+      <p class="instructions">Noughts and crosses. You are X. The terminal is O. Pick an empty square.</p>
+      <noscript>This terminal needs JavaScript to play.</noscript>
+    </div>
+    <div>
+      <div class="board" id="board" role="group" aria-label="Noughts and crosses board"></div>
+      <div class="controls">
+        <button type="button" id="again" hidden>PLAY AGAIN ↵</button>
+        <button type="button" id="yes" hidden>YES ↵</button>
+        <button type="button" id="no" hidden>NO ↵</button>
+      </div>
+    </div>
+  </section>
+  <footer class="foot"><span>TOOLGLASS / NO NETWORK REQUIRED</span><a id="exit" href="../glassary/">RETURN TO THE GLASSARY ↗</a></footer>
+</main>
+
+<script id="terminal-core">
+const Terminal03 = (() => {
+  const order = [4, 0, 2, 6, 8, 1, 3, 5, 7];
+  const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const empty = () => Array(9).fill('');
+  const between = (min, max, random) => min + Math.floor(random() * (max - min + 1));
+  function finish(board) {
+    const line = lines.find(([a,b,c]) => board[a] && board[a] === board[b] && board[a] === board[c]);
+    if (line) return { result: board[line[0]], line };
+    return board.every(Boolean) ? { result: 'draw', line: [] } : null;
+  }
+  function score(board, turn) {
+    const over = finish(board);
+    if (over) return ({ O: 1, draw: 0, X: -1 })[over.result];
+    const scores = order.filter(i => !board[i]).map(i => {
+      board[i] = turn;
+      const value = score(board, turn === 'O' ? 'X' : 'O');
+      board[i] = '';
+      return value;
+    });
+    return turn === 'O' ? Math.max(...scores) : Math.min(...scores);
+  }
+  function choice(board, allowOpening) {
+    const moves = order.filter(i => !board[i]).map(index => {
+      const next = board.slice();
+      next[index] = 'O';
+      return { index, score: score(next, 'X') };
+    });
+    const best = moves.reduce((a, b) => a.score >= b.score ? a : b);
+    const weakness = allowOpening && best.score >= 0 && moves.find(move => move.score < 0);
+    return { index: (weakness || best).index, offered: Boolean(weakness) };
+  }
+  const newSession = (random = Math.random) => ({
+    board: empty(), completed: 0, nextOpening: between(30, 40, random), prompt: false,
+  });
+  const computerTurn = (state, random = Math.random) => {
+    const move = choice(state.board, state.completed >= state.nextOpening);
+    const board = state.board.slice();
+    board[move.index] = 'O';
+    return {
+      ...state, board,
+      nextOpening: move.offered ? state.completed + 1 + between(35, 50, random) : state.nextOpening,
+    };
+  };
+  const settle = state => {
+    const final = finish(state.board);
+    if (!final) return state;
+    const completed = state.completed + 1;
+    return { ...state, completed, prompt: final.result === 'X' || (final.result === 'draw' && completed % 9 === 0) };
+  };
+  const crosses = board => board.filter(mark => mark === 'X').length;
+  const noughts = board => board.filter(mark => mark === 'O').length;
+  function valid(state) {
+    if (!state || !Array.isArray(state.board) || state.board.length !== 9 ||
+      !state.board.every(mark => ['', 'X', 'O'].includes(mark))) return false;
+    if (![0, 1].includes(crosses(state.board) - noughts(state.board))) return false;
+    return Number.isSafeInteger(state.completed) && state.completed >= 0 &&
+      Number.isSafeInteger(state.nextOpening) && state.nextOpening >= 30 &&
+      typeof state.prompt === 'boolean';
+  }
+  return { empty, finish, choice, newSession, computerTurn, settle, crosses, noughts, valid };
+})();
+</script>
+
+<script id="terminal-ui">
+(() => {
+  const G = Terminal03;
+  const key = 'toolglass.terminal03.v1';
+  const byId = id => document.getElementById(id);
+  const line = byId('line');
+  const buttonAgain = byId('again');
+  const yes = byId('yes');
+  const no = byId('no');
+  const replies = [
+    'That is one way to do it.',
+    'Input received. I have drawn no conclusions.',
+    'Interesting. The last visitor tried that too.',
+    'Your move. I have all night.',
+    'Would you like me to pretend to think longer?',
+    'Nothing to report. I am reporting it anyway.'
+  ];
+  const squares = Array.from({ length: 9 }, (_, index) => {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'cell';
+    cell.addEventListener('click', () => play(index));
+    byId('board').append(cell);
+    return cell;
+  });
+  let state = G.newSession();
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (G.valid(saved)) state = saved;
+  } catch { /* A private session can still play without storage. */ }
+  if (location.protocol === 'file:') byId('exit').hidden = true;
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* Keep the in-memory game. */ }
+  }
+  function pending() { return G.crosses(state.board) > G.noughts(state.board); }
+  function render(message) {
+    const final = G.finish(state.board);
+    squares.forEach((cell, i) => {
+      const mark = state.board[i];
+      cell.textContent = mark;
+      cell.setAttribute('aria-label', 'Row ' + (Math.floor(i / 3) + 1) + ', column ' + (i % 3 + 1) + ': ' + (mark || 'empty'));
+      cell.setAttribute('aria-disabled', String(Boolean(final || pending() || mark)));
+      if (mark) cell.dataset.mark = mark;
+      else delete cell.dataset.mark;
+      cell.dataset.win = String(Boolean(final?.line.includes(i)));
+    });
+    buttonAgain.hidden = !final || state.prompt;
+    yes.hidden = no.hidden = !state.prompt;
+    byId('signal').textContent = final ? 'END OF TRANSMISSION' : pending() ? 'CALCULATING' : 'AWAITING INPUT';
+    if (message) line.textContent = message;
+    else if (final) {
+      line.textContent = state.prompt
+        ? ((final.result === 'X' ? 'I’ll need to check the tape. ' : 'Another draw. ') + 'Would you like a nice game of thermonuclear war?')
+        : final.result === 'O' ? 'I win. Please do not take this personally.' : 'A draw. A thrilling absence of news.';
+    } else if (pending()) line.textContent = 'One moment. The tape is turning.';
+    else if (G.crosses(state.board)) line.textContent = replies[(state.completed + G.crosses(state.board)) % replies.length];
+    else line.textContent = 'Shall we play a game?';
+  }
+  function reply() {
+    setTimeout(() => {
+      if (G.finish(state.board) || !pending()) return;
+      state = G.settle(G.computerTurn(state));
+      save();
+      render();
+    }, 230);
+  }
+  function play(index) {
+    if (G.finish(state.board) || pending() || state.board[index]) return;
+    const board = state.board.slice();
+    board[index] = 'X';
+    state = G.settle({ ...state, board });
+    save();
+    render();
+    if (!G.finish(board)) reply();
+  }
+  function restart(message) {
+    state = { ...state, board: G.empty(), prompt: false };
+    save();
+    render(message);
+    squares[0].focus();
+  }
+  buttonAgain.addEventListener('click', () => restart());
+  yes.addEventListener('click', () => restart('REQUEST DENIED. Only noughts and crosses is installed.'));
+  no.addEventListener('click', () => restart('Sensible. Noughts and crosses it is.'));
+  save();
+  render();
+  if (!G.finish(state.board) && pending()) reply();
+})();
+</script>
+</body>
+</html>
