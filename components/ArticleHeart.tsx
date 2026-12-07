@@ -80,13 +80,18 @@ export default function ArticleHeart({ origin, article }: { origin: string; arti
   }
 
   const liked = Boolean(state.receipt?.liked);
+  const actionLabel = liked ? 'Remove your heart' : 'Heart this piece';
+  const total = state.receipt?.total;
+  const buttonLabel = total === undefined
+    ? actionLabel
+    : `${actionLabel}, ${total} ${total === 1 ? 'heart' : 'hearts'}`;
   return (
     <span className={styles.heart} data-article-heart>
-      <button type="button" aria-label={liked ? 'Remove your heart' : 'Heart this piece'}
+      <button type="button" aria-label={buttonLabel}
               aria-pressed={liked} disabled={busy || !state.canVote || !state.receipt}
               onClick={toggle}>
         <span aria-hidden="true">{liked ? '♥' : '♡'}</span>
-        {state.receipt && <span> {state.receipt.total}</span>}
+        {state.receipt && <span aria-hidden="true"> {state.receipt.total}</span>}
       </button>
       <span className={styles.heartStatus} role="status">
         {state.notice ?? (state.receipt && !state.canVote ? 'Your browser does not allow saving a heart.' : '')}
