@@ -1,0 +1,48 @@
+.share {
+  border-top: 1px solid currentColor;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.5rem 0;
+  padding-top: 0.85rem;
+  font: 0.875rem/1.4 var(--mono, monospace);
+}
+
+.share button,
+.url {
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.65rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+.share button {
+  cursor: pointer;
+}
+
+.share button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.share button:focus-visible,
+.url:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.url {
+  min-width: 0;
+  flex: 1 1 13rem;
+}
+
+.status {
+  flex: 0 0 100%;
+}
+
+.status:empty {
+  position: absolute;
+}
