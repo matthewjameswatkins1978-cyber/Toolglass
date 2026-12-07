@@ -18,7 +18,7 @@ export default function About() {
       </div>
       <section className="article-grid">
         <div className="prose">
-          <h2>Software worth finding.</h2>
+          <h2>Software, people and ideas.</h2>
           <p>
             A small project can solve a large irritation. An ambitious project
             can make a promise it cannot yet keep. Both deserve careful

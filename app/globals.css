@@ -194,15 +194,8 @@ footer {
   border-top: 3px solid var(--ink);
   padding: 22px 0 45px;
 }
-.home-folklore {
-  border-top: 1px solid var(--ink);
-  padding: 24px 0 46px;
-}
-.home-folklore .section-title {
-  margin-bottom: 18px;
-}
-.home-folklore .section-title h2 i {
-  font-size: 20px;
+.cover-plate .editorial-art {
+  margin-bottom: 14px;
 }
 .editorial-art {
   margin: 0 0 38px;
@@ -218,7 +211,7 @@ footer {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
-.home-folklore .editorial-art img {
+.cover-plate .editorial-art img {
   aspect-ratio: 3 / 1;
 }
 .editorial-art figcaption {
@@ -1057,11 +1050,6 @@ footer > a:not(.footer-brand) {
     display: block;
     margin-top: 6px;
     text-align: left;
-  }
-  .home-folklore .editorial-art img {
-    aspect-ratio: 1.45 / 1;
-    object-fit: cover;
-    object-position: center;
   }
   .diagram-title {
     font-size: 64px;

@@ -46,8 +46,19 @@ export default function Home() {
   return (
     <>
       <div className="issue-line">
-        <span>INDEPENDENT SOFTWARE MAGAZINE</span>
+        <span>INDEPENDENT MAGAZINE</span>
         <span>Curiosity first. Things appear when they are ready.</span>
+      </div>
+      <div className="cover-plate">
+        <EditorialArt
+          src="/art/toolglass-folklore-001.webp"
+          alt="A punched card, tape reel, CRT terminal, database cylinder and floppy disk interact in one strange technical museum apparatus linked by cables and plotted lines."
+          caption="A short history of computers, drawn as one machine with too much memory."
+          kind="MACHINE FOLKLORE / COVER ART"
+          priority
+          width={2172}
+          height={724}
+        />
       </div>
       <section className="lead">
         <div>
@@ -164,23 +175,6 @@ export default function Home() {
           <span>TOOLS CAN EXPLAIN</span>
           <span>AGENT CHOOSES</span>
         </div>
-      </section>
-      <section className="home-folklore" aria-labelledby="folklore-heading">
-        <div className="section-title">
-          <h2 id="folklore-heading">
-            Machine Folklore <i>/ COMPUTING HISTORY</i>
-          </h2>
-          <span className="small">EDITORIAL ART / NOT EVIDENCE</span>
-        </div>
-        <EditorialArt
-          src="/art/toolglass-folklore-001.webp"
-          alt="A punched card, tape reel, CRT terminal, database cylinder and floppy disk interact in one strange technical museum apparatus linked by cables and plotted lines."
-          caption="A short history of computers, drawn as one machine with too much memory."
-          kind="CONCEPT PLATE / TOOLGLASS"
-          priority
-          width={2172}
-          height={724}
-        />
       </section>
       <section className="notebook-feature">
         <div>
