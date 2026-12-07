@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/utils';
 import GlassaryIndex from '@/components/GlassaryIndex';
 import {
   glassaryEntries,
@@ -154,6 +155,9 @@ export default function GlassaryPage() {
           </p>
         </div>
       </section>
+      <p className="small">
+        Uncatalogued: <a className="read-link" href={sitePath('/terminal-03/index.html')}>Terminal 03 ↗</a>
+      </p>
     </>
   );
 }
