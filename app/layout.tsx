@@ -3,10 +3,12 @@ import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import './globals.css';
+const tagline = 'Machines, minds and other curiosities.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(`${publicSiteUrl}/`),
   title: {
-    default: 'TOOLGLASS — Software worth finding.',
+    default: `TOOLGLASS — ${tagline}`,
     template: '%s | TOOLGLASS',
   },
   description:
@@ -19,16 +21,16 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'TOOLGLASS — Software worth finding.',
+    title: `TOOLGLASS — ${tagline}`,
     description:
       'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
     type: 'website',
     url: `${publicSiteUrl}/`,
-    images: [{ url: sitePath('/og/toolglass.svg'), width: 1200, height: 630, alt: 'Toolglass — independent software publication' }],
+    images: [{ url: sitePath('/og/toolglass.svg'), width: 1200, height: 630, alt: 'Toolglass — independent computing magazine' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TOOLGLASS — Software worth finding.',
+    title: `TOOLGLASS — ${tagline}`,
     description: 'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
     images: [sitePath('/og/toolglass.svg')],
   },
@@ -45,14 +47,14 @@ export default function RootLayout({
         </a>
         <header className="site-header">
           <div className="topline">
-            <span>AN INDEPENDENT SOFTWARE PUBLICATION</span>
+            <span>AN INDEPENDENT MAGAZINE</span>
             <span>CURIOUS ABOUT COMPUTING</span>
           </div>
           <a className="masthead" href={sitePath('/')} aria-label="Toolglass home">
             TOOLGLASS<span className="brand-dot">↗</span>
           </a>
           <div className="navline">
-            <p>Software worth finding.</p>
+            <p>{tagline}</p>
             <nav aria-label="Main navigation">
               <a href={sitePath('/')}>Front page</a>
               <a href={sitePath('/reviews')}>Software Finds</a>
@@ -71,7 +73,7 @@ export default function RootLayout({
             TOOLGLASS
           </a>
           <p>
-            Software worth finding.
+            {tagline}
             <br />
             Judgement worth explaining.
           </p>
