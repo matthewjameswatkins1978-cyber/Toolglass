@@ -18,3 +18,11 @@ Writes use SQLite transactional triggers and a bound two-statement D1 batch. Pub
 
 ## Verification
 Run `node --test hearts/worker.test.mjs` with Node 24+ (uses its built-in SQLite). Tests exercise the Worker interface against real SQLite transactions via a D1 API adapter; Cloudflare ingress, bindings, rate limit and multi-isolate visibility still require staging acceptance.
+
+### 7 December staging receipt
+
+A dedicated D1 and a gated, temporary Worker were used with two synthetic article IDs; no production site/reader traffic or private workshop records were used. Real ingress initially represented bodyless writes as empty streams. Accepting empty streams without accepting payloads is covered by the new regression test and was rechecked on real ingress and D1.
+
+Verified two simultaneous browser identities share one total, identical retries count once, unlikes are idempotent, article totals stay isolated, and only article-scoped digests appear in the synthetic database. The real per-location rate binding returned 429s in a bounded burst (6 of 20 requests). CORS preflight and origin rejection were checked by HTTP. The staging Worker endpoint and previews were disabled after verification. No plan or billing configuration was changed; account billing scope was not available to verify a production cost ceiling.
+
+The static site remains unchanged by this backend. Production readiness still requires an opt-in UI, a separate production resource/rate plan with a confirmed spend ceiling, and browser-to-API acceptance with the actual site origin. No fake or locally calculated totals.

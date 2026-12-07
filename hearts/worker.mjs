@@ -13,6 +13,24 @@ async function hashedKey(key, label, value) {
   return Array.from(new Uint8Array(signature), b => b.toString(16).padStart(2, '0')).join('');
 }
 
+// Cloudflare can represent a bodyless PUT/DELETE as an empty stream.
+async function hasPayload(request) {
+  if (request.body === null) return false;
+  const reader = request.body.getReader();
+  try {
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) return false;
+      if (value.byteLength > 0) {
+        void reader.cancel().catch(() => {});
+        return true;
+      }
+    }
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin');
@@ -45,7 +63,6 @@ export default {
     if ((id !== null && !browserId.test(id)) || (method !== 'GET' && !id)) {
       return json(400, { error: 'Invalid browser key' });
     }
-    if (request.body !== null) return json(400, { error: 'Unexpected request body' });
 
     // Obtain the address only from Cloudflare ingress. Never save addresses or log
     // any request identifiers; rate limiting receives short-lived keyed digests.
@@ -61,6 +78,8 @@ export default {
       const networkKey = await hashedKey(key, 'network/' + window, network);
       const { success } = await env.HEART_LIMIT.limit({ key: networkKey });
       if (!success) return json(429, { error: 'Try again shortly' }, { 'Retry-After': '60' });
+
+      if (await hasPayload(request)) return json(400, { error: 'Unexpected request body' });
 
       const browser = id ? await hashedKey(key, 'browser/' + article, id) : '';
       const stmt = env.HEARTS.prepare(read).bind(article, browser);

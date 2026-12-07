@@ -100,3 +100,15 @@ test('cross-origin preflight is read-only and private totals are not cached', as
   assert.equal(get.headers.get('Cache-Control'), 'no-store');
   assert.equal(get.headers.get('Vary'), 'Origin');
 });
+
+test('accepts a zero-byte ingress stream but rejects actual payload', async () => {
+  const { send, env } = fixture();
+  const raw = (method, body) => worker.fetch(new Request('https://api.example' + path, {
+    method, body, duplex: 'half',
+    headers: { Origin: origin, 'CF-Connecting-IP': '192.0.2.44', 'X-Toolglass-Browser': a },
+  }), env);
+  await expect(await raw('PUT', new ReadableStream({ start(c) { c.close(); } })), 200, { total: 1, liked: true });
+  await expect(await raw('DELETE', new ReadableStream({ start(c) { c.enqueue(new Uint8Array()); c.close(); } })), 200, { total: 0, liked: false });
+  await expect(await raw('PUT', 'nope'), 400, { error: 'Unexpected request body' });
+  await expect(await send('GET'), 200, { total: 0 });
+});
