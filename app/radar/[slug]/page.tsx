@@ -21,7 +21,7 @@ export default async function RadarEntryPage({ params }: { params: Promise<{ slu
       <article className="prose"><figure className="radar-hero"><img src={sitePath(entry.image.src)} alt={entry.image.alt} /><figcaption><span>{entry.image.kind}</span><span>{entry.image.caption}</span></figcaption></figure>
         <div className="radar-disclosure"><strong>RADAR STATUS: {entry.status}</strong><br />{entry.evidence}<br /><span>TESTED BY TOOLGLASS: {entry.tested ? 'YES' : 'NO'}</span></div>
         {entry.body.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
-        <h2>Radar verdict</h2><p>{entry.verdict}</p>{entry.nextStep && <><h2>Next step</h2><p>{entry.nextStep}</p></>}
+        <h2>Why it caught our eye</h2><p>{entry.verdict}</p>{entry.nextStep && <><h2>Next step</h2><p>{entry.nextStep}</p></>}
         <h2>Sources</h2><p>{entry.sourceUrls.map((url) => <span key={url}><a href={url}>{url.replace(/^https?:\/\//, '')} ↗</a><br /></span>)}</p>
         <div className="article-nav"><a href={sitePath('/radar')}>← Back to Radar</a></div>
       </article>

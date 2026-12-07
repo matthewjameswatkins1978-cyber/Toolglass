@@ -11,9 +11,9 @@ export default function About() {
           The verdict can wait.
         </h1>
         <p className="dek">
-          Toolglass is an independent publication about new, overlooked and
-          interesting software. We look for useful ideas beyond the launch-day
-          noise.
+          Toolglass is an independent magazine about unusual ideas, interesting
+          software and the people behind computing. We publish when a piece is
+          worth sharing, not to fill an edition.
         </p>
       </div>
       <section className="article-grid">
@@ -26,9 +26,9 @@ export default function About() {
             make the limits visible.
           </p>
           <p>
-            You should not need to be an expert to follow a review. We explain
-            unfamiliar terms and ask practical questions: what does this do,
-            what could it replace, and what would you lose by switching?
+            Features, histories, profiles, perspectives and experiments sit alongside
+            Software Finds. A find can stand on its own without a score, a
+            recommendation or a promise that we will test it later.
           </p>
           <h2 id="evidence">Evidence is part of the article.</h2>
           <p>
@@ -71,12 +71,12 @@ export default function About() {
               </p>
             </div>
           </div>
-          <h2>What a review should tell you</h2>
+          <h2>What a find should tell you</h2>
           <p>
-            What it is. Who it is for. What it replaces, and what it does not.
-            Platforms, licence, version, known catches and enough evidence to
-            judge our conclusion. A test of one workflow is never a certificate
-            for the whole application.
+            What it does, what makes it interesting, who might care and where to
+            find the creator or project. If we tried it, we say what we tried
+            and where the test stops. Radar tracks earlier signals; a tip from
+            a reader or an AI scout does not have to become a published piece.
           </p>
           <h2>A small following is a lead, not a verdict.</h2>
           <p>
@@ -96,17 +96,17 @@ export default function About() {
           <div className="support-prompt">
             <p>
               Toolglass is free to read. If you would like to help keep the
-              testing bench running, you can support the publication on{' '}
+              magazine running, you can support the publication on{' '}
               <a href="https://ko-fi.com/matmusmeows">Ko-fi ↗</a>.
             </p>
             <p className="small">
-              Support is optional and does not affect our evidence, verdicts or
+              Support is optional and does not affect our evidence or
               editorial decisions.
             </p>
           </div>
           <p>
             If we ever use an affiliate link, it may earn Toolglass a commission.
-            It will not affect a test, verdict, score, wording or publication
+            It will not affect a test, wording or publication
             decision.
           </p>
           <h2>Corrections belong in the record.</h2>
@@ -116,20 +116,12 @@ export default function About() {
             from an error in our own reporting.
           </p>
           <a className="read-link" href={sitePath('/reviews')}>
-            Explore the first finds ↗
+            Browse Software Finds ↗
           </a>
         </div>
         <aside>
-          <p className="eyebrow">LAB STATUS / SEPTEMBER 2026</p>
+          <p className="eyebrow">FROM THE EVIDENCE ARCHIVE</p>
           <dl className="facts">
-            <div>
-              <dt>Projects covered</dt>
-              <dd>11</dd>
-            </div>
-            <div>
-              <dt>Hands-on tests completed</dt>
-              <dd>1</dd>
-            </div>
             <div>
               <dt>Evidence-backed pieces</dt>
               <dd>

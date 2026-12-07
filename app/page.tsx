@@ -1,6 +1,5 @@
 import { reviews } from '@/content/reviews';
 import { articles } from '@/content/articles-all';
-import { weeklyArticles as november23Articles } from '@/content/weekly-2026-11-23';
 import { sitePath } from '@/lib/utils';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
@@ -38,66 +37,80 @@ const malloyProfile = articles.find(
   (article) => article.slug === 'judy-malloy-and-the-novel-with-no-front-door',
 )!;
 
+// Curated, not date-driven. Choose from already-published articles;
+// re-surfacing a piece does not change its date, URL or feed entry.
+const coverLead = articles.find((article) => article.slug === 'the-program-has-two-faces')!;
+const coverProfile = articles.find((article) => article.slug === 'susan-graham-and-the-tools-that-look-back')!;
+
 export default function Home() {
   return (
     <>
       <div className="issue-line">
         <span>INDEPENDENT SOFTWARE MAGAZINE</span>
-        <span>Independent eyes. Evidence in view.</span>
+        <span>Curiosity first. Things appear when they are ready.</span>
       </div>
       <section className="lead">
         <div>
-          <p className="eyebrow">
-            THE LEAD / HISTORY &amp; RETRIEVAL{' '}
-            <span className="badge">TESTED</span>
-          </p>
-          <h1>
-            Your coding agents
-            <br />
-            remember everything.
-            <br />
-            <em>Good luck finding any of it.</em>
-          </h1>
-          <p className="dek">{spaghetti.summary}</p>
-          <a className="read-link" href={sitePath('/reviews/spaghetti')}>
-            Read the full hands-on review ↗
+          <p className="eyebrow">ON THE COVER / {coverLead.kicker}</p>
+          <h1>{coverLead.title}</h1>
+          <p className="dek">{coverLead.summary}</p>
+          <a className="read-link" href={sitePath(`/articles/${coverLead.slug}`)}>
+            Read the feature ↗
           </a>
-          <p className="small">
-            We actually used it against a controlled fixture and a bounded copy
-            of real Codex history. The private contents stay private.
-          </p>
         </div>
-        <div className="lead-art">
-          <div className="eyebrow">FIG. 01 / THE MEMORY PROBLEM</div>
-          <div className="diagram-title">find_it_</div>
-          <div className="diagram-core">AGENT HISTORY → LOCAL INDEX</div>
-          <div className="engines">
-            3 PROJECTS <span>3 SESSIONS</span>
-            <br />
-            1,007 SEGMENTS <span>988 INDEXED</span>
-            <br />
-            STARTUP <span>94 ms</span>
-          </div>
-          <div className="eyebrow">
-            CODEX SLICE / SQLITE / SEARCH <span>01—03</span>
-          </div>
+        {coverLead.heroImage && <EditorialArt {...coverLead.heroImage} priority />}
+      </section>
+      <section className="notebook-feature">
+        <div>
+          <p className="eyebrow">{coverProfile.kicker}</p>
+          <h2>{coverProfile.title}</h2>
+          <p>{coverProfile.summary}</p>
+          <a className="read-link" href={sitePath(`/articles/${coverProfile.slug}`)}>
+            Read the profile ↗
+          </a>
+        </div>
+        {coverProfile.heroImage && <EditorialArt {...coverProfile.heroImage} />}
+      </section>
+      <section className="section">
+        <div className="section-title">
+          <h2>
+            Software Finds <i>/ worth a look</i>
+          </h2>
+          <a href={sitePath('/reviews')}>Browse all finds ↗</a>
+        </div>
+        <div className="recent-grid">
+          {[
+            [
+              'tracelet',
+              '01',
+              'Watch the agent. Not the spinner.',
+              'A local view into the calls, prompts and pauses behind an AI run.',
+            ],
+            [
+              'outl',
+              '02',
+              'Your notes. Still your files.',
+              'An outliner that puts plain Markdown at the centre of the bargain.',
+            ],
+            [
+              'chrondb',
+              '03',
+              'What if your database could rewind?',
+              'Git-style history is a compelling idea. Compatibility is the harder question.',
+            ],
+            ].map(([slug, n, title, desc]) => (
+            <a className="story" href={sitePath('/reviews/' + slug)} key={slug}>
+              <MachineGlyph name={slug === 'tracelet' ? 'prompt' : slug === 'outl' ? 'folder' : 'branch'} size={30} className="story-glyph" />
+              <p className="eyebrow">
+                {n} / {slug} <span className="badge">SCOUTED</span>
+              </p>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+              <span className="story-arrow">↗</span>
+            </a>
+          ))}
         </div>
       </section>
-      {november23Articles.map((article) => (
-        <section className="notebook-feature" key={article.slug}>
-          <div>
-            <p className="eyebrow">{article.kicker}</p>
-            <h2>{article.title}</h2>
-            <p>{article.summary}</p>
-            <a className="read-link" href={sitePath(`/articles/${article.slug}`)}>
-              Read the {article.kicker.startsWith('PROFILE') ? 'profile' : 'feature'} ↗
-            </a>
-          </div>
-          {article.heroImage && (
-            <EditorialArt {...article.heroImage} />
-          )}
-        </section>
-      ))}
       <section className="notebook-feature">
         <div>
           <p className="eyebrow">FEATURE / MEMORY ARCHITECTURE</p>
@@ -301,44 +314,42 @@ export default function Home() {
           <span>EVIDENCE PRESERVES THE BOUNDS</span>
         </div>
       </section>
-      <section className="section">
-        <div className="section-title">
+      <section className="lead archive-lead" aria-label="From the archive">
+        <div>
+          <p className="eyebrow">
+            FROM THE ARCHIVE / HISTORY &amp; RETRIEVAL{' '}
+            <span className="badge">TESTED</span>
+          </p>
           <h2>
-            Recent reviews <i>&amp; scouting notes</i>
+            Your coding agents
+            <br />
+            remember everything.
+            <br />
+            <em>Good luck finding any of it.</em>
           </h2>
-          <a href={sitePath('/reviews')}>The full index ↗</a>
+          <p className="dek">{spaghetti.summary}</p>
+          <a className="read-link" href={sitePath('/reviews/spaghetti')}>
+            Read the full hands-on review ↗
+          </a>
+          <p className="small">
+            We actually used it against a controlled fixture and a bounded copy
+            of real Codex history. The private contents stay private.
+          </p>
         </div>
-        <div className="recent-grid">
-          {[
-            [
-              'tracelet',
-              '01',
-              'Watch the agent. Not the spinner.',
-              'A local view into the calls, prompts and pauses behind an AI run.',
-            ],
-            [
-              'outl',
-              '02',
-              'Your notes. Still your files.',
-              'An outliner that puts plain Markdown at the centre of the bargain.',
-            ],
-            [
-              'chrondb',
-              '03',
-              'What if your database could rewind?',
-              'Git-style history is a compelling idea. Compatibility is the harder question.',
-            ],
-            ].map(([slug, n, title, desc]) => (
-            <a className="story" href={sitePath('/reviews/' + slug)} key={slug}>
-              <MachineGlyph name={slug === 'tracelet' ? 'prompt' : slug === 'outl' ? 'folder' : 'branch'} size={30} className="story-glyph" />
-              <p className="eyebrow">
-                {n} / {slug} <span className="badge">SCOUTED</span>
-              </p>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-              <span className="story-arrow">↗</span>
-            </a>
-          ))}
+        <div className="lead-art">
+          <div className="eyebrow">FIG. 01 / THE MEMORY PROBLEM</div>
+          <div className="diagram-title">find_it_</div>
+          <div className="diagram-core">AGENT HISTORY → LOCAL INDEX</div>
+          <div className="engines">
+            3 PROJECTS <span>3 SESSIONS</span>
+            <br />
+            1,007 SEGMENTS <span>988 INDEXED</span>
+            <br />
+            STARTUP <span>94 ms</span>
+          </div>
+          <div className="eyebrow">
+            CODEX SLICE / SQLITE / SEARCH <span>01—03</span>
+          </div>
         </div>
       </section>
       <section className="radar-pulse" aria-labelledby="radar-pulse-heading">
@@ -465,12 +476,11 @@ export default function Home() {
         </h2>
         <div>
           <p>
-            Three pieces now carry distinct evidence: one tested, one inspected
-            with focused harness results, and one blocked before launch. Eight
-            seeded projects remain clearly labelled scouting notes.
+            A find can be worth reading without a test. When we do run one,
+            we tell you the version, what we tried and what it didn’t prove.
           </p>
           <a className="read-link" href={sitePath('/about#evidence')}>
-            How we review software ↗
+            How we label evidence ↗
           </a>
         </div>
       </section>

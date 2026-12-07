@@ -132,7 +132,8 @@ footer {
   white-space: nowrap;
   letter-spacing: 0.03em;
 }
-.lead h1 {
+.lead h1,
+.archive-lead h2 {
   font-family: var(--serif);
   font-size: clamp(48px, 5.4vw, 78px);
   line-height: 0.99;
@@ -140,6 +141,7 @@ footer {
   margin: 26px 0;
 }
 .lead h1 em,
+.archive-lead h2 em,
 .discovery h2 em {
   color: var(--blue);
 }
@@ -1041,7 +1043,8 @@ footer > a:not(.footer-brand) {
     padding-top: 8px;
     gap: 28px;
   }
-  .lead h1 {
+  .lead h1,
+  .archive-lead h2 {
     font-size: clamp(44px, 11vw, 58px);
   }
   .lead-art {
@@ -2029,4 +2032,19 @@ footer > a:not(.footer-brand) {
   .magazine-article > section > h2 { font-size: 32px; }
   .magazine-article > section > blockquote { padding-left: 18px; }
   .magazine-article pre { padding: 16px; font-size: 12px; }
+}
+
+/* Keep the preserved catalogue layout while allowing independent source links. */
+.find-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+.find-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.find-item .badge {
+  white-space: normal;
 }

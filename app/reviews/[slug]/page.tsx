@@ -186,7 +186,7 @@ export default async function ReviewPage({
               <h2>What problem does it solve?</h2>
               <p>{r.summary}</p>
               <div className="evidence-note">
-                <strong>SCOUTED — not yet tested.</strong>
+                <strong>SCOUTED — not tested.</strong>
                 <br />
                 This is a source-led first look. We have read public project
                 material, but have not installed or run this software. No
@@ -198,18 +198,13 @@ export default async function ReviewPage({
               <p>{r.notReplaces}</p>
               <h2>Who is it for?</h2>
               <p>{r.audience}</p>
-              <h2>The review notebook</h2>
+              <h2>What caught our attention</h2>
               {r.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
               <h2>Known catches & open questions</h2>
               <p>{r.catch}</p>
-              <h2>Current judgement</h2>
-              <p>
-                This is a promising lead, not a recommendation. We will only
-                make a hands-on judgement after the stated test has been run.
-              </p>
-              <h2>Next on the bench</h2>
+              <h2>A question worth exploring</h2>
               <p>{r.nextTest}</p>
             </>
           )}
@@ -230,13 +225,13 @@ export default async function ReviewPage({
             acceptance tests.
           </p>
           <div className="article-nav">
-            <a href={sitePath('/reviews')}>← Back to the index</a>
+            <a href={sitePath('/reviews')}>← Back to Software Finds</a>
           </div>
           <div className="support-prompt">
             <p className="eyebrow">KEEPING THE DESK OPEN</p>
             <p>
               Toolglass is a small independent publication. If you would like
-              to help keep the testing bench running, see the current support
+              to help keep the magazine running, see the current support
               options.
             </p>
             <a className="read-link" href="https://ko-fi.com/matmusmeows">

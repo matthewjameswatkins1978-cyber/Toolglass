@@ -19,7 +19,7 @@ export default function ArticlesPage() {
         </h1>
         <p className="dek">
           Long-form writing from the Toolglass desk: ideas, arguments, histories
-          and working theories that do not fit inside a software review.
+          and working theories from the edges of computing.
         </p>
       </div>
 

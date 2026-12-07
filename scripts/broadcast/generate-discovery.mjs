@@ -121,7 +121,7 @@ fs.writeFileSync(
   <channel>
     <title>${SITE_NAME}</title>
     <link>${SITE_URL}/</link>
-    <description>Software worth finding. Independent reviews with visible evidence.</description>
+    <description>An independent magazine about unusual ideas, interesting software, and the people behind computing.</description>
     <language>en-gb</language>
     <lastBuildDate>${new Date(Math.max(...feedEntries.map((entry) => new Date(entry.publishedAt).getTime()))).toUTCString()}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
@@ -153,7 +153,7 @@ fs.writeFileSync(
   <link href="${SITE_URL}/atom.xml" rel="self" type="application/atom+xml" />
   <link href="${SITE_URL}/feed.xml" rel="alternate" type="application/rss+xml" />
   <updated>${atomUpdated}</updated>
-  <subtitle>Software worth finding. Independent reviews with visible evidence.</subtitle>
+  <subtitle>An independent magazine about unusual ideas, interesting software, and the people behind computing.</subtitle>
   <author><name>${escapeXml(AUTHOR_NAME)}</name><uri>${escapeXml(AUTHOR_URL)}</uri></author>
 ${atomEntries}
 </feed>
@@ -182,7 +182,7 @@ function card(review) {
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">${escapeXml(review.headline)} — Toolglass</title>
-  <desc id="desc">${escapeXml(review.evidenceStatus)} review of ${escapeXml(review.name)} by Toolglass.</desc>
+  <desc id="desc">${escapeXml(review.evidenceStatus)} coverage of ${escapeXml(review.name)} by Toolglass.</desc>
   <rect width="1200" height="630" fill="#191d1b"/>
   <path d="M820 0h380v630H820z" fill="${accent}" opacity=".92"/>
   <path d="M850 96h270M850 122h190M850 148h240M850 174h140" stroke="#191d1b" stroke-width="8" opacity=".7"/>

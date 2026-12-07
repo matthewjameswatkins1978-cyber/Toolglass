@@ -20,7 +20,10 @@ editor: Lucy
 
 ## What remains partial / planned
 
-## What Toolglass inspected or tested
+## Evidence and sources
+
+Say what came from project sources and whether we ran anything.
+A signal can remain a lead; publication and testing are optional.
 
 ## Why this is worth watching
 
