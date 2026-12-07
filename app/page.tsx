@@ -39,8 +39,8 @@ const malloyProfile = articles.find(
 
 // Curated, not date-driven. Choose from already-published articles;
 // re-surfacing a piece does not change its date, URL or feed entry.
-const coverLead = articles.find((article) => article.slug === 'the-program-has-two-faces')!;
-const coverProfile = articles.find((article) => article.slug === 'susan-graham-and-the-tools-that-look-back')!;
+const coverLead = articles.find((article) => article.slug === 'free-as-in-labour')!;
+const coverProfile = articles.find((article) => article.slug === 'mark-tarver-and-the-art-of-thinking-otherwise')!;
 
 export default function Home() {
   return (

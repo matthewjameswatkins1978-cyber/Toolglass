@@ -1,3 +1,4 @@
+import { december7Articles } from './weekly-2026-12-07';
 import { resolve01Article } from './resolve01';
 import { teacherArticle } from './teacher-article';
 import { weeklyArticles as october26Articles } from './weekly-2026-10-26';
@@ -222,6 +223,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  ...december7Articles,
   ...november23Articles,
   ...(october26Articles as MagazineArticle[]),
   teacherArticle,
