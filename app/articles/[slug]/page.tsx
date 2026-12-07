@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { articles } from '@/content/articles-all';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
+import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 import EditorialArt from '@/components/EditorialArt';
 import AnvilDiagram from '@/components/AnvilDiagram';
@@ -74,6 +75,7 @@ export default async function ArticlePage({
     `${article.publishedDate} 12:00:00 GMT`,
   ).toISOString();
 
+  const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/articles/${article.slug}/`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -249,7 +251,7 @@ export default async function ArticlePage({
               Support Toolglass ↗
             </a>
           </div>
-          <ArticleShare title={article.title} url={articleUrl} />
+          <ArticleShare title={article.title} url={articleUrl} hearts={heartService ? { origin: heartService, article: `articles/${article.slug}` } : undefined} />
         </article>
 
         <aside aria-label="Article notes">

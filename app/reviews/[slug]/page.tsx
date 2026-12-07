@@ -4,6 +4,7 @@ import ToolglassReceipt from '@/components/ToolglassReceipt';
 import EditorialArt from '@/components/EditorialArt';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
+import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 
 function ReviewVisual({ kind }: { kind: 'spaghetti' | 'atlas' | 'termai' }) {
@@ -128,6 +129,7 @@ export default async function ReviewPage({
   const { slug } = await params;
   const r = reviews.find((r) => r.slug === slug);
   if (!r) notFound();
+  const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/reviews/${r.slug}/`;
   const structuredData = {
     '@context': 'https://schema.org',
@@ -240,7 +242,7 @@ export default async function ReviewPage({
               Support Toolglass ↗
             </a>
           </div>
-          <ArticleShare title={r.headline} url={articleUrl} />
+          <ArticleShare title={r.headline} url={articleUrl} hearts={heartService ? { origin: heartService, article: `reviews/${r.slug}` } : undefined} />
         </article>
         <aside aria-label="Software facts">
           <p className="eyebrow">AT A GLANCE / {r.name}</p>

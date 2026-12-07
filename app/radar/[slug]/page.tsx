@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { radarBySlug, radarEntries } from '@/content/radar';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
+import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 /* eslint-disable @next/next/no-img-element */
 
@@ -14,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function RadarEntryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params; const entry = radarBySlug(slug); if (!entry) notFound();
+  const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/radar/${entry.slug}/`;
   const structuredData = { '@context': 'https://schema.org', '@type': 'Article', headline: entry.headline, description: entry.standfirst, datePublished: entry.publishedAt, mainEntityOfPage: articleUrl, author: { '@type': 'Person', name: 'Matthew Watkins' } };
   return <>
@@ -26,7 +28,7 @@ export default async function RadarEntryPage({ params }: { params: Promise<{ slu
         <h2>Why it caught our eye</h2><p>{entry.verdict}</p>{entry.nextStep && <><h2>Next step</h2><p>{entry.nextStep}</p></>}
         <h2>Sources</h2><p>{entry.sourceUrls.map((url) => <span key={url}><a href={url}>{url.replace(/^https?:\/\//, '')} ↗</a><br /></span>)}</p>
         <div className="article-nav"><a href={sitePath('/radar')}>← Back to Radar</a></div>
-        <ArticleShare title={entry.headline} url={articleUrl} />
+        <ArticleShare title={entry.headline} url={articleUrl} hearts={heartService ? { origin: heartService, article: `radar/${entry.slug}` } : undefined} />
       </article>
       <aside><p className="eyebrow">RADAR RECEIPT / {entry.name}</p><dl className="facts"><div><dt>Evidence</dt><dd>{entry.status}</dd></div><div><dt>Version</dt><dd>{entry.version ?? 'Unknown'}</dd></div><div><dt>Platforms</dt><dd>{entry.platforms?.join(' / ') ?? 'Unknown'}</dd></div><div><dt>Licence</dt><dd>{entry.licence ?? 'Unknown'}</dd></div><div><dt>Tags</dt><dd>{entry.tags.join(' · ')}</dd></div></dl>{entry.repo && <a className="read-link" href={entry.repo}>Visit the project ↗</a>}</aside>
     </div>

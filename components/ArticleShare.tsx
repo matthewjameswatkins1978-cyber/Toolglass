@@ -1,11 +1,12 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import ArticleHeart from './ArticleHeart';
 import styles from './ArticleShare.module.css';
 
-type Props = { title: string; url: string };
+type Props = { title: string; url: string; hearts?: { origin: string; article: string } };
 
-export default function ArticleShare({ title, url }: Props) {
+export default function ArticleShare({ title, url, hearts }: Props) {
   const fallback = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState('');
 
@@ -33,6 +34,7 @@ export default function ArticleShare({ title, url }: Props) {
 
   return (
     <div className={styles.share} data-article-share>
+      {hearts && <ArticleHeart key={hearts.article} {...hearts} />}
       <button type="button" onClick={share}>Share ↗</button>
       <input
         className={styles.url}
