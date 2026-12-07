@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: '%s | TOOLGLASS',
   },
   description:
-    'An independent publication about new, overlooked and interesting software. Careful questions. Visible evidence.',
+    'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
   alternates: {
     canonical: `${publicSiteUrl}/`,
     types: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'TOOLGLASS — Software worth finding.',
     description:
-      'An independent publication about new, overlooked and interesting software. Careful questions. Visible evidence.',
+      'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
     type: 'website',
     url: `${publicSiteUrl}/`,
     images: [{ url: sitePath('/og/toolglass.svg'), width: 1200, height: 630, alt: 'Toolglass — independent software publication' }],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'TOOLGLASS — Software worth finding.',
-    description: 'An independent publication about new, overlooked and interesting software. Careful questions. Visible evidence.',
+    description: 'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
     images: [sitePath('/og/toolglass.svg')],
   },
   icons: { icon: `${publicSiteUrl}/favicon.svg` },
@@ -46,7 +46,7 @@ export default function RootLayout({
         <header className="site-header">
           <div className="topline">
             <span>AN INDEPENDENT SOFTWARE PUBLICATION</span>
-            <span>VOL. 01 — THE FIRST FINDS</span>
+            <span>CURIOUS ABOUT COMPUTING</span>
           </div>
           <a className="masthead" href={sitePath('/')} aria-label="Toolglass home">
             TOOLGLASS<span className="brand-dot">↗</span>
@@ -55,11 +55,11 @@ export default function RootLayout({
             <p>Software worth finding.</p>
             <nav aria-label="Main navigation">
               <a href={sitePath('/')}>Front page</a>
-              <a href={sitePath('/reviews')}>Reviews</a>
+              <a href={sitePath('/reviews')}>Software Finds</a>
               <a href={sitePath('/articles')}>Articles</a>
               <a href={sitePath('/glassary')}>Glassary</a>
               <a href={sitePath('/radar')}>Radar</a>
-              <a href={sitePath('/about')}>About / Methodology</a>
+              <a href={sitePath('/about')}>About</a>
               <a href={sitePath('/submit')}>Submit software</a>
             </nav>
           </div>

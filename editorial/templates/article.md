@@ -1,43 +1,25 @@
 ---
 title:
 slug:
-section:
-article_type:
+article_type: Feature / profile / history / perspective / experiment
 status: DRAFT
 evidence_status:
-tested_version:
-tested_platform:
-tested_date:
 editor: Lucy
-website_ready: false
 ---
 
 # Headline
 
 ## Standfirst
 
-Opening copy goes here.
+What makes this worth reading now? An old idea can be the answer.
 
-## What is it?
+## Story
 
-## Why did Toolglass notice it?
+Build the piece around its people, idea or experiment. Use the sections the
+story needs; there is no prescribed review structure.
 
-## What does it replace?
+## Sources and evidence
 
-## What does it not replace?
-
-## What we actually tested
-
-## What worked
-
-## What didn’t
-
-## Interesting details
-
-## Who should care?
-
-## Toolglass view
-
-## Things still untested
-
-## Toolglass Receipt
+Link the original work and credit its creators. Distinguish public sources,
+interviews, observations and hypotheses. If we ran a test, record its scope
+and limits. Do not imply an interview or runtime test that did not happen.

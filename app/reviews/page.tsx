@@ -1,30 +1,29 @@
 import { reviews } from '@/content/reviews';
 import { sitePath } from '@/lib/utils';
+import { publicSiteUrl } from '@/lib/site';
 import MachineGlyph from '@/components/MachineGlyph';
-export const metadata = { title: 'Reviews & scouting notes' };
+export const metadata = {
+  title: 'Software Finds',
+  description: 'Unusual and useful software, with sources and clear evidence labels.',
+  alternates: { canonical: `${publicSiteUrl}/reviews/` },
+};
 export default function Reviews() {
   return (
     <>
       <div className="page-intro">
         <p className="eyebrow">THE INDEX / {reviews.length} ENTRIES</p>
         <h1>
-          Small projects.
-          <br />
-          Proper attention.
+          Software Finds
         </h1>
         <p className="dek">
-          Software that caught our eye, and the questions we want to answer.
-          Three entries now carry Toolglass evidence; the rest remain clearly
-          labelled scouting notes.
+          Useful ideas, odd experiments and small projects worth knowing about.
+          We say what caught our attention and whether we actually used it.
+          Our older evidence-backed reviews are here too.
         </p>
       </div>
       <div className="review-list">
         {reviews.map((r, i) => (
-          <a
-            className="review-item"
-            href={sitePath('/reviews/' + r.slug)}
-            key={r.slug}
-          >
+          <article className="review-item find-item" key={r.slug}>
             <div className="eyebrow">
               {String(i + 1).padStart(2, '0')} / {r.name}
               <br />
@@ -36,14 +35,19 @@ export default function Reviews() {
                 size={30}
                 className="review-glyph"
               />
-              <h2>{r.headline}</h2>
+              <h2><a href={sitePath('/reviews/' + r.slug)}>{r.headline}</a></h2>
               <p>{r.summary}</p>
+              <p className="small"><strong>Who might care:</strong> {r.audience}</p>
               <p className="review-meta">
                 {r.platforms.split(';')[0]} · {r.licence} · {r.version}
               </p>
+              <div className="find-links">
+                <a href={sitePath('/reviews/' + r.slug)} aria-label={`Read the Toolglass piece on ${r.name}`}>Read the piece ↗</a>
+                <a href={'https://github.com/' + r.repo} aria-label={`Visit the ${r.name} project source`}>Project source ↗</a>
+              </div>
             </div>
-            <span className="badge">{r.evidenceStatus ?? r.status} ↗</span>
-          </a>
+            <span className="badge">{r.evidenceStatus ?? r.status}{!r.sections && ' / NOT TESTED'}</span>
+          </article>
         ))}
       </div>
     </>

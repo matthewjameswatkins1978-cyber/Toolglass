@@ -1,8 +1,8 @@
 ---
 title:
 slug:
-section: Scout Notes
-article_type: Scout Note
+section: Software Finds
+article_type: Software Find
 status: DRAFT
 evidence_status:
 editor: Lucy
@@ -10,14 +10,16 @@ editor: Lucy
 
 # Headline
 
-## Standfirst
+## What it does and why we noticed it
 
-## Why we noticed it
+## Who might care
 
-## What happened when we tried
+## Creator and sources
 
-## What we did not test
+Link to the creator, official project or primary source.
 
-## Why we may revisit it
+## What we actually did
 
-## Toolglass Receipt
+Say plainly whether we used it. Source inspection is not a runtime test.
+If we ran anything, record the version, task, result and boundary. No score,
+verdict, follow-up test or publication promise is required.

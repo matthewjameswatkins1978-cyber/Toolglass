@@ -1,5 +1,8 @@
 # Toolglass Editorial Queue
 
+Track pieces that merit attention, not editions or quotas. Park leads without
+a publishing commitment. Existing rows retain their historical labels.
+
 | Article | Slug | Type | Evidence | Draft | Editor | Status | Website | Published |
 |---|---|---|---|---|---|---|---|---|
 | Spaghetti | spaghetti | Full Review | TESTED | yes | Lucy | PUBLISHED | website content | 7 September 2026 |

@@ -1,12 +1,12 @@
 # Toolglass
 
-**Useful software, inspected rather than merely applauded.**
+**Curiosity first. The verdict can wait.**
 
 [Read Toolglass](https://matthewjameswatkins1978-cyber.github.io/Toolglass) · [How the magazine works](https://matthewjameswatkins1978-cyber.github.io/Toolglass/about)
 
-Toolglass is an independent, evidence-led magazine about software tools, developer workflows and the odd inventions at the edge of technology. A hands-on review should show what was actually tried. A scouting note should say plainly that it wasn't. The distinction is the editorial principle, not a small-print disclaimer.
+Toolglass is an independent magazine about how computing works, the people who shaped it and the unusual software worth finding. Features, profiles, histories, perspectives and experiments run alongside Software Finds. A find is an interesting lead, not a requirement to review or test it. Existing reviews retain their evidence and URLs.
 
-Toolglass publishes when a piece is ready. Its catalogue includes three evidence-backed reviews: Spaghetti was tested, Atlas was inspected with focused harness tests, and TermAI was build-blocked before launch. Other entries remain clearly labelled scouting notes.
+Toolglass publishes when a piece is ready, not on a schedule.
 
 ## Run the site locally
 
@@ -29,13 +29,15 @@ The workflow also accepts an HTTPS `specific_url` for a one-project dry-run repo
 
 `content/reviews.ts` owns the typed editorial records. `app/reviews/[slug]/page.tsx` is the shared article template. Each record includes replacement boundaries, facts, sources and a proposed test. Change evidence status only with matching recorded evidence; inspected and tested records include their bounded evidence notes and receipts.
 
-`app/page.tsx` holds the curated front page. `app/about/page.tsx` explains methodology. Shared typography, responsive layouts and navigation live in `app/globals.css` and `app/layout.tsx`.
+`app/page.tsx` holds the curated front page. The cover can bring an older piece back without redating it or republishing it in the feed. `app/about/page.tsx` explains methodology. Shared typography, responsive layouts and navigation live in `app/globals.css` and `app/layout.tsx`.
 
 ## Editorial workflow
 
-The public canonical repository is [matthewjameswatkins1978-cyber/Toolglass](https://github.com/matthewjameswatkins1978-cyber/Toolglass). Editorial production stays deliberately file-based:
+The [Toolglass repository](https://github.com/matthewjameswatkins1978-cyber/Toolglass) remains the source. Keep editorial production file-based:
 
-`editorial/inbox/` contains Work drafts; Chat Lucy edits them and marks approved copy in `editorial/approved/`; Work integrates approved prose into `content/reviews.ts`, builds, visually checks, and publishes. `editorial/EDITORIAL-QUEUE.md` is the small shared status board. Reusable structures live in `editorial/templates/`, while voice and evidence rules live in `editorial/house-style/`.
+1. Collect leads or drafts in `editorial/inbox/`. Radar and Scout may find leads without any obligation to use them.
+2. In `editorial/EDITORIAL-QUEUE.md`, park what is not ready; Lucy marks accepted copy in `editorial/approved/`. Choose the template that fits the piece. Testing is optional for Finds, not implied by source inspection.
+3. Integrate only approved copy, verify routes, evidence and sources, and publish through the existing reviewed PR and Pages workflow. A front-page reshuffle is not a new publication or a reason to resend a campaign.
 
 `distribution/` contains the lightweight Toolglass Broadcast layer. The site build generates `sitemap.xml`, `robots.txt`, `feed.xml` and article-specific share cards from the typed review records. `npm run broadcast:build` prepares a campaign manifest and manual outreach drafts; `npm run broadcast:verify` checks evidence labels, canonical URLs and channel-length limits; `npm run broadcast:run -- --mode dry-run` prints the campaign without contacting an external service. The GitHub Actions workflow is manual-dispatch only and defaults to dry-run. Publishing lanes are gated by named repository secrets and write non-secret receipts for idempotency.
 
