@@ -39,7 +39,7 @@ const malloyProfile = articles.find(
 
 // Curated, not date-driven. Choose from already-published articles;
 // re-surfacing a piece does not change its date, URL or feed entry.
-const coverLead = articles.find((article) => article.slug === 'free-as-in-labour')!;
+const coverLead = articles.find((article) => article.slug === 'when-the-first-letter-changes')!;
 const coverProfile = articles.find((article) => article.slug === 'mark-tarver-and-the-art-of-thinking-otherwise')!;
 
 export default function Home() {
