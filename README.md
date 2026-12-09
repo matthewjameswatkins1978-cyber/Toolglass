@@ -1,8 +1,8 @@
 # Toolglass
 
-**Curiosity first. The verdict can wait.**
+**Machines, minds and other curiosities.**
 
-[Read Toolglass](https://matthewjameswatkins1978-cyber.github.io/Toolglass) · [How the magazine works](https://matthewjameswatkins1978-cyber.github.io/Toolglass/about)
+[Read Toolglass](https://matthewjameswatkins1978-cyber.github.io/Toolglass/) · [Follow by RSS](https://matthewjameswatkins1978-cyber.github.io/Toolglass/feed.xml) · [Submit a lead](https://matthewjameswatkins1978-cyber.github.io/Toolglass/submit/) · [How the magazine works](https://matthewjameswatkins1978-cyber.github.io/Toolglass/about/)
 
 Toolglass is an independent magazine about how computing works, the people who shaped it and the unusual software worth finding. Features, profiles, histories, perspectives and experiments run alongside Software Finds. A find is an interesting lead, not a requirement to review or test it. Existing reviews retain their evidence and URLs.
 
