@@ -1,6 +1,7 @@
 import { reviews } from '@/content/reviews';
 import { articles } from '@/content/articles-all';
 import { sitePath } from '@/lib/utils';
+import { commonRoomInvite } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import { radarEntries } from '@/content/radar';
@@ -477,6 +478,16 @@ export default function Home() {
             How we label evidence ↗
           </a>
         </div>
+      </section>
+      <section className="common-room" aria-labelledby="common-room-heading">
+        <div>
+          <p className="eyebrow">READERS’ CORNER</p>
+          <h2 id="common-room-heading">The Toolglass Common Room</h2>
+          <p>Found a curious bit of software? Have something to add to a story? Come and tell us.</p>
+        </div>
+        <a className="read-link" href={commonRoomInvite}>
+          Join us on Discord <span aria-hidden="true">↗</span>
+        </a>
       </section>
     </>
   );
