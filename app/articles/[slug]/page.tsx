@@ -36,7 +36,7 @@ export async function generateMetadata({
   if (!article) return { title: 'Not found' };
 
   const canonical = `${publicSiteUrl}/articles/${article.slug}/`;
-  const previewImage = sitePath(article.heroImage?.src ?? '/og/' + article.slug + '.svg');
+  const previewImage = `${publicSiteUrl}${article.heroImage?.src ?? `/og/${article.slug}.svg`}`;
 
   return {
     title: article.title,
