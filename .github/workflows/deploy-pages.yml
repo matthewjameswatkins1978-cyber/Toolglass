@@ -36,7 +36,7 @@ jobs:
       - name: Build static Toolglass
         run: npm run build
         env:
-          GITHUB_PAGES: 'true'
+          TOOLGLASS_PUBLIC_URL: 'https://toolglass.co.uk'
           BUTTONDOWN_PUBLIC_USERNAME: ${{ vars.BUTTONDOWN_PUBLIC_USERNAME }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
 

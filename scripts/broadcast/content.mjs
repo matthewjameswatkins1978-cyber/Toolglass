@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const ROOT = path.resolve(process.cwd());
-export const SITE_URL = 'https://matthewjameswatkins1978-cyber.github.io/Toolglass';
+export const SITE_URL =
+  process.env.TOOLGLASS_PUBLIC_URL ??
+  'https://matthewjameswatkins1978-cyber.github.io/Toolglass';
 export const SITE_NAME = 'Toolglass';
 export const AUTHOR_NAME = 'Matthew Watkins';
 export const AUTHOR_URL = 'https://github.com/matthewjameswatkins1978-cyber';
