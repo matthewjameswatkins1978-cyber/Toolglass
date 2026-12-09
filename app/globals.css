@@ -341,16 +341,32 @@ footer {
 .notebook-receipt {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
   border: 1px solid var(--ink);
-  padding: 22px;
-  font: 12px/1.3 var(--mono);
-  background: #c4ef66;
+  padding: clamp(18px, 2.5vw, 26px);
+  font: 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.035em;
+  overflow-wrap: anywhere;
+  background-color: #c4ef66;
+  /* A light ink stipple, like a printed plate rather than a flat screen. */
+  background-image: radial-gradient(circle at 1px 1px, rgb(22 32 14 / 13%) 0.55px, transparent 1px);
+  background-size: 5px 5px;
 }
 .notebook-receipt strong {
-  font: 36px/1 var(--serif);
-  letter-spacing: -0.03em;
-  margin: 12px 0 0;
+  font: clamp(1.75rem, 1.2rem + 1.35vw, 2.25rem)/1.08 var(--serif);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin: 9px 0 5px;
+}
+.notebook-receipt span:first-child {
+  align-self: flex-start;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+}
+@media (forced-colors: active) {
+  .notebook-receipt {
+    background-image: none;
+  }
 }
 .recent-grid {
   display: grid;
