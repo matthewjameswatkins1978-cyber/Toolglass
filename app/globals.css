@@ -532,6 +532,30 @@ footer {
 .lab a:hover {
   color: #c4ef66;
 }
+
+.common-room {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 36px;
+  border-top: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  padding: 20px clamp(16px, 3vw, 32px);
+  margin-bottom: 42px;
+  background: #eeeff6;
+}
+.common-room .eyebrow {
+  color: var(--blue);
+}
+.common-room h2 {
+  font: clamp(28px, 3.2vw, 40px)/1.1 var(--serif);
+  margin: 5px 0 8px;
+}
+.common-room .read-link {
+  margin-top: 0;
+  padding: 9px 0;
+}
 footer {
   border-top: 1px solid var(--ink);
   padding-top: 30px;
