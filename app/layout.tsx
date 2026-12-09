@@ -63,6 +63,7 @@ export default function RootLayout({
               <a href={sitePath('/radar')}>Radar</a>
               <a href={sitePath('/about')}>About</a>
               <a href={sitePath('/submit')}>Submit software</a>
+              <a href="https://discord.gg/RwzK4Bvy2A">The Common Room ↗</a>
             </nav>
           </div>
         </header>
@@ -81,6 +82,7 @@ export default function RootLayout({
           <a href={sitePath('/glassary')}>The Glassary ↗</a>
           <a href={sitePath('/about')}>Our editorial approach ↗</a>
           <a href={sitePath('/submit')}>Submit software ↗</a>
+          <a href="https://discord.gg/RwzK4Bvy2A">The Common Room ↗</a>
           <a href={sitePath('/feed.xml')}>RSS feed ↗</a>
           <a href={sitePath('/atom.xml')}>Atom feed ↗</a>
           <a href="https://ko-fi.com/matmusmeows">Support Toolglass ↗</a>
