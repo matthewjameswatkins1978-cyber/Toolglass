@@ -26,13 +26,13 @@ export const metadata: Metadata = {
       'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
     type: 'website',
     url: `${publicSiteUrl}/`,
-    images: [{ url: sitePath('/og/toolglass.svg'), width: 1200, height: 630, alt: 'Toolglass — independent computing magazine' }],
+    images: [{ url: `${publicSiteUrl}/og/toolglass.svg`, width: 1200, height: 630, alt: 'Toolglass — independent computing magazine' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `TOOLGLASS — ${tagline}`,
     description: 'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
-    images: [sitePath('/og/toolglass.svg')],
+    images: [`${publicSiteUrl}/og/toolglass.svg`],
   },
   icons: { icon: `${publicSiteUrl}/favicon.svg` },
 };
