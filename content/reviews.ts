@@ -13,7 +13,8 @@ export type Review = {
   platforms: string;
   licence: string;
   version: string;
-  repo: string;
+  repo?: string;
+  sources?: { label: string; url: string }[];
   catch: string;
   paragraphs: string[];
   nextTest: string;
@@ -33,7 +34,109 @@ export type Review = {
     kind?: string;
   };
 };
+export function reviewSources(review: Review) {
+  if (review.sources?.length) return review.sources;
+  if (!review.repo) return [];
+  const url = `https://github.com/${review.repo}`;
+  return [
+    { label: 'Project repository and README', url },
+    { label: 'Release history', url: `${url}/releases` },
+  ];
+}
+
 export const reviews: Review[] = [
+  {
+    "slug": "lo-rain",
+    "name": "lo-rain",
+    "category": "Desktop curiosities",
+    "headline": "A Mac desktop with a chance of rain",
+    "summary": "lo-rain gives your Mac a little weather of its own. The detail that caught our eye: a window can be a roof.",
+    "what": "Weather effects and interactive wallpapers for macOS.",
+    "replaces": "A static desktop wallpaper, if you want something livelier.",
+    "notReplaces": "A weather forecast or a verified battery-saving utility.",
+    "audience": "Mac users who treat their desktop as somewhere to spend time, not just a place to leave files.",
+    "platforms": "Apple silicon Mac; macOS 14 or later",
+    "licence": "Proprietary, with a trial",
+    "version": "1.3.1",
+    "catch": "The optional animated Lock Screen needs macOS 26 or later. We haven’t measured battery use.",
+    "paragraphs": [],
+    "nextTest": "",
+    "status": "SCOUTED",
+    "evidenceStatus": "PREVIEW / NOT TESTED",
+    "reviewedDate": "10 December 2026",
+    "sections": [],
+    "evidenceNote": "Submitted by the lo.cafe team and picked up by the Toolglass Editorial Desk.",
+    "intro": [
+      "A desktop wallpaper usually sits behind the work. lo-rain gives it a little jurisdiction over the windows themselves. In the developer’s examples, drops catch the title bar and splash, while snow gathers on the Dock. A row of icons becomes a ledge.",
+      "lo-rain is a Mac utility for people who want their desktop to feel less like a flat sheet of glass. You can pick the weather yourself, so it doesn’t need to be miserable outside to make it drizzle. There are busier scenes in the gallery, but the quiet one is the idea I’d come for: something you notice when you stop typing.",
+      "The obvious question is whether a little weather knows when to get out of the way. The developer says the effects pause when the desktop is covered and slow down on battery. Those are sensible choices for an app that’s supposed to sit in the background. We looked at the examples and release notes, not at a battery graph."
+    ],
+    "evidenceBoundary": "We read lo.cafe’s public material. We didn’t install lo-rain or measure its behaviour or battery use.",
+    "sources": [
+      {
+        "label": "lo-rain: official site and examples",
+        "url": "https://lorain.app/"
+      },
+      {
+        "label": "lo-rain release notes",
+        "url": "https://lorain.app/changelog"
+      }
+    ],
+    "art": {
+      "src": "/art/toolglass-lo-rain.svg",
+      "alt": "Blue rain hits the top edges of overlapping computer windows and scatters outward.",
+      "caption": "A title bar makes a surprisingly good roof. Original illustration, not a screenshot.",
+      "kind": "CONCEPT PLATE / INDOOR WEATHER"
+    }
+  },
+  {
+    "slug": "openshelf",
+    "name": "OpenShelf",
+    "category": "Software discovery",
+    "headline": "The shop window that points to the workshop",
+    "summary": "OpenShelf collects open-source desktop apps in one web catalogue, then sends you to the people who actually make them.",
+    "what": "A web catalogue of open-source desktop apps.",
+    "replaces": "Some of the trawling between search results, project pages and GitHub releases.",
+    "notReplaces": "The maintainer’s current download page or an independent security check.",
+    "audience": "Anyone looking for an open-source desktop app without already knowing its name or repository.",
+    "platforms": "Web catalogue for Windows, macOS and Linux apps",
+    "licence": "Free to browse; listed apps retain their own licences",
+    "version": "Web catalogue, checked 10 December 2026",
+    "catch": "The listing we looked at pointed to a genuine release, but not the latest one.",
+    "paragraphs": [],
+    "nextTest": "",
+    "status": "SCOUTED",
+    "evidenceStatus": "PREVIEW / NOT TESTED",
+    "reviewedDate": "10 December 2026",
+    "sections": [],
+    "evidenceNote": "Submitted on behalf of OpenShelf and picked up by the Toolglass Editorial Desk.",
+    "intro": [
+      "Finding the name of a good open-source app is one job. Finding the right download is often another. OpenShelf is a shop window for desktop software: browse by category, compare a few alternatives, then leave through the maintainer’s own door. It gives you a place to start without asking you to trust an unfamiliar download mirror.",
+      "We looked up OBS Studio, the screen-recording and streaming app. The Mac and Windows links pointed to the official project’s GitHub releases, which is exactly where we’d want them to go. The wrinkle was the version: OpenShelf labelled 33.0.1 as latest, while OBS’s own download page showed 33.0.3. A link can lead to the right place and still be a little behind.",
+      "The shelf is most interesting when you don’t yet know which tool you want. Once you’ve chosen one, I’d use the maintainer’s page to make the actual download. A visible ‘last checked’ date next to each version would make that handover clearer. I’d read the directory’s trust scores as prompts to look at the evidence, not as safety ratings."
+    ],
+    "evidenceBoundary": "We compared one listing’s links and its displayed version with the official download page. We didn’t download anything, evaluate how the ratings are produced, or check how common the version lag is.",
+    "sources": [
+      {
+        "label": "OpenShelf: browse the catalogue",
+        "url": "https://openshelf-apps.vercel.app/browse"
+      },
+      {
+        "label": "OpenShelf’s OBS Studio listing",
+        "url": "https://openshelf-apps.vercel.app/app/obs-studio"
+      },
+      {
+        "label": "OBS Project’s own downloads",
+        "url": "https://obsproject.com/download"
+      }
+    ],
+    "art": {
+      "src": "/art/toolglass-openshelf.svg",
+      "alt": "Library cards on a shelf; one card has a blue line running from it to an open door.",
+      "caption": "A good catalogue knows when to send you to the source. Original Toolglass illustration.",
+      "kind": "CONCEPT PLATE / FINDING YOUR WAY"
+    }
+  },
   ...weeklyScouts,
   {
     "slug": "spaghetti",

@@ -1,4 +1,4 @@
-import { reviews } from '@/content/reviews';
+import { reviews, reviewSources } from '@/content/reviews';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import MachineGlyph from '@/components/MachineGlyph';
@@ -43,7 +43,9 @@ export default function Reviews() {
               </p>
               <div className="find-links">
                 <a href={sitePath('/reviews/' + r.slug)} aria-label={`Read the Toolglass piece on ${r.name}`}>Read the piece ↗</a>
-                <a href={'https://github.com/' + r.repo} aria-label={`Visit the ${r.name} project source`}>Project source ↗</a>
+                {reviewSources(r).slice(0, 1).map(({ url }) => (
+                  <a href={url} key={url} aria-label={`Visit the ${r.name} project`}>Visit the project ↗</a>
+                ))}
               </div>
             </div>
             <span className="badge">{r.evidenceStatus ?? r.status}{!r.sections && ' / NOT TESTED'}</span>
