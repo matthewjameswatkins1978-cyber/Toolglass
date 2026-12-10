@@ -5,6 +5,8 @@ import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 import EditorialArt from '@/components/EditorialArt';
+import ComputedPlate from '@/components/ComputedPlate';
+import { extractStats } from '@/lib/marginalia/stats';
 import AnvilDiagram from '@/components/AnvilDiagram';
 
 function MagazinePullQuote({
@@ -271,6 +273,7 @@ export default async function ArticlePage({
               </div>
             ))}
           </dl>
+          {!article.heroImage ? <ComputedPlate stats={extractStats(article)} /> : null}
           {article.toolbox ? (
             <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
               <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
