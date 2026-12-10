@@ -1,0 +1,3 @@
+# Plate SVGs are byte-compared by scripts/tortoise-verify.ts; keep them LF on
+# every platform so parity checks pass on autocrlf Windows checkouts too.
+public/tortoise/*.svg text eol=lf
