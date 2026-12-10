@@ -39,15 +39,4 @@ export const profilePortraits = new Map<string, ProfilePortrait>([
       height: 720,
     },
   }],
-  ['joe-armstrong-the-man-who-put-failure-to-work', {
-    placement: 'archive',
-    art: {
-      src: '/art/people/joe-armstrong.svg',
-      alt: 'Angular portrait of Joe Armstrong with wire glasses and a grey horseshoe moustache beside an Erlang supervision tree.',
-      caption: 'The Restart Plate. An Erlang-style supervisor stands ready to replace a failed worker.',
-      kind: 'PEOPLE / JOE ARMSTRONG',
-      width: 1050,
-      height: 620,
-    },
-  }],
 ]);

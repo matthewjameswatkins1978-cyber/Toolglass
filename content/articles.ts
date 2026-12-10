@@ -1038,12 +1038,12 @@ export const articles: Article[] = [
     "publishedDate": "4 October 2026",
     "readingTime": "10 min read",
     "heroImage": {
-      "src": "/art/joe-armstrong-portrait.webp",
-      "alt": "An engraved editorial portrait of Joe Armstrong with his glasses and moustache, set among Erlang process diagrams and a northern-lights landscape.",
-      "caption": "Joe Armstrong, remembered through the ideas he kept connecting.",
-      "kind": "EDITORIAL PORTRAIT / TOOLGLASS",
-      "width": 1536,
-      "height": 1024
+      "src": "/art/people/joe-armstrong.svg",
+      "alt": "Angular portrait of Joe Armstrong with wire glasses and a grey horseshoe moustache beside an Erlang supervision tree.",
+      "caption": "The Restart Plate. An Erlang-style supervisor stands ready to replace a failed worker.",
+      "kind": "PEOPLE / JOE ARMSTRONG",
+      "width": 1050,
+      "height": 620
     },
     "thesis": "Armstrong designed systems around failure, then kept carrying the same questions into music, hypertext and computing’s forgotten ideas. His life matters as much as the language he helped create.",
     "intro": [
