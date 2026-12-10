@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#f2edcc" opacity=".32"/></pattern>
+<g id="drive"><rect width="180" height="272" rx="19" fill="currentColor" stroke="#d9d5b4" stroke-width="3"/><rect x="18" y="19" width="144" height="225" rx="9" fill="url(#grain)"/><path d="M25 225H155M25 236H155M25 247H103" stroke="#121b23" stroke-width="4"/><circle cx="149" cy="251" r="5" fill="#121b23"/></g></defs>
+<path fill="#16252b" d="M0 0h1200v800H0z"/><path fill="url(#grain)" d="M0 0h1200v800H0z"/><rect x="37" y="37" width="1126" height="726" rx="2" fill="none" stroke="#88958b" stroke-width="2"/>
+<g font-family="monospace" fill="#eee7c8" font-size="28" letter-spacing="3"><text x="78" y="107">THE OFFLINE INDEX</text><text x="983" y="107">FIG. 01</text></g>
+<path d="M78 132H1122M78 716H1122" stroke="#88958b" stroke-width="2"/>
+<use href="#drive" x="180" y="335" color="#69766e"/><use href="#drive" x="510" y="335" color="#d6df8a"/><use href="#drive" x="840" y="335" color="#69766e"/>
+<g font-family="monospace" font-size="42" text-anchor="middle" fill="#16252b"><text x="270" y="448">01</text><text x="600" y="448">02</text><text x="930" y="448">03</text></g>
+<g transform="translate(199 174) rotate(-4 170 69)"><rect x="6" y="9" width="365" height="125" fill="#0b171c"/><rect width="365" height="125" fill="#eee7c8"/><path d="M24 39H343" stroke="#a15145" stroke-width="2"/><g font-family="monospace" fill="#26332e"><text x="24" y="29" font-size="18" letter-spacing="3">CATALOGUE CARD</text><text x="24" y="79" font-size="26">rough-mix-07</text><text x="24" y="106" font-size="17" letter-spacing="2">LOCATION: DRIVE 02</text></g></g>
+<path d="M564 263H600V328m-12-14 12 14 12-14" fill="none" stroke="#d6df8a" stroke-width="5"/>
+<path d="M642 658h43q56 0 56 44m-100-54h-24v18h24z" fill="none" stroke="#d6df8a" stroke-width="5"/><path d="M611 653h-10m10 8h-10" stroke="#d6df8a" stroke-width="3"/>
+<text x="80" y="745" font-family="monospace" fill="#eee7c8" font-size="16" letter-spacing="2">TOOLGLASS / SOFTWARE FINDS</text></svg>

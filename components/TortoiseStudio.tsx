@@ -19,7 +19,7 @@ import {
   type Ink,
   type SegmentBuffer,
 } from '@/lib/tortoise/core';
-import { runTortoise, TortoiseRunError, type RunHandle } from '@/lib/tortoise/runner';
+import { ALLOW_ARBITRARY_CODE, runTortoise, TortoiseRunError, type RunHandle } from '@/lib/tortoise/runner';
 import { EXAMPLES } from '@/lib/tortoise/examples';
 import styles from './TortoiseStudio.module.css';
 
@@ -54,7 +54,16 @@ export default function TortoiseStudio() {
   const [running, setRunning] = useState(false);
   const [animating, setAnimating] = useState(false);
   const [preview, setPreview] = useState('');
-  const [status, setStatus] = useState('Ready. Press Run to draw.');
+  // Public builds (no NEXT_PUBLIC_TORTOISE_ALLOW_EDITABLE=1) execute only
+  // immutable trusted presets: the editor is read-only and Run always
+  // sends the selected preset's shipped code. The runner enforces the
+  // same gate independently (ENGINE-002).
+  const editable = ALLOW_ARBITRARY_CODE;
+  const [status, setStatus] = useState(
+    editable
+      ? 'Ready. Press Run to draw.'
+      : 'Public build: trusted presets only. Pick a preset and press Run.',
+  );
   const [statusError, setStatusError] = useState(false);
   const [hasDrawing, setHasDrawing] = useState(false);
 
@@ -239,7 +248,7 @@ export default function TortoiseStudio() {
       <div className={styles.studio}>
         <section className={styles.panel} aria-label="Program editor">
           <div className={styles.panelHead}>
-            <span>Program — Turtletoy JavaScript</span>
+            <span>{editable ? 'Program — Turtletoy JavaScript' : 'Program — trusted preset (read-only)'}</span>
             <span>{code.length.toLocaleString()} / {LIMITS.maxCodeChars.toLocaleString()} chars</span>
           </div>
           <textarea
@@ -247,10 +256,19 @@ export default function TortoiseStudio() {
             value={code}
             onChange={(ev) => setCode(ev.target.value)}
             spellCheck={false}
+            readOnly={!editable}
+            aria-readonly={!editable}
             aria-label="Tortoise program"
           />
           <div className={styles.controls}>
-            <button type="button" className={`${styles.button} ${styles.buttonPrimary}`} onClick={() => void run(code)} disabled={running || overLimit}>
+            <button
+              type="button"
+              className={`${styles.button} ${styles.buttonPrimary}`}
+              onClick={() =>
+                void run(editable ? code : (EXAMPLES.find((e) => e.slug === presetSlug) ?? first).code)
+              }
+              disabled={running || overLimit}
+            >
               Run
             </button>
             <button type="button" className={styles.button} onClick={onStop} disabled={!running && !animating}>

@@ -11,6 +11,7 @@ export type ArticleSection = {
   blocks?: ArticleBlock[];
   pullQuote?: string | { quote: string; attribution: string };
   diagram?: 'closed-loop' | 'transaction-journal';
+  table?: { caption: string; afterParagraphs: number; headers: string[]; rows: string[][] };
 };
 
 export type Article = {
@@ -32,6 +33,8 @@ export type Article = {
     kind?: string;
     width?: number;
     height?: number;
+    placement?: 'aside';
+    animationSrc?: string;
   };
   notes?: [string, string][];
   toolbox?: { term: string; description: string }[];

@@ -77,7 +77,7 @@ export default function TortoisePage() {
             {LIMITS.maxSegments.toLocaleString()} drawn segments and{' '}
             {(LIMITS.timeoutMs / 1000).toFixed(0)} seconds of running — a program that loops
             forever is stopped when its frame is destroyed. Reading this page draws nothing
-            and runs no reader code; a fresh frame is created only when you press Run.
+            and runs no reader code; a fresh frame is created only when you press Run. This public build executes only the built-in trusted presets above — editable arbitrary programmes are reserved for local experimental builds until frame isolation is proven further.
           </p>
           <p>
             A program has <code>Canvas</code> and <code>Turtle</code> in scope, as on{' '}

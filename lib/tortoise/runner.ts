@@ -16,8 +16,21 @@
 // The token lives only in this closure and the frame glue's closure —
 // programme code (Function-created, global scope only) cannot read it.
 
-import { LIMITS, validateSegmentBuffers, type SegmentBuffer } from './core.ts';
+import { LIMITS, isTrustedPresetCode, validateSegmentBuffers, type SegmentBuffer } from './core.ts';
+import { EXAMPLES } from './examples.ts';
 import { FRAME_HTML } from './frame.ts';
+
+/**
+ * Release gate (ENGINE-002, Lucy's re-review at c2643416): a public
+ * build executes only immutable trusted presets. Arbitrary editable
+ * programme execution exists only in local experimental builds, enabled
+ * explicitly with NEXT_PUBLIC_TORTOISE_ALLOW_EDITABLE=1 (e.g. a local
+ * .env.local for `npm run dev`). The gate is enforced here in the
+ * runner, not just in the UI: in public mode any code that is not
+ * byte-identical to a shipped preset is rejected before a frame exists.
+ */
+export const ALLOW_ARBITRARY_CODE: boolean =
+  process.env.NEXT_PUBLIC_TORTOISE_ALLOW_EDITABLE === '1';
 
 export interface RunOutcome {
   segments: SegmentBuffer;
@@ -32,7 +45,7 @@ export interface RunOutcome {
 }
 
 export class TortoiseRunError extends Error {
-  readonly code: 'timeout' | 'stopped' | 'worker' | 'too-large' | 'malformed';
+  readonly code: 'timeout' | 'stopped' | 'worker' | 'too-large' | 'malformed' | 'untrusted';
 
   constructor(code: TortoiseRunError['code'], message: string) {
     super(message);
@@ -82,6 +95,7 @@ export function runTortoise(
       timer = null;
     }
     window.removeEventListener('message', onMessage);
+    iframe?.removeEventListener('load', onFrameLoad);
     if (iframe) {
       iframe.remove();
       iframe = null;
@@ -97,6 +111,28 @@ export function runTortoise(
 
   const fail = (codeErr: TortoiseRunError['code'], message: string) =>
     settle(() => rejectRun(new TortoiseRunError(codeErr, message)));
+
+  // Send-once guard (ENGINE-002): the run message — programme and token —
+  // is posted exactly once, on the frame's first load. Any later load
+  // means the frame document navigated (a sandboxed frame may navigate
+  // itself; CSP connect-src does not constrain navigation), so the run
+  // is failed and the frame destroyed rather than reposting anything.
+  let frameSent = false;
+  let frameLoads = 0;
+  function onFrameLoad() {
+    if (settled) return;
+    frameLoads += 1;
+    if (frameLoads > 1) {
+      fail('worker', 'Drawing frame navigated unexpectedly; the run was stopped.');
+      return;
+    }
+    if (frameSent || !iframe?.contentWindow) return;
+    frameSent = true;
+    iframe.contentWindow.postMessage(
+      { type: 'tortoise:run', token, code, maxSteps, maxSegments },
+      '*',
+    );
+  }
 
   function onMessage(ev: MessageEvent) {
     if (settled || !iframe) return;
@@ -140,6 +176,18 @@ export function runTortoise(
     return { promise, stop };
   }
 
+  // Public-release gate: only immutable trusted presets may execute.
+  // Editing the textarea cannot widen this — the check is on the exact
+  // code string about to run, against the shipped EXAMPLES programmes.
+  if (!ALLOW_ARBITRARY_CODE && !isTrustedPresetCode(code, EXAMPLES.map((e) => e.code))) {
+    fail(
+      'untrusted',
+      'This public build runs only the built-in trusted presets. ' +
+        'Arbitrary programme execution is available only in local experimental builds.',
+    );
+    return { promise, stop };
+  }
+
   try {
     iframe = document.createElement('iframe');
     iframe.setAttribute('sandbox', 'allow-scripts');
@@ -149,13 +197,7 @@ export function runTortoise(
       'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;';
     iframe.srcdoc = FRAME_HTML;
     window.addEventListener('message', onMessage);
-    iframe.addEventListener('load', () => {
-      if (settled || !iframe?.contentWindow) return;
-      iframe.contentWindow.postMessage(
-        { type: 'tortoise:run', token, code, maxSteps, maxSegments },
-        '*',
-      );
-    });
+    iframe.addEventListener('load', onFrameLoad);
     document.body.appendChild(iframe);
   } catch (e) {
     fail(

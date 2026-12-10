@@ -46,6 +46,54 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
   {
+    "slug": "locseek",
+    "name": "Locseek",
+    "category": "File finding",
+    "headline": "Which drive was that on?",
+    "summary": "Locseek searches by filename on a Mac. Its most appealing trick is remembering what’s on a drive after you unplug it.",
+    "what": "Local search by filename and file details, rather than document contents.",
+    "replaces": "Plugging in archive drives one by one just to see what’s on them.",
+    "notReplaces": "Search inside documents or a backup of the files themselves.",
+    "audience": "Mac users with a pile of project drives and a hazy recollection of which is which.",
+    "platforms": "macOS 12 or later",
+    "licence": "Proprietary; free tier and optional Pro",
+    "version": "Public App Store edition",
+    "catch": "External-drive indexing is a Pro feature. Reconnect the drive to open the file.",
+    "paragraphs": [],
+    "nextTest": "",
+    "status": "SCOUTED",
+    "evidenceStatus": "PREVIEW / NOT TESTED",
+    "reviewedDate": "10 December 2026",
+    "sections": [],
+    "evidenceNote": "A reader submission picked up by the Toolglass Editorial Desk.",
+    "intro": [
+      "You remember calling it ‘rough-mix-07’. You don’t remember whether it went on the silver drive, the black drive, or the little one you took home last Christmas. Locseek is a Mac search app built for the part you do remember: the name.",
+      "The developer’s documentation says Locseek Pro keeps a local index of names from drives you’ve already added, even after you unplug them. That gives a search result a rather pleasing second job: it tells you which drive to go and fetch. The index isn’t a backup, and it won’t tell you what somebody said halfway through the mix.",
+      "The free edition searches Desktop, Documents and Downloads. If most of your files are in those folders, I’d start there. If your archive is a drawer full of disks, the paid feature is the reason to look at Locseek in the first place."
+    ],
+    "evidenceBoundary": "We read the developer’s documentation and App Store listing. We didn’t install Locseek, verify its offline index or compare its speed with Spotlight.",
+    "sources": [
+      {
+        "label": "Locseek’s feature documentation",
+        "url": "https://locseek.com/features/"
+      },
+      {
+        "label": "Locseek’s free and Pro comparison",
+        "url": "https://locseek.com/pricing/"
+      },
+      {
+        "label": "Mac App Store listing",
+        "url": "https://apps.apple.com/us/app/id6789140446"
+      }
+    ],
+    "art": {
+      "src": "/art/toolglass-locseek.svg",
+      "alt": "Three archive drives on a dark field. A catalogue card points to the middle drive, whose cable is disconnected.",
+      "caption": "Which drive should you plug back in? Original Toolglass illustration, not a screenshot.",
+      "kind": "CONCEPT PLATE / THE OFFLINE INDEX"
+    }
+  },
+  {
     "slug": "lo-rain",
     "name": "lo-rain",
     "category": "Desktop curiosities",
