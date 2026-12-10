@@ -1,0 +1,3 @@
+{"region":[4,4],"queries":169,"hilbertMean":3.7159763313609466,"rasterMean":4,"hilbertWins":82,"rasterWins":57}
+{"region":[1,8],"queries":144,"hilbertMean":4.513888888888889,"rasterMean":8,"hilbertWins":144,"rasterWins":0}
+{"region":[8,1],"queries":144,"hilbertMean":4.340277777777778,"rasterMean":1,"hilbertWins":0,"rasterWins":144}

@@ -2080,3 +2080,24 @@ footer > a:not(.footer-brand) {
 .find-item .badge {
   white-space: normal;
 }
+
+/* An editorial aside can carry an original plate without taking over the masthead. */
+.article-with-side-art > aside .editorial-art { margin-bottom: 24px; }
+.article-with-side-art > aside .editorial-art img { aspect-ratio: 1; object-fit: contain; }
+.article-with-side-art > aside .editorial-art figcaption { flex-direction: column; gap: .4rem; }
+.article-with-side-art > aside .editorial-art figcaption span:last-child { text-align: left; }
+
+.article-table { margin: 1.2rem 0; overflow-x: auto; }
+.article-table table { width: 100%; border-collapse: collapse; font: 13px/1.45 var(--mono); }
+.article-table caption { text-align: left; padding-bottom: .55rem; }
+.article-table th, .article-table td { padding: .45rem .4rem; border-bottom: 1px solid var(--line); }
+.article-table th { text-align: left; }
+.article-table td { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 680px) {
+  .article-with-side-art > aside { grid-row: 1; }
+  .article-with-side-art > aside .facts, .article-with-side-art > aside > .eyebrow { display: none; }
+  .article-with-side-art > aside .editorial-art { width: min(100%, 275px); margin: 0 auto; }
+  .article-with-side-art { row-gap: 24px; }
+  .article-table table { font-size: 12px; }
+}

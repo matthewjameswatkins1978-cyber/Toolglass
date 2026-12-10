@@ -1,3 +1,4 @@
+import { foldingALineArticle } from './folding-a-line';
 import { cysillArticle } from './cysill-article';
 import { december7Articles } from './weekly-2026-12-07';
 import { resolve01Article } from './resolve01';
@@ -224,6 +225,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  foldingALineArticle,
   cysillArticle,
   ...december7Articles,
   ...november23Articles,
