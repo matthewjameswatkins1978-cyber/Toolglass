@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title description">
+<title id="title">Cynthia Solomon, a portrait in turtle geometry</title>
+<desc id="description">Original angular portrait of Cynthia Solomon with a silver bob and wire-rim glasses, beside a winding Logo-style turtle path on cream paper.</desc>
+<defs>
+  <pattern id="printer" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#202522" opacity=".21"/></pattern>
+  <pattern id="engrave" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#eee9dc" opacity=".42" stroke-width=".8"/></pattern>
+  <clipPath id="field"><rect x="32" y="32" width="656" height="656"/></clipPath>
+</defs>
+<rect width="720" height="720" fill="#eee9dc"/>
+<g clip-path="url(#field)">
+  <rect x="32" y="32" width="656" height="656" fill="url(#printer)"/>
+  <path d="M32 120H437V559H32Z" fill="#6683b7"/>
+  <path d="M32 120H437V559H32Z" fill="url(#printer)"/>
+  <path d="M48 171H429M48 511H429" stroke="#eee9dc" fill="none" opacity=".58"/>
+  <path d="M483 161H637V315H483V198H604V278H520V234H566" fill="none" stroke="#1748a0" stroke-width="5" stroke-linejoin="miter"/>
+  <path d="M566 224 584 234 566 244Z" fill="#c4ef32" stroke="#202522" stroke-width="2"/>
+  <g fill="#eee9dc" stroke="#1748a0" stroke-width="2">
+    <circle cx="483" cy="161" r="5"/><circle cx="637" cy="161" r="4"/><circle cx="637" cy="315" r="4"/>
+    <circle cx="483" cy="315" r="4"/><circle cx="483" cy="198" r="4"/>
+  </g>
+  <path d="M481 383H642M481 489H642m-161-78h93m-93 47h75" fill="none" stroke="#6683b7" stroke-width="1"/>
+  <g fill="#1748a0" font-family="monospace" font-size="13" letter-spacing="2.2">
+    <text x="481" y="370">TURTLE TRACE</text><text x="481" y="404">FORWARD</text><text x="481" y="452">RIGHT 90</text>
+  </g>
+  <path d="M33 560 63 491 144 452 195 435 245 437 298 410 364 447 430 468 467 560Z" fill="#202522"/>
+  <path d="M52 559 85 495 145 465 192 451 157 487 149 560ZM316 430l64 25 58 30 32 75H348l9-54Z" fill="#1748a0"/>
+  <path d="m44 556 44-60 59-30 35-14-32 101h-106zm308-103 87 41 24 65h-102l11-50z" fill="url(#engrave)"/>
+  <path d="M199 394 293 380 319 433 302 482 252 517 190 479l-10-27z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+  <path d="m204 419 56-3 35-30 22 47-13 27-25 20-29-12-10-22z" fill="#6683b7"/>
+  <path d="m252 491 37-12-28 32-32-12z" fill="#c4ef32"/>
+  <path d="M184 459 150 490l38 3-7 24 32 43m104-113 46 37-26 8 6 22-31 46" fill="none" stroke="#eee9dc" stroke-width="2" opacity=".92"/>
+  <path d="M118 328 110 254 124 218 151 170 194 145 252 135 310 150 348 180 373 226 368 303 350 349 309 393 182 414 148 392 128 363Z" fill="#eee9dc" stroke="#202522" stroke-width="4"/>
+  <path d="m118 320 10 43 20 29 34 22 31-13-28-28-9-68 2-72-16-24-21 36z" fill="#6683b7"/>
+  <path d="m350 198 22 28-5 74-19 48-29 37 8-56 10-77Z" fill="#6683b7"/>
+  <path d="M162 292 177 239 212 212 254 202 305 203 334 229 347 273 350 319 336 364 310 388 275 414 231 417 193 396 175 367 165 333Z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+  <path d="m163 295 28-61 19-14-14 49 17 30-15 30 17 70-22-4-18-28-10-40z" fill="#6683b7" opacity=".68"/>
+  <path d="m296 233 35-9 17 49 2 46-21 43-31 34 15-46-5-53Z" fill="#6683b7" opacity=".63"/>
+  <path d="m172 314 24 11 17 74-20-4-18-28z m136-52 26 14 11 39-6 31-20 37 9-71z" fill="url(#printer)"/>
+  <path d="M124 258 140 210 170 173 220 145 254 143 311 157 347 184 361 214 356 254 339 267 331 235 300 224 281 230 287 209 265 224 240 235 245 214 209 243 189 275 176 313 171 370 156 367 138 338Z" fill="#eee9dc"/>
+  <path d="m154 197 38-31 40-16-30 39-27 56-12 51-7 57-15-31-4-66zm84-39 30-12-13 42-31 30 4-24zm77 15 28 20 14 38-18 20-13-27-22-13z" fill="#6683b7" opacity=".75"/>
+  <path d="M132 304 139 252l25-54 29-25m-45 159 4-56 10-32m39-52 26-29m-49 111 16-49 19-22m50-44-23 38m61-36 31 27 19 29" fill="none" stroke="#202522" stroke-width="1.45" opacity=".7"/>
+  <path d="m186 277 12-8 26-1 29 6-5 18-13 9-27-2-15-8zm82-1 14-9 25-2 22 5 4 10-8 13-16 6-23-3-13-8zm-14 1 14-1m-82 0-10-5m157 7 9-9" fill="none" stroke="#1748a0" stroke-width="2.3" stroke-linejoin="round"/>
+  <path d="M207 279q11-5 24 1m53-1q10-6 23-1m-109 28 11 10m95-9 15-6m-7 12 9 4m-121 1 8 7m74-40 2 17 9 17-7 8-15 3-11-3" stroke="#202522" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M218 278q5-5 9 2l-2 8-7-1zM296 276q6-4 10 3l-3 6-7-1z" fill="#202522"/>
+  <path d="M222 348q13-14 33-13l14 5 14-4 17 7-10 10-20 10-27-5z" fill="#202522"/>
+  <path d="M231 348l27-8 10 3 15-2 10 3-14 7-24 3z" fill="#eee9dc"/>
+  <path d="m241 371 16 5 24-3m-53 12 13 6 19 1m-49-61 9-5m85 10 7 4" fill="none" stroke="#202522" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M32 559H688V688H32Z" fill="#eee9dc"/>
+  <path d="M32 559H688" stroke="#202522" stroke-width="2"/>
+  <g font-family="monospace" fill="#202522" letter-spacing="2">
+    <text x="56" y="84" font-size="15">PEOPLE / LOGO</text>
+    <text x="52" y="628" font-size="35" letter-spacing=".5">CYNTHIA SOLOMON</text>
+    <text x="57" y="653" font-size="12">A LINE IS SOMETHING YOU CAN COMMAND</text>
+  </g>
+  <path d="M618 615H651V648H618Z" fill="#c4ef32" stroke="#202522" stroke-width="2"/>
+  <path d="m626 637 9-13 9 13z" fill="none" stroke="#202522" stroke-width="1.6"/>
+</g>
+<rect x="32" y="32" width="656" height="656" stroke="#202522" stroke-width="2" fill="none"/>
+</svg>
