@@ -75,3 +75,55 @@ untrusted; this is magazine-grade isolation, not a formal sandbox proof.
 Keep plates light: `circle(radius, 360, steps)` takes an explicit step
 count — the upstream default produces ~70k segments for a full circle.
 Aim for a few thousand segments per plate.
+
+## Recommended patterns (from TG-TORTOISE-ART-001, GLM Flash)
+
+House treatment for the current compositions is single-ink `ink` on
+paper; the `setInk`/`setWeight` extension exists but is unused there.
+
+**Deterministic PRNG** (mulberry32, fixed seed per composition —
+same seed must always produce the same drawing):
+
+```js
+let seed = 0x5eed1234;               // per-composition constant
+function rnd() {                     // mulberry32
+  seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+  let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+}
+function rrange(a, b) { return a + (b - a) * rnd(); }
+```
+
+**Partial arcs without `t.circle`** — `t.circle`'s centre is
+left-of-heading and its heading state makes domes/corner arcs land
+wrong. Compute absolute points instead (angles in degrees, authored
+y-up: 0° = +x, 90° = +y). Pass explicit steps; upstream defaults
+balloon plate size (~30% in GLM's first plates):
+
+```js
+function arc(cx, cy, R, a0deg, a1deg, steps = 24) {
+  const a0 = a0deg * Math.PI / 180, a1 = a1deg * Math.PI / 180;
+  t.pu();
+  t.goto(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R);
+  t.pd();
+  for (let i = 1; i <= steps; i++) {
+    const a = a0 + (a1 - a0) * i / steps;
+    t.goto(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+  }
+  t.pu();
+}
+```
+
+**Y-up authoring seam** — the package frame is y-DOWN (verified by
+rasterising a stem-above-baseline test and pixel-scanning the PNG).
+Programmes authored y-up flip at one seam right after turtle creation:
+
+```js
+const _goto = t.goto.bind(t);
+t.goto = (x, y) => _goto(x, -y);
+```
+
+All ink must flow through `goto` for this to be complete —
+`forward`/`circle` otherwise compute in the package frame directly —
+which is why GLM eliminated every `t.circle` in favour of `arc()`.
