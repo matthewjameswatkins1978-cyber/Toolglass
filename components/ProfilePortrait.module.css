@@ -25,11 +25,6 @@
   text-align: left;
 }
 
-.archive {
-  max-width: 525px;
-  margin-top: 28px;
-}
-
 @media (max-width: 900px) {
   .opening { display: block; }
   .opening .plate { max-width: min(100%, 290px); }

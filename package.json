@@ -6,9 +6,9 @@
     "node": ">=22.13.0"
   },
   "scripts": {
-    "predev": "node scripts/tortoise-margins.mjs",
+    "predev": "node --experimental-strip-types scripts/tortoise-margins.mjs",
     "dev": "vinext dev",
-    "prebuild": "node scripts/broadcast/generate-discovery.mjs && node scripts/tortoise-margins.mjs",
+    "prebuild": "node scripts/broadcast/generate-discovery.mjs && node --experimental-strip-types scripts/tortoise-margins.mjs",
     "build": "vinext build",
     "prepare:pages": "node scripts/prepare-pages.mjs",
     "broadcast:build": "node scripts/broadcast/build-campaign.mjs",
@@ -19,7 +19,7 @@
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",
     "tortoise:prerender": "node scripts/tortoise-prerender.ts",
-    "tortoise:verify-margins": "node scripts/tortoise-margins.mjs --verify",
+    "tortoise:verify-margins": "node --experimental-strip-types scripts/tortoise-margins.mjs --verify",
     "tortoise:verify": "node scripts/tortoise-verify.ts",
     "format": "oxfmt"
   },
