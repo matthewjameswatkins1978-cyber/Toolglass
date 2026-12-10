@@ -48,6 +48,10 @@ export const LIMITS = {
 export interface SvgOptions {
   ink?: Ink;
   weight?: number;
+  /** Optional per-segment style stream (2 floats per segment:
+   *  [inkIndex, weight]; inkIndex -1 and weight 0 mean "host default").
+   *  Produced only when a programme uses the setInk/setWeight extension. */
+  styles?: SegmentBuffer | null;
   /** Paper-coloured background rectangle (editorial plates). */
   background?: boolean;
   title?: string;
@@ -113,19 +117,161 @@ export function segmentsToSvg(segments: SegmentBuffer, opts: SvgOptions = {}): s
   const ink = opts.ink ?? DEFAULT_INK;
   const weight = opts.weight ?? DEFAULT_WEIGHT;
   const size = opts.size ?? 1200;
-  const d = segmentsToPathD(segments);
+  const paths = buildPaths(segments, opts.styles ?? null, ink, weight);
   const parts: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="${size}" height="${size}" role="img">`,
   ];
   if (opts.title) parts.push(`<title>${escapeXml(opts.title)}</title>`);
   if (opts.background) parts.push('<rect x="-100" y="-100" width="200" height="200" fill="#f7f7f2"/>');
-  if (d) {
+  for (const p of paths) {
     parts.push(
-      `<path d="${d}" fill="none" stroke="${ink.hex}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`,
+      `<path d="${p.d}" fill="none" stroke="${p.ink.hex}" stroke-width="${p.weight}" stroke-linecap="round" stroke-linejoin="round"/>`,
     );
   }
   parts.push('</svg>');
   return parts.join('');
+}
+
+export interface StyledRun {
+  points: Float32Array;
+  inkIndex: number;
+  weight: number;
+}
+
+/** Like segmentRuns, but also breaks runs where the per-segment style
+ *  (inkIndex, weight) changes. Without a style stream this is exactly
+ *  segmentRuns with default style markers. */
+export function styledRuns(
+  segments: SegmentBuffer,
+  styles: SegmentBuffer | null | undefined,
+): StyledRun[] {
+  const runs: StyledRun[] = [];
+  const runArrays: (number[] | null)[] = [];
+  let penX = 0;
+  let penY = 0;
+  let started = false;
+  let curInk = -1;
+  let curWeight = 0;
+  for (let i = 0, s = 0; i + 3 < segments.length; i += 4, s += 2) {
+    const x1 = segments[i];
+    const y1 = segments[i + 1];
+    const x2 = segments[i + 2];
+    const y2 = segments[i + 3];
+    if (Math.abs(x2 - x1) <= EPS && Math.abs(y2 - y1) <= EPS) continue;
+    const inkIndex = styles ? styles[s] : -1;
+    const weight = styles ? styles[s + 1] : 0;
+    const styleChanged = started && (inkIndex !== curInk || weight !== curWeight);
+    if (!started || styleChanged || Math.abs(x1 - penX) > EPS || Math.abs(y1 - penY) > EPS) {
+      runs.push({ points: Float32Array.from([x1, y1, x2, y2]), inkIndex, weight });
+      runArrays.push(null);
+    } else {
+      // Accumulate in a plain array (amortised O(1) push); converting a
+      // growing Float32Array per segment would be O(n^2) on long runs.
+      let arr = runArrays[runArrays.length - 1];
+      if (!arr) {
+        arr = Array.from(runs[runs.length - 1].points);
+        runArrays[runArrays.length - 1] = arr;
+      }
+      arr.push(x2, y2);
+    }
+    started = true;
+    curInk = inkIndex;
+    curWeight = weight;
+    penX = x2;
+    penY = y2;
+  }
+  for (let i = 0; i < runs.length; i++) {
+    const arr = runArrays[i];
+    if (arr) runs[i].points = Float32Array.from(arr);
+  }
+  return runs;
+}
+
+export interface BuiltPath {
+  d: string;
+  ink: Ink;
+  weight: number;
+}
+
+/** Build SVG paths from segments, resolving per-segment styles against
+ *  the host defaults. Consecutive runs with the same resolved style are
+ *  merged into one path. With no style stream this yields exactly the
+ *  historic single-path output. */
+export function buildPaths(
+  segments: SegmentBuffer,
+  styles: SegmentBuffer | null | undefined,
+  defaultInk: Ink,
+  defaultWeight: number,
+): BuiltPath[] {
+  const paths: BuiltPath[] = [];
+  for (const run of styledRuns(segments, styles)) {
+    const ink = run.inkIndex >= 0 && run.inkIndex < INKS.length ? INKS[run.inkIndex] : defaultInk;
+    const weight = run.weight > 0 ? run.weight : defaultWeight;
+    const d = runsToPathDs([run.points])[0];
+    const last = paths[paths.length - 1];
+    if (last && last.ink === ink && last.weight === weight) {
+      last.d += d;
+    } else {
+      paths.push({ d, ink, weight });
+    }
+  }
+  return paths;
+}
+
+export function inkById(id: string): Ink | undefined {
+  return INKS.find((i) => i.id === id);
+}
+
+export type BufferValidation =
+  | { ok: true; segments: SegmentBuffer; styles: SegmentBuffer | null }
+  | { ok: false; error: string };
+
+/** Host-side validation of a drawing result buffer (review delta #2).
+ *  Rejects misaligned buffers, over-budget segment counts, mismatched
+ *  style streams and any non-finite or out-of-range values. This is the
+ *  only path by which frame/worker output enters the page. */
+export function validateSegmentBuffers(
+  rawSegments: unknown,
+  rawStyles: unknown,
+  maxSegments: number,
+): BufferValidation {
+  if (!(rawSegments instanceof ArrayBuffer)) {
+    return { ok: false, error: 'Result segments are not an ArrayBuffer.' };
+  }
+  if (rawSegments.byteLength % 16 !== 0) {
+    return { ok: false, error: 'Result segments buffer is misaligned (expected 4 floats per segment).' };
+  }
+  const count = rawSegments.byteLength / 16;
+  if (count > maxSegments) {
+    return { ok: false, error: `Result has ${count} segments, over the ${maxSegments} budget.` };
+  }
+  const segments = new Float32Array(rawSegments);
+  for (let i = 0; i < segments.length; i++) {
+    if (!Number.isFinite(segments[i])) {
+      return { ok: false, error: `Result segment data contains a non-finite coordinate at index ${i}.` };
+    }
+  }
+  let styles: SegmentBuffer | null = null;
+  if (rawStyles !== null && rawStyles !== undefined) {
+    if (!(rawStyles instanceof ArrayBuffer)) {
+      return { ok: false, error: 'Result styles are not an ArrayBuffer.' };
+    }
+    if (rawStyles.byteLength !== count * 8) {
+      return { ok: false, error: 'Result styles buffer does not match the segment count.' };
+    }
+    styles = new Float32Array(rawStyles);
+    for (let i = 0; i < count; i++) {
+      const inkIndex = styles[i * 2];
+      const weight = styles[i * 2 + 1];
+      if (!Number.isFinite(inkIndex) || !Number.isInteger(inkIndex) || inkIndex < -1 || inkIndex >= INKS.length) {
+        return { ok: false, error: `Result styles contain an invalid ink index at segment ${i}.` };
+      }
+      if (!Number.isFinite(weight) || weight < 0 || weight > 10) {
+        return { ok: false, error: `Result styles contain an invalid line weight at segment ${i}.` };
+      }
+    }
+  }
+  return { ok: true, segments, styles };
 }
 
 function escapeXml(s: string): string {

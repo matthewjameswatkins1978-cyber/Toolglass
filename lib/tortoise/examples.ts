@@ -2,8 +2,8 @@
 //
 // OWNERSHIP: illustration development (TG-TORTOISE-ART-001, GLM Flash)
 // owns this file and the static plates generated from it. The engine
-// (TG-TORTOISE-ENGINE-001) owns core.ts, collect.ts, worker.ts,
-// runner.ts and the studio component. Agreed interface:
+// (TG-TORTOISE-ENGINE-001) owns core.ts, collect.ts, frame.ts,
+// frame-glue.ts, runner.ts and the studio component. Agreed interface:
 //
 //   - Programs are Turtletoy.net-style JavaScript: `Canvas` and
 //     `Turtle` are in scope; define `function walk(i) { ... }` to draw
@@ -14,7 +14,8 @@
 //     weight are chosen by the reader/host, never by the program.
 //   - Limits: 32,000 characters, 100,000 walk steps, 250,000 segments,
 //     10 seconds wall clock (see core.ts LIMITS).
-//   - No DOM, storage or network: fetch/XHR/WebSocket/Worker throw.
+//   - No DOM, storage or network: programmes run in an opaque-origin
+//     sandboxed frame under a restrictive CSP; fetch/XHR/WebSocket throw.
 //   - Determinism: avoid Math.random (output must be reproducible);
 //     vary shape with i and trigonometry instead.
 //   - Each entry needs a unique slug (the prerendered plate file is

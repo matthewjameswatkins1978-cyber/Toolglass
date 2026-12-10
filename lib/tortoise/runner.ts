@@ -1,28 +1,38 @@
 // The Tortoise — host-side runner.
 //
-// Spawns a fresh drawing worker per run, enforces the wall-clock limit
-// by terminating it, and returns the collected segments as a
-// Float32Array. Nothing here evaluates reader code in the page: the
-// code string is only ever posted to the worker.
+// Each run creates a disposable sandboxed iframe (opaque origin,
+// restrictive CSP — see frame-glue.ts), posts the programme to it, and
+// destroys it when the run settles for any reason: result, timeout or
+// Stop. Reader code therefore never executes in the magazine origin at
+// all, and a runaway synchronous loop dies with its frame when the host
+// removes it after the timeout.
 //
-// The worker module (and therefore the upstream turtletoy interpreter)
-// is a separate chunk that the browser fetches on first Run — a static
-// Tortoise illustration on a page loads no interpreter at all.
+// Results are validated before anything enters the page (review
+// delta #2): messages must come from this run's frame, carry this run's
+// unguessable token and the expected type, and the segment/style
+// buffers must be aligned, within budget and finite (core.ts
+// validateSegmentBuffers). Only the first valid terminal message
+// settles a run; forged or malformed messages are ignored or rejected.
+// The token lives only in this closure and the frame glue's closure —
+// programme code (Function-created, global scope only) cannot read it.
 
-import { LIMITS, type SegmentBuffer } from './core.ts';
+import { LIMITS, validateSegmentBuffers, type SegmentBuffer } from './core.ts';
+import { FRAME_HTML } from './frame.ts';
 
 export interface RunOutcome {
   segments: SegmentBuffer;
+  /** Per-segment styles, or null when the programme used no setInk/setWeight. */
+  styles: SegmentBuffer | null;
   truncated: boolean;
   truncatedBy: 'segments' | 'steps' | null;
-  /** Reader-program error message, if it threw. Segments drawn before
+  /** Reader-programme error message, if it threw. Segments drawn before
    *  the error are still returned. */
   error: string | null;
   elapsedMs: number;
 }
 
 export class TortoiseRunError extends Error {
-  readonly code: 'timeout' | 'stopped' | 'worker' | 'too-large';
+  readonly code: 'timeout' | 'stopped' | 'worker' | 'too-large' | 'malformed';
 
   constructor(code: TortoiseRunError['code'], message: string) {
     super(message);
@@ -33,22 +43,31 @@ export class TortoiseRunError extends Error {
 
 export interface RunHandle {
   promise: Promise<RunOutcome>;
-  /** Terminate the worker immediately (interruption). */
+  /** Destroy the frame immediately (interruption). */
   stop: () => void;
 }
 
-let nextId = 1;
+function newToken(): string {
+  const c = globalThis.crypto as Crypto | undefined;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+  return `tortoise-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+}
+
+const RESULT_TYPE = 'tortoise:result';
 
 export function runTortoise(
   code: string,
   opts: { timeoutMs?: number; maxSteps?: number; maxSegments?: number } = {},
 ): RunHandle {
   const timeoutMs = opts.timeoutMs ?? LIMITS.timeoutMs;
-  let worker: Worker | null = null;
-  let timer: ReturnType<typeof setTimeout> | null = null;
-  let settled = false;
+  const maxSegments = Math.min(opts.maxSegments ?? LIMITS.maxSegments, LIMITS.maxSegments);
+  const maxSteps = Math.min(opts.maxSteps ?? LIMITS.maxSteps, LIMITS.maxSteps);
+  const token = newToken();
   const started = Date.now();
-  const id = nextId++;
+
+  let settled = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  let iframe: HTMLIFrameElement | null = null;
 
   let resolveRun!: (o: RunOutcome) => void;
   let rejectRun!: (e: unknown) => void;
@@ -57,87 +76,102 @@ export function runTortoise(
     rejectRun = reject;
   });
 
-  const finish = (fn: () => void) => {
+  const destroyFrame = () => {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    window.removeEventListener('message', onMessage);
+    if (iframe) {
+      iframe.remove();
+      iframe = null;
+    }
+  };
+
+  const settle = (fn: () => void) => {
     if (settled) return;
     settled = true;
-    if (timer) clearTimeout(timer);
-    try {
-      worker?.terminate();
-    } catch {
-      /* already gone */
-    }
-    worker = null;
+    destroyFrame();
     fn();
   };
 
-  try {
-    worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-  } catch (e) {
-    finish(() =>
-      rejectRun(
-        new TortoiseRunError(
-          'worker',
-          `The drawing worker could not start (${e instanceof Error ? e.message : String(e)}).`,
-        ),
-      ),
-    );
-    return { promise, stop: () => finish(() => rejectRun(new TortoiseRunError('stopped', 'Stopped.'))) };
-  }
+  const fail = (codeErr: TortoiseRunError['code'], message: string) =>
+    settle(() => rejectRun(new TortoiseRunError(codeErr, message)));
 
-  timer = setTimeout(() => {
-    finish(() =>
-      rejectRun(
-        new TortoiseRunError(
-          'timeout',
-          `Stopped after ${Math.round(timeoutMs / 1000)}s — the program did not finish. ` +
-            'Check for a loop that never returns false from walk(i).',
-        ),
-      ),
-    );
-  }, timeoutMs);
-
-  worker.onmessage = (ev: MessageEvent) => {
-    const msg = ev.data as {
-      id?: number;
-      type?: string;
-      segments?: ArrayBuffer;
-      truncated?: boolean;
-      truncatedBy?: 'segments' | 'steps' | null;
-      error?: string | null;
-      message?: string;
-    };
-    if (!msg || msg.id !== id) return;
-    if (msg.type === 'error') {
-      finish(() => rejectRun(new TortoiseRunError('too-large', msg.message ?? 'Program rejected.')));
+  function onMessage(ev: MessageEvent) {
+    if (settled || !iframe) return;
+    // Only this run's frame may settle this run.
+    if (ev.source !== iframe.contentWindow) return;
+    const data = ev.data as {
+      type?: unknown;
+      token?: unknown;
+      segments?: unknown;
+      styles?: unknown;
+      truncated?: unknown;
+      truncatedBy?: unknown;
+      error?: unknown;
+    } | null;
+    if (!data || data.type !== RESULT_TYPE || data.token !== token) return;
+    const validation = validateSegmentBuffers(data.segments, data.styles ?? null, maxSegments);
+    if (!validation.ok) {
+      fail('malformed', `Drawing rejected: ${validation.error}`);
       return;
     }
-    const segments = new Float32Array(msg.segments ?? new ArrayBuffer(0));
-    finish(() =>
+    settle(() =>
       resolveRun({
-        segments,
-        truncated: Boolean(msg.truncated),
-        truncatedBy: msg.truncatedBy ?? null,
-        error: msg.error ?? null,
+        segments: validation.segments,
+        styles: validation.styles,
+        truncated: data.truncated === true,
+        truncatedBy:
+          data.truncatedBy === 'segments' || data.truncatedBy === 'steps' ? data.truncatedBy : null,
+        error: typeof data.error === 'string' ? data.error : null,
         elapsedMs: Date.now() - started,
       }),
     );
-  };
-  worker.onerror = (ev) => {
-    finish(() =>
-      rejectRun(new TortoiseRunError('worker', `Drawing worker failed (${ev.message || 'unknown error'}).`)),
+  }
+
+  const stop = () => fail('stopped', 'Drawing stopped.');
+
+  if (typeof code !== 'string' || code.length === 0 || code.length > LIMITS.maxCodeChars) {
+    fail(
+      'too-large',
+      `Program is empty or longer than ${LIMITS.maxCodeChars.toLocaleString()} characters.`,
     );
-  };
+    return { promise, stop };
+  }
 
-  worker.postMessage({
-    id,
-    code,
-    maxSteps: opts.maxSteps ?? LIMITS.maxSteps,
-    maxSegments: opts.maxSegments ?? LIMITS.maxSegments,
-  });
+  try {
+    iframe = document.createElement('iframe');
+    iframe.setAttribute('sandbox', 'allow-scripts');
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.tabIndex = -1;
+    iframe.style.cssText =
+      'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;';
+    iframe.srcdoc = FRAME_HTML;
+    window.addEventListener('message', onMessage);
+    iframe.addEventListener('load', () => {
+      if (settled || !iframe?.contentWindow) return;
+      iframe.contentWindow.postMessage(
+        { type: 'tortoise:run', token, code, maxSteps, maxSegments },
+        '*',
+      );
+    });
+    document.body.appendChild(iframe);
+  } catch (e) {
+    fail(
+      'worker',
+      `The drawing frame could not start (${e instanceof Error ? e.message : String(e)}).`,
+    );
+    return { promise, stop };
+  }
 
-  return {
-    promise,
-    stop: () =>
-      finish(() => rejectRun(new TortoiseRunError('stopped', 'Drawing stopped.'))),
-  };
+  timer = setTimeout(() => {
+    fail(
+      'timeout',
+      `Stopped after ${Math.round(timeoutMs / 1000)}s — the program did not finish. ` +
+        'Check for a loop that never returns false from walk(i), or long-running setup code.',
+    );
+  }, timeoutMs);
+
+  return { promise, stop };
 }

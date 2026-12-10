@@ -8,7 +8,7 @@ owned separately; neither side edits the other's files.
 
 | Owner | Files |
 | --- | --- |
-| Engine | `lib/tortoise/core.ts`, `collect.ts`, `worker.ts`, `runner.ts`, `components/TortoiseStudio.*`, `app/tortoise/page.tsx`, `scripts/tortoise-*.ts` |
+| Engine | `lib/tortoise/core.ts`, `collect.ts`, `frame.ts`, `frame-glue.ts`, `runner.ts`, `components/TortoiseStudio.*`, `app/tortoise/page.tsx`, `scripts/tortoise-*.ts` |
 | Illustrations | `lib/tortoise/examples.ts` (programmes), `public/tortoise/*.svg` (generated plates — regenerate, don't hand-edit) |
 
 ## Programme shape
@@ -23,10 +23,19 @@ Reader/illustration programmes are Turtletoy.net-style JavaScript:
   matching its canvas and our SVG `viewBox="-100 -100 200 200"`).
 - Do **not** use the bundled-package style `return (i) => {...}` in
   reader programmes — string programmes use `function walk`.
-- Ink and line weight are host choices (see `INKS` / `LINE_WEIGHTS` in
-  `core.ts`), never set by the programme. `Canvas.setpenopacity()` is
-  accepted for Turtletoy.syntax compatibility but has no effect on SVG
-  output (upstream reports geometry only).
+- Ink and line weight default to the reader's host choices (see `INKS` /
+  `LINE_WEIGHTS` in `core.ts`). `Canvas.setpenopacity()` is accepted for
+  turtletoy.net compatibility but has no effect on SVG output (upstream
+  reports geometry only).
+- **Optional Tortoise extension — multiple inks/weights in one drawing:**
+  programmes may call `setInk(id)` (one of `ink`, `blue`, `grey`, `rust`,
+  or a numeric index) and `setWeight(w)` (0.1-10); subsequent segments
+  carry that style, and the SVG groups them into per-style paths.
+  Unknown inks and out-of-range weights are programme errors. This is
+  additive: programmes that never call the helpers behave exactly as
+  before (single host ink), and collected output stays byte-identical.
+  Note these helpers are Tortoise-only — such programmes will not run
+  unchanged on turtletoy.net.
 - Determinism: output must be reproducible from the source alone.
   Avoid `Math.random()` and dates; derive variation from `i` and
   trigonometry. Same code + same ink/weight ⇒ byte-identical SVG.
@@ -34,16 +43,24 @@ Reader/illustration programmes are Turtletoy.net-style JavaScript:
 ## Limits (enforced, `LIMITS` in `core.ts`)
 
 - Code ≤ 32,000 characters; walk steps ≤ 100,000; segments ≤ 250,000;
-  wall clock ≤ 10 s (host terminates the worker).
-- Hitting a limit keeps the partial drawing and says so in the status line.
+  wall clock ≤ 10 s (host destroys the frame).
+- Hitting a limit keeps the partial drawing and says so in the status
+  line. Step-limit exhaustion is detected by the walk wrapper and
+  reported as such (it was previously silent upstream behaviour).
 
 ## Isolation
 
-Programmes run only in a dedicated Web Worker. No DOM, cookies or web
-storage are reachable. During a run, `fetch`, `XMLHttpRequest`,
-`WebSocket`, `EventSource`, `Worker` and `importScripts` are replaced
-with throwing stubs. This is containment for a magazine page, not a
-hardened security sandbox — treat all programme text as untrusted.
+Programmes run only inside a disposable sandboxed iframe with an
+opaque origin and a restrictive CSP (`default-src 'none'`,
+`connect-src 'none'`, no external scripts/imports, no workers). The
+frame therefore has no access to the host page, DOM, cookies,
+`localStorage`, IndexedDB or CacheStorage, and cannot load dynamic
+imports. As a second layer, `fetch`, `XMLHttpRequest`, `WebSocket`,
+`EventSource`, `Worker` and `importScripts` are replaced with throwing
+stubs during a run. The host validates every result (token, type,
+buffer alignment, segment budget, finiteness) before display and
+destroys the frame after each run. Treat all programme text as
+untrusted; this is magazine-grade isolation, not a formal sandbox proof.
 
 ## Adding an illustration
 

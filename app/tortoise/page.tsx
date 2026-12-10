@@ -67,15 +67,17 @@ export default function TortoisePage() {
         </div>
         <div className="prose">
           <p>
-            Programs run inside a dedicated Web Worker, never in this page. The worker has no
-            access to the page itself, your cookies or browser storage, and network calls from
-            a program are refused. Everything is bounded: at most{' '}
+            Programs run inside a disposable sandboxed frame with its own opaque origin,
+            never in this page. The frame cannot reach the page itself, your cookies or
+            browser storage, and a strict content-security policy refuses network calls,
+            dynamic imports and worker creation. The host checks every result before
+            displaying it, and destroys the frame after each run. Everything is bounded: at most{' '}
             {LIMITS.maxCodeChars.toLocaleString()} characters of code,{' '}
             {LIMITS.maxSteps.toLocaleString()} walk steps,{' '}
             {LIMITS.maxSegments.toLocaleString()} drawn segments and{' '}
             {(LIMITS.timeoutMs / 1000).toFixed(0)} seconds of running — a program that loops
-            forever is stopped, and the worker is destroyed. The interpreter itself is a
-            separate file that only loads when you press Run; reading this page loads none of it.
+            forever is stopped when its frame is destroyed. Reading this page draws nothing
+            and runs no reader code; a fresh frame is created only when you press Run.
           </p>
           <p>
             A program has <code>Canvas</code> and <code>Turtle</code> in scope, as on{' '}
@@ -91,7 +93,7 @@ export default function TortoisePage() {
             uses Reinder Nijhoff&rsquo;s standalone{' '}
             <a href="https://github.com/reindernijhoff/turtletoy-package">turtletoy package</a>{' '}
             (MIT licensed) for the turtle itself. Toolglass only adds the studio around it:
-            worker isolation, limits, SVG export and these plates. Illustrations are developed
+            sandboxed-frame isolation, limits, SVG export and these plates. Illustrations are developed
             separately from the engine, against the same small interface.
           </p>
         </div>

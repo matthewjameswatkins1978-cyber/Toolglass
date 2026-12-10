@@ -2,20 +2,19 @@
 
 // The Tortoise studio: a small editable Turtletoy program runner.
 //
-// Reader code is posted to a dedicated worker (lib/tortoise/runner.ts)
-// and never evaluated in this page. The interpreter therefore lives in
-// a separate chunk that loads on first Run; the static plates on the
-// page need no interpreter at all. Ink and line weight are host-side
-// choices applied to the collected segments — changing them redraws
-// the preview and the exported SVG without re-running the program.
+// Reader code is posted to a disposable sandboxed frame
+// (lib/tortoise/runner.ts) and never evaluated in this page. Results
+// are validated on the host before display. Ink and line weight are
+// host-side defaults applied to the collected segments — changing them
+// redraws the preview and the exported SVG without re-running the
+// program (segments tagged by setInk/setWeight keep their own style).
 
 import { useEffect, useRef, useState } from 'react';
 import {
   INKS,
   LIMITS,
   LINE_WEIGHTS,
-  segmentRuns,
-  runsToPathDs,
+  buildPaths,
   segmentsToSvg,
   type Ink,
   type SegmentBuffer,
@@ -27,26 +26,21 @@ import styles from './TortoiseStudio.module.css';
 const ANIMATE_MAX_SEGMENTS = 30_000;
 const ANIMATE_MS = 2_800;
 
-function previewSvg(segments: SegmentBuffer, maxSegments: number, ink: Ink, weight: number): string {
-  const runs = segmentRuns(segments);
-  const parts: string[] = [];
-  let budget = maxSegments;
-  for (const run of runs) {
-    const runSegments = run.length / 2 - 1;
-    if (budget >= runSegments) {
-      parts.push(runsToPathDs([run])[0]);
-      budget -= runSegments;
-    } else if (budget > 0) {
-      parts.push(runsToPathDs([run.slice(0, budget * 2 + 2)])[0]);
-      budget = 0;
-    } else {
-      break;
-    }
-  }
-  const d = parts.join('');
-  const path = d
-    ? `<path d="${d}" fill="none" stroke="${ink.hex}" stroke-width="${weight}" stroke-linecap="round" stroke-linejoin="round"/>`
-    : '';
+function previewSvg(
+  segments: SegmentBuffer,
+  styles: SegmentBuffer | null,
+  maxSegments: number,
+  ink: Ink,
+  weight: number,
+): string {
+  const sliced = segments.slice(0, maxSegments * 4);
+  const slicedStyles = styles ? styles.slice(0, maxSegments * 2) : null;
+  const path = buildPaths(sliced, slicedStyles, ink, weight)
+    .map(
+      (p) =>
+        `<path d="${p.d}" fill="none" stroke="${p.ink.hex}" stroke-width="${p.weight}" stroke-linecap="round" stroke-linejoin="round"/>`,
+    )
+    .join('');
   return `<svg viewBox="-100 -100 200 200" role="img" aria-label="Tortoise drawing">${path}</svg>`;
 }
 
@@ -66,6 +60,7 @@ export default function TortoiseStudio() {
 
   const handleRef = useRef<RunHandle | null>(null);
   const segmentsRef = useRef<SegmentBuffer | null>(null);
+  const stylesRef = useRef<SegmentBuffer | null>(null);
   const rafRef = useRef<number | null>(null);
   const tokenRef = useRef(0);
 
@@ -92,7 +87,7 @@ export default function TortoiseStudio() {
   }, []);
 
   const redraw = (segments: SegmentBuffer) => {
-    setPreview(previewSvg(segments, segments.length / 4, ink, weight));
+    setPreview(previewSvg(segments, stylesRef.current, segments.length / 4, ink, weight));
   };
 
   const run = async (program: string) => {
@@ -109,6 +104,7 @@ export default function TortoiseStudio() {
       handleRef.current = null;
       setRunning(false);
       segmentsRef.current = outcome.segments;
+      stylesRef.current = outcome.styles;
       setHasDrawing(true);
       const count = outcome.segments.length / 4;
       const notes: string[] = [];
@@ -131,7 +127,7 @@ export default function TortoiseStudio() {
           if (started === null) started = now;
           const t = Math.min(1, (now - started) / ANIMATE_MS);
           const shown = Math.max(1, Math.floor(count * t));
-          setPreview(previewSvg(outcome.segments, shown, ink, weight));
+          setPreview(previewSvg(outcome.segments, outcome.styles, shown, ink, weight));
           if (t < 1) {
             rafRef.current = requestAnimationFrame(frame);
           } else {
@@ -178,6 +174,7 @@ export default function TortoiseStudio() {
     const example = EXAMPLES.find((e) => e.slug === presetSlug) ?? first;
     setCode(example.code);
     segmentsRef.current = null;
+    stylesRef.current = null;
     setHasDrawing(false);
     setPreview('');
     setStatusError(false);
@@ -198,14 +195,14 @@ export default function TortoiseStudio() {
   const changeInk = (next: Ink) => {
     setInk(next);
     if (segmentsRef.current && !animating) {
-      setPreview(previewSvg(segmentsRef.current, segmentsRef.current.length / 4, next, weight));
+      setPreview(previewSvg(segmentsRef.current, stylesRef.current, segmentsRef.current.length / 4, next, weight));
     }
   };
 
   const changeWeight = (next: number) => {
     setWeight(next);
     if (segmentsRef.current && !animating) {
-      setPreview(previewSvg(segmentsRef.current, segmentsRef.current.length / 4, ink, next));
+      setPreview(previewSvg(segmentsRef.current, stylesRef.current, segmentsRef.current.length / 4, ink, next));
     }
   };
 
@@ -215,6 +212,7 @@ export default function TortoiseStudio() {
     const svg = segmentsToSvg(segments, {
       ink,
       weight,
+      styles: stylesRef.current,
       background: true,
       title: 'The Tortoise — Toolglass',
       size: 1200,
