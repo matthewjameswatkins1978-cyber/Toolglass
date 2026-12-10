@@ -8,6 +8,23 @@ Toolglass is an independent magazine about how computing works, the people who s
 
 Toolglass publishes when a piece is ready, not on a schedule.
 
+## What's in the pipeline
+
+Toolglass keeps a rolling backlog: the Radar discovery stream and the editorial queue in `editorial/EDITORIAL-QUEUE.md`. Leads are parked there without a publishing commitment, and only approved copy gets integrated. Pieces publish when they're ready; new material currently lands on Mondays.
+
+## Introducing Toolglass
+
+Toolglass went live with HTTPS on 10 December 2026, and from that day it's been introduced to the wider software community:
+
+- Facebook — [HOMELAB](https://facebook.com/groups/1313155490909790/permalink/1507551888136815/) (published); the Linux group post is pending admin approval, and three more groups need a join first
+- Threads and Instagram as @matmus_
+- Reddit — [r/linux](https://www.reddit.com/r/linux/comments/1yhd00e/toolglass_an_independent_magazine_about_small/) and [r/SideProject](https://www.reddit.com/r/SideProject/comments/1yhd0c8/i_built_a_small_independent_magazine_about/) as u/YouHadTooMuchToThink
+- Hacker News and r/opensource drafts prepared, not yet posted
+
+## Credits
+
+Toolglass is written by Matthew Watkins with Lucy (ChatGPT). The launch publicity of 10 December 2026 — the Facebook, Threads, Instagram and Reddit posts — was prepared and published by Muse, Matthew's personal agent.
+
 ## Run the site locally
 
 ```sh
