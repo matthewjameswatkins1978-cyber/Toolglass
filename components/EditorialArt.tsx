@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import { sitePath } from '@/lib/utils';
+import EditorialArtMotion from './EditorialArtMotion';
 
 type EditorialArtProps = {
   src: string;
@@ -9,6 +10,7 @@ type EditorialArtProps = {
   priority?: boolean;
   width?: number;
   height?: number;
+  animationSrc?: string;
 };
 
 export default function EditorialArt({
@@ -19,9 +21,9 @@ export default function EditorialArt({
   priority = false,
   width = 1536,
   height = 1024,
+  animationSrc,
 }: EditorialArtProps) {
-  return (
-    <figure className="editorial-art">
+  const illustration = (
       <img
         src={sitePath(src)}
         alt={alt}
@@ -30,6 +32,10 @@ export default function EditorialArt({
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
       />
+  );
+  return (
+    <figure className="editorial-art">
+      {animationSrc ? <EditorialArtMotion src={sitePath(animationSrc)}>{illustration}</EditorialArtMotion> : illustration}
       <figcaption>
         <span>{kind}</span>
         <span>{caption}</span>
