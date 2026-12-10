@@ -39,7 +39,7 @@ for (const example of selected) {
   const svg = segmentsToSvg(result.segments, {
     ink,
     weight: example.weight,
-    background: true,
+    background: example.background ?? true,
     title: `The Tortoise — ${example.title}`,
     size: 1200,
   });

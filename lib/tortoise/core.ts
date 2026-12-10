@@ -52,8 +52,9 @@ export interface SvgOptions {
    *  [inkIndex, weight]; inkIndex -1 and weight 0 mean "host default").
    *  Produced only when a programme uses the setInk/setWeight extension. */
   styles?: SegmentBuffer | null;
-  /** Paper-coloured background rectangle (editorial plates). */
-  background?: boolean;
+  /** Background rectangle for editorial plates: true = magazine paper
+   *  (#f7f7f2); a string is used verbatim as the fill (e.g. house paper). */
+  background?: boolean | string;
   title?: string;
   /** Standalone document size for exported files. */
   size?: number;
@@ -122,7 +123,9 @@ export function segmentsToSvg(segments: SegmentBuffer, opts: SvgOptions = {}): s
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="${size}" height="${size}" role="img">`,
   ];
   if (opts.title) parts.push(`<title>${escapeXml(opts.title)}</title>`);
-  if (opts.background) parts.push('<rect x="-100" y="-100" width="200" height="200" fill="#f7f7f2"/>');
+  const bgFill =
+    opts.background === true ? '#f7f7f2' : typeof opts.background === 'string' ? opts.background : null;
+  if (bgFill) parts.push(`<rect x="-100" y="-100" width="200" height="200" fill="${bgFill}"/>`);
   for (const p of paths) {
     parts.push(
       `<path d="${p.d}" fill="none" stroke="${p.ink.hex}" stroke-width="${p.weight}" stroke-linecap="round" stroke-linejoin="round"/>`,

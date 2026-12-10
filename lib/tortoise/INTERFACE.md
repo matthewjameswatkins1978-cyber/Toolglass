@@ -64,7 +64,7 @@ untrusted; this is magazine-grade isolation, not a formal sandbox proof.
 
 ## Adding an illustration
 
-1. Add an entry to `EXAMPLES` in `examples.ts` (slug, title, inkId,
+1. Add an entry to `EXAMPLES` in `examples.ts` (slug, title, inkId, optional `background` plate fill — defaults to magazine paper `#f7f7f2`; house plates set `#eee9dc`),
    weight, code). Ink ids: `ink`, `blue`, `grey`, `rust`.
 2. Run `node scripts/tortoise-prerender.ts <slug>` to generate
    `public/tortoise/<slug>.svg`.

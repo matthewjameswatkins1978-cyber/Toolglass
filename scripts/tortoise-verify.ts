@@ -94,7 +94,7 @@ for (const example of EXAMPLES) {
   const expected = segmentsToSvg(result.segments, {
     ink,
     weight: example.weight,
-    background: true,
+    background: example.background ?? true,
     title: `The Tortoise — ${example.title}`,
     size: 1200,
   }) + '\n';
@@ -191,6 +191,11 @@ const t0 = Date.now();
 const longPaths = buildPaths(longSegs, null, INKS[0], 1.5);
 const longMs = Date.now() - t0;
 check('250k-segment path building is fast', longMs < 2000, `${longMs} ms, ${longPaths.length} path(s)`);
+
+check('custom plate background lands verbatim in SVG',
+  segmentsToSvg(new Float32Array([0, 0, 1, 1]), { background: '#eee9dc' }).includes('fill="#eee9dc"'));
+check('default plate background stays magazine paper',
+  segmentsToSvg(new Float32Array([0, 0, 1, 1]), { background: true }).includes('fill="#f7f7f2"'));
 
 console.log(`\n${checks - failures}/${checks} checks passed`);
 process.exit(failures ? 1 : 0);

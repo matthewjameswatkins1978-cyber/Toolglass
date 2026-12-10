@@ -26,6 +26,9 @@ export interface TortoiseExample {
   title: string;
   /** Ink id from core.ts INKS, used for the static plate. */
   inkId: string;
+  /** Optional plate background fill (defaults to magazine paper #f7f7f2;
+   *  house plates may set e.g. #eee9dc so the rect seams into the page). */
+  background?: string;
   weight: number;
   code: string;
 }
