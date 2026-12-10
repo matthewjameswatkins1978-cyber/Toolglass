@@ -84,6 +84,7 @@ export default async function ArticlePage({
     `${article.publishedDate} 12:00:00 GMT`,
   ).toISOString();
 
+  const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/articles/${article.slug}/`;
   const structuredData = {
@@ -133,7 +134,7 @@ export default async function ArticlePage({
         </p>
       </div>
 
-      {article.heroImage ? (
+      {article.heroImage && !sideArt ? (
         <section className="article-art" aria-label="Article illustration">
           <EditorialArt
             src={article.heroImage.src}
@@ -147,7 +148,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className="article-grid magazine-article-grid">
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}`}>
         <article className="prose magazine-article">
           <div className="magazine-intro">
             {article.intro.map((paragraph) => (
@@ -193,9 +194,22 @@ export default async function ArticlePage({
                   return <p key={`${section.heading}-${index}`}>{block.text}</p>;
                 })
               ) : (
-                section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))
+                section.paragraphs.flatMap((paragraph, i) => [
+                  <p key={paragraph}>{paragraph}</p>,
+                  ...(section.table && i + 1 === section.table.afterParagraphs ? [
+                    <div className="article-table" key={section.table.caption}>
+                      <table>
+                        <caption>{section.table.caption}</caption>
+                        <thead><tr>{section.table.headers.map((label) => <th key={label} scope="col">{label}</th>)}</tr></thead>
+                        <tbody>{section.table.rows.map(([label, ...cells]) => (
+                          <tr key={label}><th scope="row">{label}</th>{cells.map((cell, j) => (
+                            <td key={j}>{cell}</td>
+                          ))}</tr>
+                        ))}</tbody>
+                      </table>
+                    </div>,
+                  ] : []),
+                ])
               )}
               {section.diagram ? <AnvilDiagram diagram={section.diagram} /> : null}
               {section.pullQuote ? (
@@ -263,7 +277,8 @@ export default async function ArticlePage({
           <ArticleShare title={article.title} url={articleUrl} hearts={heartService ? { origin: heartService, article: `articles/${article.slug}` } : undefined} />
         </article>
 
-        <aside aria-label="Article notes">
+        <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
+          {sideArt ? <EditorialArt {...sideArt} priority /> : null}
           <p className="eyebrow">
             ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
           </p>
