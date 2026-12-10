@@ -88,6 +88,14 @@ export const december7Articles: Article[] = [
   },
   {
     "slug": "mark-tarver-and-the-art-of-thinking-otherwise",
+    "heroImage": {
+      "src": "/art/toolglass-mark-tarver.svg",
+      "alt": "Angular portrait of Mark Tarver with a close goatee, cobalt parentheses and branching plotter lines.",
+      "caption": "Original vector portrait by Toolglass, with a reference from Tarver’s own site.",
+      "kind": "PEOPLE / PLATE 01",
+      "width": 960,
+      "height": 640
+    },
     "kicker": "PEOPLE / PROGRAMMING LANGUAGES",
     "title": "Mark Tarver and the Art of Thinking Otherwise",
     "subtitle": "From a British telephone exchange to the frontiers of artificial intelligence. Nearly half a century spent asking awkward questions about computers, institutions and the nature of intelligence.",
