@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="560" viewBox="0 0 840 560" role="img" aria-labelledby="title desc">
+<title id="title">Susan Graham: The Tools Look Back</title>
+<desc id="desc">An angular print-like portrait of Susan Graham, with short side-swept hair and a broad smile, beside a cobalt call graph with a returning lime line.</desc>
+<defs>
+ <pattern id="fine" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#202522" opacity=".19"/></pattern>
+ <pattern id="zip" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#eee9dc" stroke-width=".6" opacity=".48"/></pattern>
+ <clipPath id="border"><rect x="24" y="24" width="792" height="512"/></clipPath>
+</defs>
+<path fill="#eee9dc" d="M0 0h840v560H0z"/>
+<g clip-path="url(#border)">
+ <path fill="#1748a0" d="M24 24h421v512H24z"/>
+ <path fill="#6683b7" d="M24 372h421v164H24z"/>
+ <path fill="url(#fine)" d="M24 24h792v512H24z"/>
+ <!-- Registration lines and reverse trace -->
+ <g fill="none" stroke="#eee9dc" opacity=".56">
+  <path d="M42 98h84v368h47M65 118h81v329h45M49 140h119v279h29" stroke-width="1.4"/>
+  <path d="M63 178h38m-38 20h22m-22 20h30m-30 20h16m-16 20h36m-36 20h20m-20 20h30" stroke-width="1"/>
+ </g>
+ <path fill="none" stroke="#c4ef32" stroke-width="3" d="M445 414H795v-146h-52m7-7-7 7 7 7"/>
+ <path fill="none" stroke="#1748a0" stroke-width="3" d="M583 265h29m134 0h-23m-57 28v39h-72m72 0h72m-144 0v23m144-23v23"/>
+ <!-- Independently drawn portrait; dark shapes overprinted onto paper -->
+ <path fill="#202522" d="m76 535 34-57 42-36 80-34 29-30 100 9 33 21 61 27 29 42 21 58z"/>
+ <path fill="#6683b7" d="m112 502 51-48 62-26 37 50 51 57H92zm238 33 41-103 56 15 29 51 13 37z"/>
+ <path fill="url(#zip)" d="m112 502 51-48 62-26 37 50 51 57H92zm238 33 41-103 56 15 29 51 13 37z"/>
+ <path d="m253 385 110-14 4 58-40 46-62-32-18-33z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+ <path d="m256 391 103-20 4 49-37 47-65-35 46-7z" fill="#6683b7" opacity=".72"/>
+ <path d="m229 407 24-10 21 42 54 34-44 26-46-53zm138-10 27 17 17 42-57 23-23-5 39-45z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+ <path d="M202 289q-17-13-20 3t24 39l17-15 158-4 6 11q22 1 28-33t-15-26z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+ <path d="m199 287 13 15m190-24-11 17" fill="none" stroke="#202522" stroke-width="2"/>
+ <path d="M204 253Q205 208 232 184l62-44 76 26 35 63-7 77-24 60-36 35-45 12-50-25-26-46z" fill="#eee9dc" stroke="#202522" stroke-width="4"/>
+ <path d="m205 260 27-34 39 25-39 36 24 57 15 47-27-7-24-43zM385 257l20-27-7 75-25 62-35 33-16-2 27-42 15-46z" fill="#6683b7" opacity=".68"/>
+ <path d="m211 306 19-22 27 55 10 44-28-14zM369 323l24-46-7 61-23 37-19 13z" fill="url(#fine)"/>
+ <!-- Swept hair and short sides: large print blocks and fine cut lines -->
+ <path d="m199 308-27-45 2-61 20-54 32-34 49-24 45-9 33 16 51 20 28 45 7 60-14 57-27 36-1-53-18-34-21-45-31-24-24 11-32 36-51 32-11 27z" fill="#202522"/>
+ <path d="m181 239 12-70 38-42 44-28 61-4-36 30-63 41-29 48zm142-97 29-40 49 20 23 43 7 65-21 38-27-70-32-35z" fill="#6683b7"/>
+ <path d="m187 249 18-75 37-45 59-25 30-4-61 34-48 54zm137-101 31-39 43 24 26 53-2 40-25-45-31-24z" fill="#1748a0"/>
+ <g fill="none" stroke="#eee9dc" stroke-width="2" opacity=".77">
+   <path d="M198 203q22-59 82-83m-74 97q30-60 83-82m-64 59q47-46 99-66m32-11q48 18 58 57m-72-44q49 17 70 62m-57-47q38 22 54 57"/>
+ </g>
+ <path d="m214 249 32-25 39-23 31-36-9 45-27 12-26 11z" fill="#6683b7"/>
+ <!-- Expression: asymmetrical brows, close smiling eyes, broad lifting mouth -->
+ <g fill="none" stroke="#202522" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M235 256q22-13 45 1m48-7q16-18 43-15" stroke-width="4"/>
+  <path d="M233 273q18-15 39-6l9 7m45-6q21-17 44-10m-128 18q17 6 32-1m61-6q14 3 30-2" stroke-width="2.5"/>
+  <path d="M231 281l-8 4m20-1-9 7m140-25 10 4m-13 1 11 7m-80-12 3 23-12 23 10 10 14 1 12-7m-65 5q-15 13-20 29m104-33 10 13 10 17" stroke-width="1.7"/>
+  <path d="M281 380q19 7 38 3m-79-31 7 10m109-10-8 11" stroke-width="1.6" opacity=".75"/>
+ </g>
+ <path d="M249 267q8-6 14-1l1 6-6 4-7-3zm92-10q8-6 14-2l1 5-6 4-8-2z" fill="#1748a0"/>
+ <path d="M252 267h3m89-12h3" stroke="#eee9dc" stroke-width="2"/>
+ <path d="M255 343q22 8 40 4 29-1 57-18-10 32-34 42-35 15-63-28z" fill="#202522"/>
+ <path d="M264 346q30 10 81-11-6 12-14 19-40 22-67-8z" fill="#eee9dc"/>
+ <path d="M257 348q15 19 37 23 25 3 49-21-19 24-40 26-27 2-46-28z" fill="#1748a0"/>
+ <path d="M251 342q12 8 27 7m37-5 34-14" fill="none" stroke="#202522" stroke-width="2" stroke-linecap="round"/>
+ <!-- A profiling chart, not a fabricated historical readout -->
+ <g fill="#eee9dc" stroke="#1748a0" stroke-width="2">
+  <rect x="491" y="248" width="97" height="35"/>
+  <rect x="611" y="245" width="112" height="48"/>
+  <rect x="743" y="248" width="45" height="35"/>
+  <rect x="564" y="355" width="60" height="27"/>
+  <rect x="707" y="355" width="64" height="27"/>
+ </g>
+ <rect x="642" y="253" width="49" height="31" fill="#c4ef32"/>
+ <g fill="#202522" font-family="monospace" font-size="12" letter-spacing="1" text-anchor="middle">
+  <text x="539" y="269">CALL</text><text x="667" y="273">TIME</text><text x="765" y="269">↵</text><text x="594" y="372">SELF</text><text x="739" y="372">CHILD</text>
+ </g>
+ <g fill="#202522">
+  <text x="486" y="87" font-family="monospace" font-size="12" letter-spacing="3">PEOPLE / PLATE 02</text>
+  <text x="483" y="154" font-family="Georgia,serif" font-size="60" letter-spacing="-3">Susan</text>
+  <text x="483" y="211" font-family="Georgia,serif" font-size="60" letter-spacing="-3">Graham</text>
+ </g>
+ <path d="M488 452H795" stroke="#202522"/>
+ <text x="489" y="480" fill="#202522" font-family="monospace" font-size="12" letter-spacing="2">A PROGRAM LEAVES A TRACE</text>
+ <text x="489" y="502" fill="#1748a0" font-family="monospace" font-size="11" letter-spacing="1">CALL GRAPH / GPROF</text>
+</g>
+<rect x="24" y="24" width="792" height="512" fill="none" stroke="#202522" stroke-width="2"/>
+</svg>

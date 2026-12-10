@@ -1,0 +1,36 @@
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 33%);
+  column-gap: clamp(14px, 3vw, 28px);
+  align-items: start;
+}
+
+.plate { min-width: 0; }
+
+.plate :global(.editorial-art) {
+  margin: 0 0 22px;
+}
+
+.plate :global(.editorial-art img) {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.plate :global(.editorial-art figcaption) {
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.plate :global(.editorial-art figcaption span:last-child) {
+  text-align: left;
+}
+
+.archive {
+  max-width: 525px;
+  margin-top: 28px;
+}
+
+@media (max-width: 900px) {
+  .opening { display: block; }
+  .opening .plate { max-width: min(100%, 290px); }
+}

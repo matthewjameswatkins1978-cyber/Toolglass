@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="620" viewBox="0 0 1050 620" role="img" aria-labelledby="title desc">
+<title id="title">Joe Armstrong: the restart plate</title>
+<desc id="desc">A wide geometric portrait of Joe Armstrong with wire glasses and a grey horseshoe moustache, beside a supervision tree where a failed worker is restarted.</desc>
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle r=".8" cx="2" cy="2" fill="#202522" opacity=".25"/></pattern>
+<pattern id="hair" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M1 6 3 0" stroke="#202522" stroke-width=".7" opacity=".55"/></pattern>
+<pattern id="line" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#6683b7" stroke-width="1" opacity=".7"/></pattern>
+<clipPath id="frame"><path d="M28 29h994v562H28z"/></clipPath>
+</defs>
+<path fill="#eee9dc" d="M0 0h1050v620H0z"/>
+<g clip-path="url(#frame)">
+<circle cx="327" cy="314" r="259" fill="#6683b7" opacity=".23"/>
+<circle cx="327" cy="314" r="259" fill="url(#dots)"/>
+<path d="M65 373a264 264 0 0 1 13-129M163 106a259 259 0 0 1 220-49m154 105a263 263 0 0 1 35 62" fill="none" stroke="#1748a0" stroke-width="2"/>
+<path d="M64 604 101 514l99-59 51-33 20-40 116-5 40 39 27 42 103 32 68 114Z" fill="#202522"/>
+<path d="M93 561 204 484l45-70 68 91-34 99H94Z" fill="#1748a0"/>
+<path d="M626 604H414l-84-105 92-78 49 45 89 30z" fill="#1748a0"/>
+<path d="m182 510 52-45 16-51 68 87-31 36-28-28-36 37Zm247-91 40 46 51 27-92 42-94-34Z" fill="#202522"/>
+<path d="M89 559h482v55H89z" fill="url(#line)"/>
+<path d="M271 388 251 445l47 55 47 10 45-40 22-75Z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+<path d="m265 429 38-32 99-7-13 86-39 29-63-33 56-3 20-18z" fill="#6683b7"/>
+<path d="M228 253q-35-17-43 14t26 62l28-3m195-82q25-28 42-11 19 29-16 72l-27 10" fill="#eee9dc" stroke="#202522" stroke-width="4"/>
+<path d="M197 270q13-11 22 16m-12 9 13 10m245-53q-11-8-18 13m15 6-13 17" fill="none" stroke="#1748a0" stroke-width="2.5"/>
+<path d="M216 248l8-97 40-61 73-22 66 13 47 47 10 62-7 84-20 86-47 65-56 18-59-27-37-65-16-60Z" fill="#eee9dc" stroke="#202522" stroke-width="5" stroke-linejoin="round"/>
+<path d="m219 263 6-110 38-63 74-22 66 13 47 47 9 61-21-32-39-51-77-3-52 23-29 54-5 89-4 39z" fill="#6683b7"/>
+<path d="m220 255 6-102 38-63 74-22 64 13 45 46 10 51-30-51-39-29-69 5-50 24-28 60-6 90z" fill="url(#hair)"/>
+<path d="m225 289 17-45 25 53 24 25-4 79-21 12-35-62zm208-113 23 9-3 84-20 91-48 65-55 17-54-25 44-3 57-13 30-69 17-54z" fill="#6683b7" opacity=".54"/>
+<path d="m231 305 25 17 19 45-6 43-33-55zm212-29 8-30-5 67-16 49-26 32 21-59z" fill="url(#dots)"/>
+<path d="M265 178q35-14 67-9m-53 23 43-8m61-16 39 0m-53 17q23-5 43 0" fill="none" stroke="#202522" stroke-width="1.5" opacity=".75"/>
+<path d="M258 216q30-15 59-8m53-4q29-12 56-11" fill="none" stroke="#202522" stroke-width="4" stroke-linecap="round"/>
+<path d="M260 245q28-19 56-6m65-12q21-14 43-8" fill="none" stroke="#202522" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M266 254q23 10 44-5m74-14q21 7 37-6" fill="none" stroke="#202522" stroke-width="1.7" stroke-linecap="round"/>
+<path fill="#202522" d="M281 237q7-5 13-3l5 7-5 8-8 1-5-5zm115-17q6-5 13-3l4 5-4 8-8 2-5-4z"/>
+<path d="M230 227l24 9m-3 2q35-14 72-10 10 2 10 17l-4 20q-5 11-31 15-37 6-45-9l-7-17q-4-12 5-16zm88-3q11-12 23-9m10-3q33-16 64-12 14 2 12 17l-5 21q-3 11-34 16-28 4-31-7l-9-19q-6-10 3-16zm76-7 9-8" fill="none" stroke="#202522" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m355 228-12 48-10 17 12 9 21-4 13-12-10-11-5-25" fill="none" stroke="#202522" stroke-width="2.5"/>
+<path d="M310 302q-15 6-21 22m85-26q17-3 29 10m-89 58q20 15 48 9m-38 13 29 2" fill="none" stroke="#202522" stroke-width="1.8" stroke-linecap="round"/>
+<path d="m282 348 8-21 22-13 32-4 20 0 21-5 19 9 9 21-8 19-6 1 1-18-10-14-27 8-40 2-23 10-3 22-8-6z" fill="#6683b7" stroke="#202522" stroke-width="2"/>
+<path d="m282 348 8-21 22-13 32-4 20 0 21-5 19 9 9 21-8 19-6 1 1-18-10-14-27 8-40 2-23 10-3 22-8-6z" fill="url(#hair)"/>
+<path d="M311 344q19 4 46 2l27-8" fill="none" stroke="#202522" stroke-width="3" stroke-linecap="round"/>
+<path d="M320 354q25 5 50-5" fill="none" stroke="#1748a0" stroke-width="1.3"/>
+<path d="M635 118h339m-339 360h339" fill="none" stroke="#202522"/>
+<g fill="#202522" font-family="monospace">
+<text x="635" y="94" font-size="14" letter-spacing="3">PEOPLE / ERLANG</text>
+<text x="635" y="526" font-size="29" letter-spacing="-.5">JOE ARMSTRONG</text>
+<text x="635" y="552" font-size="13" letter-spacing="2">IF A PROCESS FAILS, RESTART IT.</text>
+<text x="744" y="208" font-size="14" letter-spacing="1">SUPERVISOR</text>
+<text x="639" y="386" font-size="11">WORKER</text><text x="763" y="386" font-size="11">FAILED</text><text x="905" y="386" font-size="11">WORKER</text>
+<text x="831" y="326" font-size="11">RESTART</text>
+</g>
+<g stroke="#1748a0" stroke-width="2.5" fill="none">
+<path d="M800 249v46M669 353v-58h262v58m-131-58v58"/>
+<path d="M822 343q32-27 9-58m0 0 2 13m-2-13-12 5" stroke-dasharray="5 5"/>
+<path d="M778 225h44v24h-44z" fill="#1748a0"/>
+<circle cx="669" cy="353" r="9" fill="#eee9dc"/><circle cx="931" cy="353" r="9" fill="#eee9dc"/>
+<circle cx="800" cy="353" r="12" fill="#c4ef32"/>
+<path d="m796 349 8 8m0-8-8 8" stroke="#202522" stroke-width="1.4"/>
+</g>
+</g>
+<path d="M28 29h994v562H28z" fill="none" stroke="#202522" stroke-width="2"/>
+</svg>

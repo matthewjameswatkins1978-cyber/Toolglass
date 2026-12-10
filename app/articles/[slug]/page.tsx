@@ -5,6 +5,8 @@ import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 import EditorialArt from '@/components/EditorialArt';
+import portraitStyles from '@/components/ProfilePortrait.module.css';
+import { profilePortraits } from '@/content/profile-portraits';
 import ComputedPlate from '@/components/ComputedPlate';
 import { extractStats } from '@/lib/marginalia/stats';
 import AnvilDiagram from '@/components/AnvilDiagram';
@@ -85,6 +87,14 @@ export default async function ArticlePage({
   ).toISOString();
 
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
+  const portrait = profilePortraits.get(article.slug);
+  const introduction = (
+    <div className="magazine-intro">
+      {article.intro.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </div>
+  );
   const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/articles/${article.slug}/`;
   const structuredData = {
@@ -150,11 +160,14 @@ export default async function ArticlePage({
 
       <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}`}>
         <article className="prose magazine-article">
-          <div className="magazine-intro">
-            {article.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+          {portrait?.placement === 'opening' ? (
+            <div className={portraitStyles.opening}>
+              {introduction}
+              <div className={portraitStyles.plate}>
+                <EditorialArt {...portrait.art} />
+              </div>
+            </div>
+          ) : introduction}
           {article.thesis ? (
             <aside className="article-thesis" aria-label="Article thesis">
               <p className="eyebrow">THE THESIS</p>
@@ -228,6 +241,12 @@ export default async function ArticlePage({
               ) : null}
             </section>
           ))}
+
+          {portrait?.placement === 'archive' ? (
+            <div className={`${portraitStyles.plate} ${portraitStyles.archive}`}>
+              <EditorialArt {...portrait.art} />
+            </div>
+          ) : null}
 
           {article.sources.length > 0 ? (
             <>

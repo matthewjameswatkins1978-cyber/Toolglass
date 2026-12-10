@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="880" viewBox="0 0 660 880" role="img" aria-labelledby="title description">
+  <title id="title">Judy Malloy in interleaved ink</title>
+  <desc id="description">An angular portrait of Judy Malloy with a straight fringe and a small hoop earring, set among index cards and branching cobalt lines.</desc>
+  <defs>
+    <pattern id="ledger" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 10.5H11" stroke="#6683b7" stroke-width=".65" opacity=".5"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 2 2-1M0 7 7 0M5 7 7 5" fill="none" stroke="#202522" stroke-width=".8" opacity=".75"/>
+    </pattern>
+    <pattern id="dark-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 7 7 0m-1 8 2-2" fill="none" stroke="#eee9dc" stroke-width=".65" opacity=".42"/>
+    </pattern>
+  </defs>
+  <path fill="#eee9dc" d="M0 0h660v880H0z"/>
+  <path fill="url(#ledger)" d="M23 51h614v801H23z"/>
+  <path d="M24 52H636V851H24ZM24 108H636" fill="none" stroke="#202522" stroke-width="2"/>
+  <g font-family="monospace" fill="#202522">
+    <text x="45" y="87" font-size="15" letter-spacing="2.3">PEOPLE / NARRABASE</text>
+    <text x="614" y="87" font-size="15" text-anchor="end">PLATE 03</text>
+  </g>
+
+  <g fill="none" stroke="#1748a0" stroke-width="2">
+    <path d="M69 218h45v-55h92m-92 55v109H63m51 0v223H63"/>
+    <path d="M522 246h53v128h35m-35 0v181h35m-35-46h-41V660H428"/>
+    <path d="M122 617v48h-62v115h85m283-120v103h122v-70h57"/>
+    <circle cx="114" cy="218" r="5" fill="#eee9dc"/>
+    <circle cx="114" cy="327" r="5" fill="#c4ef32"/>
+    <circle cx="575" cy="374" r="5" fill="#eee9dc"/>
+    <circle cx="550" cy="763" r="5" fill="#c4ef32"/>
+  </g>
+  <g font-family="monospace" fill="#1748a0" font-size="11" letter-spacing="1.2">
+    <text x="65" y="208">[01]</text>
+    <text x="48" y="318">[02]</text>
+    <text x="574" y="236">[05]</text>
+    <text x="581" y="544">[06]</text>
+    <text x="574" y="683">[09]</text>
+  </g>
+
+  <path d="M174 275 Q188 178 267 153 Q333 115 414 150 Q491 167 515 257L519 453L505 502L478 538L435 537L424 564L246 586L207 548L168 539L181 481L167 410Z" fill="#202522"/>
+  <path d="M179 374L185 273Q205 169 300 149L345 139L307 171L250 209L232 262L209 411L218 478L189 508Z" fill="#6683b7"/>
+  <path d="M357 141Q442 143 486 196L510 255L513 454L491 499L455 524L463 456L478 347L469 252L421 189Z" fill="#1748a0"/>
+  <path d="M366 146Q441 161 481 213L500 295L500 446L479 498L465 504L480 452L485 311L468 225L419 185Z" fill="url(#dark-hatch)"/>
+  <path d="M188 437L217 450L227 467L218 514L194 547L172 530Z" fill="url(#dark-hatch)"/>
+
+  <path d="M213 535L248 510L287 497L425 486L451 516L489 545L534 595L557 658L518 697L204 705L117 645L144 590Z" fill="#202522" stroke="#202522" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M141 602L204 556L232 552L257 621L335 698L204 705L117 645Z" fill="#1748a0"/>
+  <path d="M481 544L534 595L557 658L513 690L469 617L439 560Z" fill="#6683b7"/>
+  <path d="M227 560L248 551L282 605L349 694M470 580L502 613L523 655" fill="none" stroke="#eee9dc" stroke-width="1.1" opacity=".75"/>
+  <path d="M287 447L416 438L432 514L410 542L360 583L307 562L268 529Z" fill="#eee9dc" stroke="#202522" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M289 458L416 438L430 513L396 545L340 539L299 509Z" fill="#6683b7"/>
+  <path d="M293 494L337 525L402 523L376 560L359 569L319 553Z" fill="url(#hatch)"/>
+
+  <path d="M235 278L254 220L310 190L378 184L445 211L479 259L475 368L456 414L433 461L398 490L354 500L313 485L270 442L248 399L229 350Z" fill="#eee9dc" stroke="#202522" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M236 279L256 225L297 206L282 276L272 317L286 362L282 410L309 470L269 442L246 394L229 351Z" fill="#6683b7"/>
+  <path d="M441 211L479 260L475 363L450 424L434 460L399 488L359 499L366 480L420 452L442 405L445 358L432 315L447 272Z" fill="#6683b7"/>
+  <path d="M245 318L270 323L283 363L276 401L294 446L263 417L236 348Z" fill="url(#hatch)"/>
+  <path d="M449 395L450 425L432 461L396 490L357 498L365 480L419 453Z" fill="url(#hatch)"/>
+  <path d="M221 340Q202 332 207 368Q214 393 235 396L248 380L237 344Z" fill="#6683b7" stroke="#202522" stroke-width="3"/>
+  <path d="M219 350Q211 361 224 377m-4-15 12 4" fill="none" stroke="#202522" stroke-width="2"/>
+  <path d="M226 382q-15 6-11 22q4 10 14 6q9-4 7-13" fill="none" stroke="#c4ef32" stroke-width="4" stroke-linecap="round"/>
+
+  <path d="M223 330L229 254L246 212L294 179L345 166L397 170L451 196L482 240L482 308L459 286L445 260L432 273L419 266L405 270L389 253L376 258L357 245L349 263L330 254L320 274L299 265L285 285L267 279L246 311Z" fill="#202522"/>
+  <path d="M234 279L245 224L282 193L330 177L353 175L331 194L295 224L272 264L249 285Z" fill="#6683b7"/>
+  <path d="M351 177L390 181L428 196L458 228L473 270L453 247L425 222L398 210L371 196Z" fill="#1748a0"/>
+  <path d="M265 223Q304 187 347 183M267 251l29-35m-12 45 22-29m9 19 18-31m-1 26 9-12m45-35 32 19 17 24m-28-26 18 24" fill="none" stroke="#eee9dc" stroke-width="1.6" opacity=".7"/>
+
+  <g fill="none" stroke="#202522" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M283 316Q306 306 328 316m55-12q21-10 42-2" stroke-width="4"/>
+    <path d="M288 332Q307 322 327 331m56-8q19-11 38-3" stroke-width="3.7"/>
+    <path d="M292 339q16 5 29 1m64-9q13 4 30-2M282 329l-7 7m151-14 9 6m-141 27 17 1m88-14 19-6" stroke-width="1.7"/>
+    <path d="M356 316L353 343L344 371L352 379L369 380L375 371L363 347m-40 38-15 15m80-18 15 15" stroke-width="2.8"/>
+    <path d="M317 414Q335 417 348 410L361 414Q377 413 395 402M329 424Q356 436 381 419" stroke-width="3.1"/>
+    <path d="M336 450Q360 457 380 445m-35 17 14 1m-54-109-14 11m122-12 10-12m-10 51 11-17" stroke-width="1.6"/>
+  </g>
+  <path d="M302 328q6-4 10 0l-2 7-7 1zm91-9q5-5 11-2l-1 7-7 1z" fill="#202522"/>
+  <path d="M285 284Q306 275 330 279m51-5q22-7 41-2" stroke="#1748a0" stroke-width="1.5" fill="none" opacity=".65"/>
+
+  <g font-family="monospace">
+    <path d="M76 685H359l16 16v81H76Z" fill="#6683b7" stroke="#202522" stroke-width="2"/>
+    <path d="M99 669h282l17 17v79H99Z" fill="#eee9dc" stroke="#202522" stroke-width="2"/>
+    <path d="M99 702h299m-34-33v16h34" fill="none" stroke="#1748a0" stroke-width="1.5"/>
+    <path d="M116 688h8m7 0h8m7 0h8" fill="none" stroke="#1748a0" stroke-width="2"/>
+    <text x="119" y="737" font-size="24" letter-spacing="-.8" fill="#202522">JUDY MALLOY</text>
+    <path d="M429 728H504V806H429Z" fill="#1748a0" stroke="#202522" stroke-width="2"/>
+    <path d="M443 748h44m-44 10h35m-35 10h44m-44 10h26" fill="none" stroke="#eee9dc" opacity=".85"/>
+    <path d="M44 814H614" stroke="#202522" stroke-width="1.3"/>
+    <text x="44" y="835" font-size="11" letter-spacing=".9" fill="#202522">UNCLE ROGER / INDEX TO POSSIBLE READINGS</text>
+  </g>
+</svg>
