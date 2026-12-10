@@ -211,6 +211,10 @@ footer {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
+.lead .editorial-art img {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
 .cover-plate .editorial-art img {
   aspect-ratio: 3 / 1;
 }
@@ -896,11 +900,6 @@ footer > a:not(.footer-brand) {
 }
 .newsletter-fields button:hover {
   background: var(--blue);
-}
-.newsletter-pending {
-  border-left: 3px solid var(--blue);
-  padding: 14px 18px;
-  background: #e9edfa;
 }
 .priority-card {
   border: 1px solid var(--ink);
