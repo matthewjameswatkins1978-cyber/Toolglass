@@ -109,6 +109,14 @@ export default function About() {
             It will not affect a test, wording or publication
             decision.
           </p>
+          <h2 id="reader-privacy">Reader privacy</h2>
+          <p>
+            We use Cloudflare Web Analytics to count visits and see how pages
+            load. It does not use cookies or follow readers across websites.
+            {' '}<a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">
+              What Cloudflare measures ↗
+            </a>
+          </p>
           <h2>Corrections belong in the record.</h2>
           <p>
             When a material claim changes or proves wrong, we will update the
