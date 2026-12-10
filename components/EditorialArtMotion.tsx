@@ -43,8 +43,8 @@ export default function EditorialArtMotion({ src, children }: { src: string; chi
       const step = (time: number) => {
         if (token !== generation) return;
         const limit = Math.min(strokes.length, Math.floor((time - start) * strokes.length / duration));
-        for (; done < limit; done++) {
-          const [x1, y1, x2, y2, ink, weight] = strokes[done];
+        while (done < limit) {
+          const [x1, y1, x2, y2, ink, weight] = strokes[done++];
           context.strokeStyle = inks[ink];
           context.lineWidth = weight;
           context.beginPath();
@@ -65,7 +65,7 @@ export default function EditorialArtMotion({ src, children }: { src: string; chi
         setEnabled(false);
         return;
       }
-      loaded ??= fetch(src, { signal: abort.signal }).then(async (response) => {
+      if (!loaded) loaded = fetch(src, { signal: abort.signal }).then(async (response) => {
         if (!response.ok) throw new Error('Plate unavailable');
         const value = await response.json() as number[][];
         if (!Array.isArray(value) || value.length === 0 || value.length > 5000 || value.some((row) =>
