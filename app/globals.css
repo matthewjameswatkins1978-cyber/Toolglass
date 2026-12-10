@@ -2101,3 +2101,21 @@ footer > a:not(.footer-brand) {
   .article-with-side-art { row-gap: 24px; }
   .article-table table { font-size: 12px; }
 }
+
+/* A brief light pass over the stationary masthead; the ink never fades. */
+.masthead-wordmark { position: relative; display: inline-block; }
+.masthead-glint {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: transparent;
+  background: linear-gradient(110deg, transparent 44%, #bed2ff9c 50%, transparent 56%) 100% 0 / 310% 100%;
+  background-clip: text;
+}
+.masthead-wordmark[data-sweeping] .masthead-glint {
+  display: block;
+  animation: masthead-glint 970ms ease-out both;
+}
+@keyframes masthead-glint { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .masthead-wordmark[data-sweeping] .masthead-glint { display: none; } }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import NewsletterSignup from '@/components/NewsletterSignup';
+import MastheadWordmark from '@/components/MastheadWordmark';
 import './globals.css';
 const tagline = 'Machines, minds and other curiosities.';
 
@@ -51,7 +52,7 @@ export default function RootLayout({
             <span>CURIOUS ABOUT COMPUTING</span>
           </div>
           <a className="masthead" href={sitePath('/')} aria-label="Toolglass home">
-            TOOLGLASS<span className="brand-dot">↗</span>
+            <MastheadWordmark /><span className="brand-dot">↗</span>
           </a>
           <div className="navline">
             <p>{tagline}</p>
