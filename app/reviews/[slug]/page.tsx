@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { reviews, checkedDate } from '@/content/reviews';
+import { reviews, checkedDate, reviewSources } from '@/content/reviews';
 import ToolglassReceipt from '@/components/ToolglassReceipt';
 import EditorialArt from '@/components/EditorialArt';
 import { sitePath } from '@/lib/utils';
@@ -129,6 +129,7 @@ export default async function ReviewPage({
   const { slug } = await params;
   const r = reviews.find((r) => r.slug === slug);
   if (!r) notFound();
+  const sources = reviewSources(r);
   const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/reviews/${r.slug}/`;
   const structuredData = {
@@ -213,15 +214,11 @@ export default async function ReviewPage({
             </>
           )}
           <h2>Sources & evidence</h2>
-          <p>
-            <a href={'https://github.com/' + r.repo}>
-              Project repository and README ↗
-            </a>
-            <br />
-            <a href={'https://github.com/' + r.repo + '/releases'}>
-              Release history ↗
-            </a>
-          </p>
+          <ul>
+            {sources.map(({ label, url }) => (
+              <li key={url}><a href={url}>{label} ↗</a></li>
+            ))}
+          </ul>
           <p className="small">
             Public material checked {r.reviewedDate ?? checkedDate}. Version
             labels are the latest stable release returned at that check, where
@@ -265,10 +262,12 @@ export default async function ReviewPage({
               </div>
             ))}
           </dl>
-          <a className="read-link" href={'https://github.com/' + r.repo}>
-            Visit the project ↗
-          </a>
-          <br />
+          {sources[0] && (
+            <>
+              <a className="read-link" href={sources[0].url}>Visit the project ↗</a>
+              <br />
+            </>
+          )}
           <a className="read-link" href={sitePath('/about#evidence')}>
             What our labels mean ↗
           </a>
