@@ -16,7 +16,7 @@ Toolglass keeps a rolling backlog: the Radar discovery stream and the editorial 
 
 Toolglass went live with HTTPS on 10 December 2026, and from that day it's been introduced to the wider software community:
 
-- Facebook — [HOMELAB](https://facebook.com/groups/1313155490909790/permalink/1507551888136815/) (published); the Linux group post is pending admin approval, and three more groups need a join first
+- Facebook — [HOMELAB](https://facebook.com/groups/1313155490909790/permalink/1507551888136815/) and [Linux](https://facebook.com/groups/linuxcppsecrets/permalink/5005154759728369/) (both published); three more groups need a join first
 - Threads and Instagram as @matmus_
 - Reddit — [r/linux](https://www.reddit.com/r/linux/comments/1yhd00e/toolglass_an_independent_magazine_about_small/) and [r/SideProject](https://www.reddit.com/r/SideProject/comments/1yhd0c8/i_built_a_small_independent_magazine_about/) as u/YouHadTooMuchToThink
 - Hacker News and r/opensource drafts prepared, not yet posted
