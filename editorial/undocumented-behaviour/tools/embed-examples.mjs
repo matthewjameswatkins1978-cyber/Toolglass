@@ -8,10 +8,12 @@ const root = new URL('../', import.meta.url); // editorial/undocumented-behaviou
 const read = (p) => readFileSync(new URL(p, root), 'utf8').replace(/\r\n/g, '\n').trimEnd();
 
 const ENTRIES = [
-  { file: 'programs/01-the-prompt.js',   slug: 'the-prompt',    title: 'The Prompt',            inkId: 'ink', weight: 1 },
-  { file: 'programs/02-the-countess.js', slug: 'the-countess',  title: 'The Countess, Engraved', inkId: 'ink', weight: 0.5 },
-  { file: 'programs/04-patent-plate.js', slug: 'patent-plate',  title: 'Patent Plate No. 7',    inkId: 'ink', weight: 0.5 },
-  { file: 'programs/05-over-the-wire.js',slug: 'over-the-wire', title: 'Over the Wire',         inkId: 'ink', weight: 1 },
+  { file: 'programs/01-the-prompt.js',    slug: 'the-prompt',      title: 'The Prompt',             inkId: 'ink', weight: 1 },
+  { file: 'programs/02-the-countess.js',  slug: 'the-countess',    title: 'The Countess, Engraved', inkId: 'ink', weight: 0.5 },
+  { file: 'programs/03-syntax-railway.js',slug: 'syntax-railway',  title: 'The Syntax Railway',     inkId: 'ink', weight: 0.5 },
+  { file: 'programs/04-patent-plate.js',  slug: 'patent-plate',    title: 'Patent Plate No. 7',     inkId: 'ink', weight: 0.5 },
+  { file: 'programs/05-over-the-wire.js', slug: 'over-the-wire',   title: 'Over the Wire',          inkId: 'ink', weight: 1 },
+  { file: 'programs/06-the-first-bug.js', slug: 'the-first-bug',   title: 'The First Bug',          inkId: 'ink', weight: 0.5 },
 ];
 
 const SEED_SLUGS = ['star-polygon', 'rosette', 'spiral-field']; // engine verify.ts references them
