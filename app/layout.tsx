@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { sitePath } from '@/lib/utils';
-import { commonRoomInvite, publicSiteUrl } from '@/lib/site';
+import { publicSiteUrl } from '@/lib/site';
 import NewsletterSignup from '@/components/NewsletterSignup';
 import './globals.css';
 const tagline = 'Machines, minds and other curiosities.';
@@ -62,8 +62,8 @@ export default function RootLayout({
               <a href={sitePath('/glassary')}>Glassary</a>
               <a href={sitePath('/radar')}>Radar</a>
               <a href={sitePath('/about')}>About</a>
-              <a href={sitePath('/submit')}>Submit software</a>
-              <a href={commonRoomInvite}>The Common Room ↗</a>
+              <a href={sitePath('/submit')}>Write to us</a>
+              <a href={sitePath('/#common-room-heading')}>The Common Room</a>
             </nav>
           </div>
         </header>
@@ -81,8 +81,8 @@ export default function RootLayout({
           <a href={sitePath('/articles')}>Articles & essays ↗</a>
           <a href={sitePath('/glassary')}>The Glassary ↗</a>
           <a href={sitePath('/about')}>Our editorial approach ↗</a>
-          <a href={sitePath('/submit')}>Submit software ↗</a>
-          <a href={commonRoomInvite}>The Common Room ↗</a>
+          <a href={sitePath('/submit')}>Write to the editors ↗</a>
+          <a href={sitePath('/#common-room-heading')}>The Common Room</a>
           <a href={sitePath('/feed.xml')}>RSS feed ↗</a>
           <a href={sitePath('/atom.xml')}>Atom feed ↗</a>
           <a href="https://ko-fi.com/matmusmeows">Support Toolglass ↗</a>

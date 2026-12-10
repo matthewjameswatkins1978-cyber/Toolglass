@@ -5,3 +5,5 @@ export const publicSiteUrl =
 export const buttondownUsername = process.env.BUTTONDOWN_PUBLIC_USERNAME;
 
 export const commonRoomInvite = 'https://discord.gg/RwzK4Bvy2A';
+
+export const editorialEmail = 'matthew@biscuitlogic.com';
