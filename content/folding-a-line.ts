@@ -94,6 +94,7 @@ export const foldingALineArticle: MagazineArticle = {
   "sourcesHeading": "Further reading & source files",
   "sourcesIntro": "The research behind the fold, plus the source and data for our own experiment.",
   "sources": [
+    { "label": "Open The Tortoise studio and its built-in plates", "href": "https://toolglass.co.uk/tortoise/" },
     {
       "label": "H. V. Jagadish — Linear Clustering of Objects with Multiple Attributes (1990)",
       "href": "https://doi.org/10.1145/93597.98742"

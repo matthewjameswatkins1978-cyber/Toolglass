@@ -1,0 +1,200 @@
+/* The Tortoise studio — magazine paper, ink rules, mono labels. */
+
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 8px 0 40px;
+}
+
+@media (max-width: 900px) {
+  .studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.panelHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.panelHead span:last-child {
+  color: #555a53;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.editor {
+  flex: 1;
+  width: 100%;
+  min-height: 320px;
+  resize: vertical;
+  border: 0;
+  padding: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.6 var(--mono);
+  tab-size: 2;
+}
+
+.editor:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+
+.preview {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: #ebe9e1;
+  min-height: 320px;
+}
+
+.preview > div {
+  width: 100%;
+}
+
+.preview svg {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  display: block;
+}
+
+.previewEmpty {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #555a53;
+  text-align: center;
+  padding: 24px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.button {
+  font: 12px var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  min-height: 2.5rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.buttonPrimary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.swatch[aria-pressed='true'] {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field select {
+  font: 12px var(--mono);
+  padding: 6px 8px;
+  min-height: 2.5rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid currentColor;
+}
+
+.status {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: #3c403b;
+}
+
+.statusError {
+  color: #a3230a;
+}
+
+.presets {
+  border: 0;
+  margin: 0 0 14px;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.preset {
+  font: 12px var(--mono);
+  padding: 7px 12px;
+  min-height: 2.5rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+
+.preset:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
