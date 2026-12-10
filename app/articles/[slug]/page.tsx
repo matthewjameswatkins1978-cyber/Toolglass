@@ -9,6 +9,13 @@ import ComputedPlate from '@/components/ComputedPlate';
 import { extractStats } from '@/lib/marginalia/stats';
 import AnvilDiagram from '@/components/AnvilDiagram';
 
+// Editorial selection: these stories have a quiet margin and no competing illustration.
+const marginaliaArticles = new Set([
+  'free-as-in-labour',
+  'please-stop-making-ai-sound-so-uncool',
+  'the-thinking-surface',
+]);
+
 function MagazinePullQuote({
   quote,
   attribution,
@@ -273,7 +280,7 @@ export default async function ArticlePage({
               </div>
             ))}
           </dl>
-          {!article.heroImage ? <ComputedPlate stats={extractStats(article)} /> : null}
+          {!article.heroImage && marginaliaArticles.has(article.slug) ? <ComputedPlate stats={extractStats(article)} /> : null}
           {article.toolbox ? (
             <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
               <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
