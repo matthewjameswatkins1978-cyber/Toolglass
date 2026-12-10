@@ -2122,19 +2122,19 @@ footer > a:not(.footer-brand) {
 @media (prefers-reduced-motion: reduce) { .masthead-wordmark[data-sweeping] .masthead-glint { display: none; } }
 
 
-/* The provisional plate occupies its own grid cell; original notes stay
+/* A marginal plate occupies its own grid cell; original notes stay
    after the story on small screens instead of being hidden or moved up. */
-.article-with-turtle-margin { grid-template-rows: auto 1fr; row-gap: 24px; }
-.article-with-turtle-margin > article { grid-column: 1; grid-row: 1 / 3; }
-.article-with-turtle-margin > aside { grid-column: 2; grid-row: 2; }
-.turtle-margin-figure { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
-.turtle-margin-figure .editorial-art { margin: 0; }
-.turtle-margin-figure .editorial-art img { aspect-ratio: 1; object-fit: contain; }
-.turtle-margin-figure .editorial-art figcaption { flex-direction: column; gap: .4rem; }
-.turtle-margin-figure .editorial-art figcaption span:last-child { text-align: left; }
+.article-with-margin-plate { grid-template-rows: auto 1fr; row-gap: 24px; }
+.article-with-margin-plate > article { grid-column: 1; grid-row: 1 / 3; }
+.article-with-margin-plate > aside { grid-column: 2; grid-row: 2; }
+.article-margin-figure { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
+.article-margin-figure .editorial-art { margin: 0; }
+.article-margin-figure .editorial-art img { aspect-ratio: 1; object-fit: contain; }
+.article-margin-figure .editorial-art figcaption { flex-direction: column; gap: .4rem; }
+.article-margin-figure .editorial-art figcaption span:last-child { text-align: left; }
 @media (max-width: 680px) {
-  .article-with-turtle-margin { grid-template-rows: auto auto auto; }
-  .turtle-margin-figure { grid-column: 1; grid-row: 1; width: min(100%, 275px); margin: 0 auto; }
-  .article-with-turtle-margin > article { grid-column: 1; grid-row: 2; }
-  .article-with-turtle-margin > aside { grid-column: 1; grid-row: 3; }
+  .article-with-margin-plate { grid-template-rows: auto auto auto; }
+  .article-margin-figure { grid-column: 1; grid-row: 1; width: min(100%, 275px); margin: 0 auto; }
+  .article-with-margin-plate > article { grid-column: 1; grid-row: 2; }
+  .article-with-margin-plate > aside { grid-column: 1; grid-row: 3; }
 }

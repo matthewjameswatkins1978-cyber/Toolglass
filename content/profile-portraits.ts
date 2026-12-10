@@ -1,7 +1,7 @@
 import type { Article } from './articles';
 
 type ProfilePortrait = {
-  placement: 'opening' | 'archive';
+  placement: 'opening';
   art: NonNullable<Article['heroImage']>;
 };
 

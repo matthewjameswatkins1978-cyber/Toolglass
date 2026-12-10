@@ -83,7 +83,8 @@ export default async function ArticlePage({
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
   const margin = articleMargin(article);
-  const turtlePlate = margin?.type === 'tortoise' ? margin.art : undefined;
+  const marginPlate = margin?.type === 'tortoise' ? <EditorialArt {...margin.art} priority /> :
+    margin?.type === 'interactive' ? <ComputedPlate stats={extractStats(article)} /> : null;
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
@@ -154,7 +155,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${turtlePlate ? ' article-with-turtle-margin' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
@@ -238,12 +239,6 @@ export default async function ArticlePage({
             </section>
           ))}
 
-          {portrait?.placement === 'archive' ? (
-            <div className={`${portraitStyles.plate} ${portraitStyles.archive}`}>
-              <EditorialArt {...portrait.art} />
-            </div>
-          ) : null}
-
           {article.sources.length > 0 ? (
             <>
               <h2>{article.sourcesHeading ?? 'Research & sources'}</h2>
@@ -292,11 +287,7 @@ export default async function ArticlePage({
           <ArticleShare title={article.title} url={articleUrl} hearts={heartService ? { origin: heartService, article: `articles/${article.slug}` } : undefined} />
         </article>
 
-        {turtlePlate ? (
-          <div className="turtle-margin-figure">
-            <EditorialArt {...turtlePlate} priority />
-          </div>
-        ) : null}
+        {marginPlate ? <div className="article-margin-figure">{marginPlate}</div> : null}
 
         <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
           {sideArt ? <EditorialArt {...sideArt} priority /> : null}
@@ -316,7 +307,6 @@ export default async function ArticlePage({
               </div>
             ))}
           </dl>
-          {margin?.type === 'interactive' ? <ComputedPlate stats={extractStats(article)} /> : null}
           {article.toolbox ? (
             <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
               <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
