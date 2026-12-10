@@ -23,7 +23,7 @@ for (const discoveryFile of ['sitemap.xml', 'robots.txt', 'feed.xml', 'atom.xml'
 if (fs.existsSync(path.join(source, 'og'))) {
   fs.cpSync(path.join(source, 'og'), path.join(target, 'og'), { recursive: true });
 }
-for (const publicDirectory of ['art', 'radar', 'terminal-03']) {
+for (const publicDirectory of ['art', 'radar', 'terminal-03', 'tortoise']) {
   if (fs.existsSync(path.join(source, publicDirectory))) {
     fs.cpSync(path.join(source, publicDirectory), path.join(target, publicDirectory), { recursive: true });
   }
@@ -35,7 +35,7 @@ for (const entry of fs.readdirSync(source)) {
   }
   if (entry.endsWith('.html') || entry.endsWith('.rsc')) {
     const route = entry.replace(/\.(html|rsc)$/, '');
-    if (route === 'about' || route === 'reviews' || route === 'submit' || route === 'radar' || route === 'articles' || route === 'glassary') {
+    if (route === 'about' || route === 'reviews' || route === 'submit' || route === 'radar' || route === 'articles' || route === 'glassary' || route === 'tortoise') {
       copyFile(entry, `${route}/index.${entry.endsWith('.html') ? 'html' : 'rsc'}`);
     }
   }
