@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -50,7 +51,24 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/pages
+          name: github-pages-${{ github.run_attempt }}
+
+      # The artifact upload may complete before its metadata is visible to Pages.
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            count="$(timeout 8s gh api -X GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME" --jq '[.artifacts[] | select(.expired == false)] | length' || true)"
+            if [ "$count" = 1 ]; then exit 0; fi
+            if [ "$attempt" != 6 ]; then sleep 3; fi
+          done
+          echo "::error::Expected exactly one Pages artifact for this attempt"
+          exit 1
 
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
