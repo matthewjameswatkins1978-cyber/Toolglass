@@ -5,7 +5,16 @@ import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 import EditorialArt from '@/components/EditorialArt';
+import ComputedPlate from '@/components/ComputedPlate';
+import { extractStats } from '@/lib/marginalia/stats';
 import AnvilDiagram from '@/components/AnvilDiagram';
+
+// Editorial selection: these stories have a quiet margin and no competing illustration.
+const marginaliaArticles = new Set([
+  'free-as-in-labour',
+  'please-stop-making-ai-sound-so-uncool',
+  'the-thinking-surface',
+]);
 
 function MagazinePullQuote({
   quote,
@@ -286,6 +295,7 @@ export default async function ArticlePage({
               </div>
             ))}
           </dl>
+          {!article.heroImage && marginaliaArticles.has(article.slug) ? <ComputedPlate stats={extractStats(article)} /> : null}
           {article.toolbox ? (
             <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
               <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
