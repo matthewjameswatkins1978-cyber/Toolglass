@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Mark Tarver, drawn in planes and plotter lines</title>
+  <desc id="desc">A bald man with a short goatee looks out of a geometric portrait, with cobalt parentheses and branching lines behind him.</desc>
+  <defs>
+    <pattern id="paper-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#202522" opacity=".22"/></pattern>
+    <pattern id="stipple" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#202522" opacity=".43"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#eee9dc" stroke-width=".8" opacity=".37"/></pattern>
+    <clipPath id="field"><rect x="35" y="35" width="890" height="570"/></clipPath>
+  </defs>
+  <rect width="960" height="640" fill="#eee9dc"/>
+  <path d="M35 35H925V605H35Z" fill="none" stroke="#202522" stroke-width="2"/>
+  <g clip-path="url(#field)">
+    <path d="M772 35H925V605H373Z" fill="#1748a0"/>
+    <path d="M486 605 787 35H837L625 605Z" fill="#6683b7"/>
+    <path d="M35 35H925V605H35Z" fill="url(#paper-dot)" opacity=".7"/>
+    <g fill="none" stroke="#1748a0" stroke-width="3">
+      <path d="M531 127Q499 106 518 72M552 117Q530 89 556 63M588 110Q580 79 608 58M632 111Q641 76 675 72M670 122Q692 94 725 101"/>
+      <path d="M119 377h106l46-45h92M226 377l45 46h68m-68-91v-59l40-41h49m-89 191v52h79m-79-202-34-34h-66"/>
+      <circle cx="119" cy="377" r="7"/><circle cx="364" cy="332" r="6"/><circle cx="339" cy="423" r="6"/><circle cx="360" cy="232" r="6"/>
+    </g>
+    <circle cx="271" cy="332" r="8" fill="#c4ef32" stroke="#202522" stroke-width="2"/>
+    <path d="M731 528 783 476h78m-78 0v-57l40-32h59m-59 0-18-38" fill="none" stroke="#eee9dc" stroke-width="2" opacity=".72"/>
+    <circle cx="861" cy="476" r="6" fill="#c4ef32"/><circle cx="881" cy="387" r="5" fill="#eee9dc"/>
+    <path d="M401 605 432 511 474 467 536 442 568 390 647 374 669 443 746 472 785 514 828 605Z" fill="#202522"/>
+    <path d="m431 536 74-55 54-17 59 44-40 97H428zm223-57 45 22 62 104H638Z" fill="#1748a0"/>
+    <path d="m534 447 31-61 85-12 18 70-35 53-32 11-34-17z" fill="#eee9dc" stroke="#202522" stroke-width="3"/>
+    <path d="m572 406 76-31 17 68-40 50-50-20 33-13z" fill="#6683b7"/>
+    <path d="M518 261c-12-26-38-16-36 8 3 30 20 54 39 48l12-21z" fill="#eee9dc" stroke="#202522" stroke-width="4"/>
+    <path d="M502 259q-11-3-9 12t14 23m-4-26 9-3" fill="none" stroke="#202522" stroke-width="3"/>
+    <path d="M515 224Q521 185 546 155 578 124 621 123q53 2 83 39 19 31 17 69l-9 82-34 62-42 37-60-4-39-40-23-56z" fill="#eee9dc" stroke="#202522" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M548 154 621 123q53 2 83 39l-8 24-54-27-64 14-57 64 17-52z" fill="#6683b7"/>
+    <path d="m521 238 55-64-29 86 20 38-21 67-26-54z" fill="#6683b7"/>
+    <path d="m698 182 22 48-9 82-31 61-27-27 22-70 8-58z" fill="#1748a0" opacity=".83"/>
+    <path d="m517 246 29 16 21 36-18 62-28-50zM702 198l15 39-7 71-24 45 1-57z" fill="url(#stipple)"/>
+    <g fill="none" stroke="#202522" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M549 234q22-11 47-4m48-10q19-7 36 4" stroke-width="3.6"/>
+      <path d="M558 251q15-9 34-5m53-6q14-7 29-2" stroke-width="3.6"/>
+      <path d="M555 262q20 9 38-2m50-9q15 8 28-2m-69 32 11-10 11-32 4 26 12 27-12 8-18-2m-41-10-17 28m132-52 11 11" stroke-width="2.6"/>
+      <path d="M570 319q22-12 39-13l20 4 16-7 21 8m-77 23 25 3 35-7m-49 22 32-2" stroke-width="3.5"/>
+      <path d="M550 202q35-20 78-24m-62 38q22-8 43-6m31-5 24 3m-109 90-11 12" stroke-width="1.7" opacity=".8"/>
+    </g>
+    <path d="M565 247q7-6 13-3l4 7-4 7-7-1zM650 238q7-4 13-1l2 7-4 7-8-2z" fill="#202522"/>
+    <path d="m582 341 11 10 19 6 25-5 18-12 6 10-8 24-22 22-44-3-13-24z" fill="#202522"/>
+    <path d="m582 341 11 10 19 6 25-5 18-12 6 10-8 24-22 22-44-3-13-24z" fill="url(#hatch)"/>
+    <path d="m590 356 13 11 22 2 21-13-12 22-26 5z" fill="#6683b7"/>
+    <path d="m596 356 17 5 22-5" fill="none" stroke="#eee9dc" stroke-width="2"/>
+    <path d="m485 497 8 11m11-19 7 10m13-17 7 10m157-3 7-8m9 19 7-9m6 21 7-9m-180 21 51 28 49-29" fill="none" stroke="#eee9dc" stroke-width="2" opacity=".8"/>
+    <g fill="#202522" font-family="monospace">
+      <text x="77" y="97" font-size="16" letter-spacing="3">PEOPLE / PLATE 01</text>
+      <path d="M77 112H233" stroke="#202522" stroke-width="2"/>
+      <text x="74" y="177" font-size="40" letter-spacing="-1">MARK</text>
+      <text x="74" y="224" font-size="40" letter-spacing="-1">TARVER</text>
+      <text x="77" y="530" font-size="14" letter-spacing="2">QI / SHEN</text>
+      <text x="75" y="570" font-size="28" fill="#1748a0">(&#955; x . x)</text>
+    </g>
+  </g>
+</svg>
