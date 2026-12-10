@@ -483,10 +483,14 @@ export default function Home() {
         <div>
           <p className="eyebrow">READERS’ CORNER</p>
           <h2 id="common-room-heading">The Toolglass Common Room</h2>
-          <p>Found a curious bit of software? Have something to add to a story? Come and tell us.</p>
+          <p>
+            Our new Discord room is where readers can talk about stories, share
+            software finds and submit ideas in public. If you’d rather write
+            privately, <a href={sitePath('/submit')}>send a note to the Editorial Desk</a>.
+          </p>
         </div>
         <a className="read-link" href={commonRoomInvite}>
-          Join us on Discord <span aria-hidden="true">↗</span>
+          Join the Common Room on Discord <span aria-hidden="true">↗</span>
         </a>
       </section>
     </>

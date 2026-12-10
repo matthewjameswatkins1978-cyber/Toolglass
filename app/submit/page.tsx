@@ -1,41 +1,52 @@
+import { commonRoomInvite, editorialEmail } from '@/lib/site';
 import { sitePath } from '@/lib/utils';
 
 export const metadata = {
-  title: 'Submit software',
+  title: 'Write to the Editorial Desk',
   description:
-    'Send Toolglass a lead about interesting software, a curious idea or someone whose work deserves a closer look.',
+    'Send Toolglass a letter, a software find or an article pitch by email or through our Discord Common Room.',
 };
 
 export default function SubmitSoftware() {
   return (
     <>
       <div className="page-intro">
-        <p className="eyebrow">THE EDITORIAL DESK / SUBMISSIONS</p>
-        <h1>
-          Send us something
-          <br />
-          worth finding.
-        </h1>
+        <p className="eyebrow">THE EDITORIAL DESK / LETTERS & SUBMISSIONS</p>
+        <h1>Write to us.</h1>
         <p className="dek">
-          Send us an unusual project, a piece of computing history, or someone
-          whose work deserves a closer look. Submissions are free.
+          Found something unusual? Have a story idea, a correction or something
+          to add to an article? We’d like to hear from you.
         </p>
       </div>
       <section className="article-grid">
         <div className="prose">
-          <h2>What makes a useful lead?</h2>
+          <h2>Send a private email</h2>
           <p>
-            Send a public source and a short note about what makes it
-            interesting and who might care. A submission is a lead, not a
-            promise of coverage, testing or publication.
+            Write to <a href={`mailto:${editorialEmail}`}>{editorialEmail}</a>.
+            Send a letter, pitch an article, suggest software for us to look at,
+            or just tell us what you think. You don’t need a Discord or GitHub
+            account.
+          </p>
+          <h2>Post in the Common Room</h2>
+          <p>
+            The Common Room is Toolglass’s new Discord community. You can talk
+            about a story, post a letter for other readers to see, or submit a
+            software find or article idea in the relevant channel.
           </p>
           <p>
-            Until a dedicated inbox exists, the practical route is the public{' '}
+            <a href={commonRoomInvite}>Join the Common Room on Discord ↗</a>
+          </p>
+          <h2>What makes a useful lead?</h2>
+          <p>
+            A link and a few lines about what makes it interesting are enough to
+            start. Submissions are free and don’t guarantee coverage or publication.
+          </p>
+          <p>
+            If you already use GitHub, you can also leave a public lead in the{' '}
             <a href="https://github.com/matthewjameswatkins1978-cyber/Toolglass/issues">
-              Toolglass repository issues page ↗
+              Toolglass issue tracker ↗
             </a>
-            . Please include the project link and avoid sending credentials or
-            private material.
+            .
           </p>
           <div className="independence-callout">
             <strong>Ads can buy space. They cannot buy editorial favour.</strong>
@@ -51,23 +62,19 @@ export default function SubmitSoftware() {
           </a>
         </div>
         <aside>
-          <p className="eyebrow">SUBMISSION RECEIPT / KEEP IT USEFUL</p>
+          <p className="eyebrow">AT THE DESK</p>
           <dl className="facts">
             <div>
-              <dt>Standard route</dt>
-              <dd>Free, public submission</dd>
+              <dt>Letters</dt>
+              <dd>Tell us what you think, or point out something we missed.</dd>
             </div>
             <div>
-              <dt>Useful ingredients</dt>
-              <dd>Project link, version, problem solved and intended audience</dd>
+              <dt>Submissions</dt>
+              <dd>Send a software find, an article pitch or a person worth talking to.</dd>
             </div>
             <div>
-              <dt>Editorial promise</dt>
-              <dd>Payment cannot change the evidence or publication decision</dd>
-            </div>
-            <div>
-              <dt>Do not send</dt>
-              <dd>Credentials, private repositories or confidential material</dd>
+              <dt>Keep to yourself</dt>
+              <dd>Passwords, private repository access and confidential material.</dd>
             </div>
           </dl>
           <a className="read-link" href={sitePath('/reviews')}>
