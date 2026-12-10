@@ -83,7 +83,7 @@ export default async function ArticlePage({
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
   const margin = articleMargin(article);
-  const asideArt = sideArt ?? (margin?.type === 'tortoise' ? margin.art : undefined);
+  const turtlePlate = margin?.type === 'tortoise' ? margin.art : undefined;
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
@@ -154,7 +154,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${asideArt ? ' article-with-side-art' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${turtlePlate ? ' article-with-turtle-margin' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
@@ -292,8 +292,14 @@ export default async function ArticlePage({
           <ArticleShare title={article.title} url={articleUrl} hearts={heartService ? { origin: heartService, article: `articles/${article.slug}` } : undefined} />
         </article>
 
-        <aside aria-label={asideArt ? 'Illustration and article notes' : 'Article notes'}>
-          {asideArt ? <EditorialArt {...asideArt} priority /> : null}
+        {turtlePlate ? (
+          <div className="turtle-margin-figure">
+            <EditorialArt {...turtlePlate} priority />
+          </div>
+        ) : null}
+
+        <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
+          {sideArt ? <EditorialArt {...sideArt} priority /> : null}
           <p className="eyebrow">
             ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
           </p>
