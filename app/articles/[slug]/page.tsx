@@ -10,13 +10,7 @@ import { profilePortraits } from '@/content/profile-portraits';
 import ComputedPlate from '@/components/ComputedPlate';
 import { extractStats } from '@/lib/marginalia/stats';
 import AnvilDiagram from '@/components/AnvilDiagram';
-
-// Editorial selection: these stories have a quiet margin and no competing illustration.
-const marginaliaArticles = new Set([
-  'free-as-in-labour',
-  'please-stop-making-ai-sound-so-uncool',
-  'the-thinking-surface',
-]);
+import { articleMargin } from '@/lib/tortoise/article-margins';
 
 function MagazinePullQuote({
   quote,
@@ -88,6 +82,8 @@ export default async function ArticlePage({
 
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
+  const margin = articleMargin(article);
+  const asideArt = sideArt ?? (margin?.type === 'tortoise' ? margin.art : undefined);
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
@@ -158,7 +154,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}`}>
+      <div className={`article-grid magazine-article-grid${asideArt ? ' article-with-side-art' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
@@ -296,8 +292,8 @@ export default async function ArticlePage({
           <ArticleShare title={article.title} url={articleUrl} hearts={heartService ? { origin: heartService, article: `articles/${article.slug}` } : undefined} />
         </article>
 
-        <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
-          {sideArt ? <EditorialArt {...sideArt} priority /> : null}
+        <aside aria-label={asideArt ? 'Illustration and article notes' : 'Article notes'}>
+          {asideArt ? <EditorialArt {...asideArt} priority /> : null}
           <p className="eyebrow">
             ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
           </p>
@@ -314,7 +310,7 @@ export default async function ArticlePage({
               </div>
             ))}
           </dl>
-          {!article.heroImage && marginaliaArticles.has(article.slug) ? <ComputedPlate stats={extractStats(article)} /> : null}
+          {margin?.type === 'interactive' ? <ComputedPlate stats={extractStats(article)} /> : null}
           {article.toolbox ? (
             <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
               <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>

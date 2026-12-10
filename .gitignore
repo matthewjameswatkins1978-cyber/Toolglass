@@ -46,3 +46,6 @@ next-env.d.ts
 # Local Python verification artefacts for the Scout build.
 scout/**/__pycache__/
 scout/*.egg-info/
+
+# Turtletoy margin plates are regenerated for the static export.
+/public/art/tortoise-margins/

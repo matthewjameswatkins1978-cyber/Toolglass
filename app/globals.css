@@ -2038,6 +2038,7 @@ footer > a:not(.footer-brand) {
 .magazine-article-grid > aside .facts dd {
   margin: 6px 0 0;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 .magazine-article .article-nav {
   border-top: 1px solid var(--ink);
