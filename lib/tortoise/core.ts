@@ -221,6 +221,13 @@ export function buildPaths(
   return paths;
 }
 
+/** Public-release gate (ENGINE-002): in a public build only immutable
+ *  trusted preset programmes may run. A programme is trusted iff it is
+ *  byte-identical to a preset code string shipped in EXAMPLES. */
+export function isTrustedPresetCode(code: string, presetCodes: readonly string[]): boolean {
+  return presetCodes.includes(code);
+}
+
 export function inkById(id: string): Ink | undefined {
   return INKS.find((i) => i.id === id);
 }

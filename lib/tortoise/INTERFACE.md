@@ -62,6 +62,29 @@ buffer alignment, segment budget, finiteness) before display and
 destroys the frame after each run. Treat all programme text as
 untrusted; this is magazine-grade isolation, not a formal sandbox proof.
 
+## Release gating (ENGINE-002 — Lucy re-review at c2643416)
+
+- **Public builds execute only immutable trusted presets.** The runner
+  rejects any programme that is not byte-identical to a shipped
+  `EXAMPLES` entry (`isTrustedPresetCode` in core.ts) — enforced in
+  `runner.ts`, not just the UI; the studio editor is read-only in
+  public mode and Run always sends the selected preset code.
+- **Experimental editable execution** is local-development only:
+  build/dev with `NEXT_PUBLIC_TORTOISE_ALLOW_EDITABLE=1` (e.g. in
+  `.env.local`). That relaxes the allowlist; the sandbox frame, CSP,
+  validation and limits are unchanged.
+- **Send-once:** the frame run message (programme + token) posts
+  exactly once, on first frame load. A second load means the frame
+  document navigated (sandboxed frames may navigate themselves; CSP
+  `connect-src` does not constrain navigation) — the host then fails
+  the run and destroys the frame instead of reposting anything. The
+  frame CSP also carries `navigate-to 'none'` where supported.
+- **Preemption honesty:** the 10 s timeout destroys the frame, but
+  that is not a guaranteed preemption boundary for synchronous JS in
+  a shared renderer process. That residual risk is why arbitrary
+  code stays gated to local experimental builds; public execution
+  is presets-only regardless of timeout behaviour.
+
 ## Adding an illustration
 
 1. Add an entry to `EXAMPLES` in `examples.ts` (slug, title, inkId, optional `background` plate fill — defaults to magazine paper `#f7f7f2`; house plates set `#eee9dc`),

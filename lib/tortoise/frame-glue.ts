@@ -25,7 +25,7 @@ export const FRAME_CSP =
   "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; " +
   "worker-src 'none'; child-src 'none'; connect-src 'none'; " +
   "img-src 'none'; media-src 'none'; font-src 'none'; object-src 'none'; " +
-  "style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'";
+  "style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; navigate-to 'none'";
 
 // Plain-JS glue, deliberately free of backticks/${} so it can live in a
 // template literal. It mirrors collect.ts semantics; keep them in step.

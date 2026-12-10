@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectSegments } from '../lib/tortoise/collect.ts';
-import { INKS, buildPaths, segmentsToSvg, validateSegmentBuffers } from '../lib/tortoise/core.ts';
+import { INKS, buildPaths, segmentsToSvg, isTrustedPresetCode, validateSegmentBuffers } from '../lib/tortoise/core.ts';
 import { EXAMPLES } from '../lib/tortoise/examples.ts';
 import { buildFrameHtml, FRAME_CSP } from '../lib/tortoise/frame-glue.ts';
 import { readFileSync as readFile } from 'node:fs';
@@ -196,6 +196,12 @@ check('custom plate background lands verbatim in SVG',
   segmentsToSvg(new Float32Array([0, 0, 1, 1]), { background: '#eee9dc' }).includes('fill="#eee9dc"'));
 check('default plate background stays magazine paper',
   segmentsToSvg(new Float32Array([0, 0, 1, 1]), { background: true }).includes('fill="#f7f7f2"'));
+
+// 13. Public-release preset gate (ENGINE-002): only byte-identical preset code is trusted.
+const presetCodes = EXAMPLES.map((e) => e.code);
+check('exact preset code is trusted', EXAMPLES.every((e) => isTrustedPresetCode(e.code, presetCodes)));
+check('tampered preset code is not trusted', !isTrustedPresetCode(EXAMPLES[0].code + ' ', presetCodes));
+check('arbitrary reader code is not trusted', !isTrustedPresetCode("fetch('https://example.invalid/')", presetCodes));
 
 console.log(`\n${checks - failures}/${checks} checks passed`);
 process.exit(failures ? 1 : 0);
