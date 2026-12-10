@@ -82,6 +82,7 @@ export default function RootLayout({
           <a href={sitePath('/articles')}>Articles & essays ↗</a>
           <a href={sitePath('/glassary')}>The Glassary ↗</a>
           <a href={sitePath('/about')}>Our editorial approach ↗</a>
+          <a href={sitePath('/about#reader-privacy')}>Reader privacy ↗</a>
           <a href={sitePath('/submit')}>Write to the editors ↗</a>
           <a href={sitePath('/#common-room-heading')}>The Common Room</a>
           <a href={sitePath('/feed.xml')}>RSS feed ↗</a>
@@ -89,6 +90,13 @@ export default function RootLayout({
           <a href="https://ko-fi.com/matmusmeows">Support Toolglass ↗</a>
           <span className="small">© 2026 TOOLGLASS</span>
         </footer>
+        {process.env.TOOLGLASS_PUBLIC_URL === 'https://toolglass.co.uk' ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: 'd8e446b591e4450b8ed5e7439c599591' })}
+          />
+        ) : null}
       </body>
     </html>
   );
