@@ -1,7 +1,8 @@
-import { commonRoomInvite, editorialEmail } from '@/lib/site';
+import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import { sitePath } from '@/lib/utils';
 
 export const metadata = {
+  alternates: { canonical: publicSiteUrl + '/submit/' },
   title: 'Write to the Editorial Desk',
   description:
     'Send Toolglass a letter, a software find or an article pitch by email or through our Discord Common Room.',

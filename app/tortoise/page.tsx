@@ -1,3 +1,4 @@
+import { publicSiteUrl } from '@/lib/site';
 /* eslint-disable @next/next/no-img-element -- SVG plates are served as-is. */
 import type { Metadata } from 'next';
 import TortoiseStudio from '@/components/TortoiseStudio';
@@ -6,6 +7,7 @@ import { LIMITS } from '@/lib/tortoise/core';
 import { sitePath } from '@/lib/utils';
 
 export const metadata: Metadata = {
+  alternates: { canonical: publicSiteUrl + '/tortoise/' },
   title: 'The Tortoise',
   description:
     'A small programmable illustration environment for Toolglass, built on Turtletoy turtle graphics. Write a short program, run it in isolation, and export editorial SVG.',

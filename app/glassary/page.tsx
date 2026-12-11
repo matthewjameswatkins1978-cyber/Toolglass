@@ -1,3 +1,4 @@
+import { publicSiteUrl } from '@/lib/site';
 import { sitePath } from '@/lib/utils';
 import GlassaryIndex from '@/components/GlassaryIndex';
 import {
@@ -7,6 +8,7 @@ import {
 } from '@/content/glassary';
 
 export const metadata = {
+  alternates: { canonical: publicSiteUrl + '/glassary/' },
   title: 'The Glassary',
   description:
     'A Toolglass dictionary of AI terms: useful language, research language, and new names for recurring failures that badly needed one.',

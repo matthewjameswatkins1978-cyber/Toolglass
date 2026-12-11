@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     'An independent magazine about unusual ideas, interesting software, and the people behind computing.',
   alternates: {
-    canonical: `${publicSiteUrl}/`,
+    // Canonical URLs are declared by each indexable page.
     types: {
       'application/rss+xml': `${publicSiteUrl}/feed.xml`,
       'application/atom+xml': `${publicSiteUrl}/atom.xml`,
@@ -81,7 +81,7 @@ export default function RootLayout({
           </p>
           <a href={sitePath('/articles')}>Articles & essays ↗</a>
           <a href={sitePath('/glassary')}>The Glassary ↗</a>
-          <a href={sitePath('/about')}>Our editorial approach ↗</a>
+          <a href={sitePath('/about')}>About our independent computing magazine ↗</a>
           <a href={sitePath('/about#reader-privacy')}>Reader privacy ↗</a>
           <a href={sitePath('/submit')}>Write to the editors ↗</a>
           <a href={sitePath('/#common-room-heading')}>The Common Room</a>

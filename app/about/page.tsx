@@ -1,5 +1,6 @@
 import { sitePath } from '@/lib/utils';
-export const metadata = { title: 'About & methodology' };
+import { publicSiteUrl } from '@/lib/site';
+export const metadata = { title: 'About Toolglass: independent UK computing magazine', description: 'Discover independent writing about software, artificial intelligence, computing history and the people behind technology.', alternates: { canonical: publicSiteUrl + '/about/' } };
 export default function About() {
   return (
     <>
@@ -11,7 +12,7 @@ export default function About() {
           The verdict can wait.
         </h1>
         <p className="dek">
-          Toolglass is an independent magazine about unusual ideas, interesting
+          Toolglass is an independent UK computing magazine about unusual ideas, interesting
           software and the people behind computing. We publish when a piece is
           worth sharing, not to fill an edition.
         </p>

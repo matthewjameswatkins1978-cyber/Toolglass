@@ -1,7 +1,7 @@
 import { reviews } from '@/content/reviews';
 import { articles } from '@/content/articles-all';
 import { sitePath } from '@/lib/utils';
-import { commonRoomInvite } from '@/lib/site';
+import { commonRoomInvite, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import { radarEntries } from '@/content/radar';
@@ -44,11 +44,13 @@ const malloyProfile = articles.find(
 const coverLead = articles.find((article) => article.slug === 'when-the-first-letter-changes')!;
 const coverProfile = articles.find((article) => article.slug === 'mark-tarver-and-the-art-of-thinking-otherwise')!;
 
+export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
+
 export default function Home() {
   return (
     <>
       <div className="issue-line">
-        <span>INDEPENDENT MAGAZINE</span>
+        <span>INDEPENDENT COMPUTING MAGAZINE</span>
         <span>Curiosity first. Things appear when they are ready.</span>
       </div>
       <div className="cover-plate">
