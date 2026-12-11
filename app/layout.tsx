@@ -7,6 +7,7 @@ import './globals.css';
 const tagline = 'Machines, minds and other curiosities.';
 
 export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   metadataBase: new URL(`${publicSiteUrl}/`),
   title: {
     default: `TOOLGLASS — ${tagline}`,

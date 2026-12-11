@@ -39,6 +39,7 @@ jobs:
         env:
           TOOLGLASS_PUBLIC_URL: 'https://toolglass.co.uk'
           BUTTONDOWN_PUBLIC_USERNAME: ${{ vars.BUTTONDOWN_PUBLIC_USERNAME }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
 
       - name: Prepare pretty static routes
