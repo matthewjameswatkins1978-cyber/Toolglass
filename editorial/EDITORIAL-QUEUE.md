@@ -30,3 +30,11 @@ a publishing commitment. Existing rows retain their historical labels.
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.
+
+## Three of the Best
+
+As part of the existing editorial press, plan to rotate the homepage selection on Fridays (Europe/London). Update only `content/three-of-the-best.ts` once three choices are ready: one linked name and one sentence each, varied subjects, no paid placement. Open every destination and check any promised interaction. Keep the existing trio when a replacement is not ready. Record the date and names below to avoid repeats; no public archive or stand-alone scheduled job.
+
+| Rotation | Picks |
+|---|---|
+| 11 December 2026 | Sounding Erddig · Sandspiel · Library of Lost Books |

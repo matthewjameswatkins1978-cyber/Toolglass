@@ -2150,3 +2150,33 @@ footer > a:not(.footer-brand) {
 .article-sound figcaption span { display: block; }
 .article-sound summary { cursor: pointer; }
 .article-sound code { overflow-wrap: anywhere; }
+
+/* A little column of links, not another lead story. */
+.three-best {
+  margin-block: 2rem;
+  padding: .8rem 1rem 1rem;
+  border-block: 1px solid currentColor;
+}
+.three-best header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .9rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.three-best h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.three-best ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem 1.15rem;
+  list-style: none;
+  margin: .55rem 0 0;
+  padding: 0;
+}
+.three-best li { min-width: 0; }
+.three-best a { font-weight: 650; text-decoration: underline; text-underline-offset: .16em; overflow-wrap: anywhere; }
+.three-best li p { margin: .18rem 0 0; font-size: .91rem; line-height: 1.44; }
+@media (max-width: 640px) {
+  .three-best ul { grid-template-columns: minmax(0, 1fr); }
+  .three-best li + li { border-top: 1px dotted currentColor; padding-top: .45rem; }
+}
