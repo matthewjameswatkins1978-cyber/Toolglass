@@ -352,13 +352,24 @@ export default function Home() {
           <div className="eyebrow">FIG. 01 / THE MEMORY PROBLEM</div>
           <div className="diagram-title">find_it_</div>
           <div className="diagram-core">AGENT HISTORY → LOCAL INDEX</div>
-          <div className="engines">
-            3 PROJECTS <span>3 SESSIONS</span>
-            <br />
-            1,007 SEGMENTS <span>988 INDEXED</span>
-            <br />
-            STARTUP <span>94 ms</span>
-          </div>
+          <dl className="index-receipt">
+            <div className="index-receipt__coverage">
+              <dt>Searchable segments</dt>
+              <dd>
+                <div className="index-receipt__count"><strong>988</strong><span> of 1,007</span></div>
+                <div className="index-receipt__tape" aria-hidden="true"><span /><span /></div>
+                <div className="index-receipt__gap">19 outside the index</div>
+              </dd>
+            </div>
+            <div className="index-receipt__slice">
+              <dt>Codex test slice</dt>
+              <dd>3 projects · 3 sessions</dd>
+            </div>
+            <div className="index-receipt__timing">
+              <dt>Startup on our Windows bench</dt>
+              <dd>94 <span>ms</span></dd>
+            </div>
+          </dl>
           <div className="eyebrow">
             CODEX SLICE / SQLITE / SEARCH <span>01—03</span>
           </div>
