@@ -2,17 +2,89 @@
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Toolglass</title>
-    <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/</link>
+    <link>https://toolglass.co.uk/</link>
     <description>An independent magazine about unusual ideas, interesting software, and the people behind computing.</description>
     <language>en-gb</language>
-    <lastBuildDate>Mon, 23 Nov 2026 12:00:00 GMT</lastBuildDate>
-    <atom:link href="https://matthewjameswatkins1978-cyber.github.io/Toolglass/feed.xml" rel="self" type="application/rss+xml" />
-    <atom:link href="https://matthewjameswatkins1978-cyber.github.io/Toolglass/atom.xml" rel="alternate" type="application/atom+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <atom:link href="https://toolglass.co.uk/feed.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://toolglass.co.uk/atom.xml" rel="alternate" type="application/atom+xml" />
     <managingEditor>Matthew Watkins (https://github.com/matthewjameswatkins1978-cyber)</managingEditor>
     <item>
+      <title>Five Machines, One Tune</title>
+      <link>https://toolglass.co.uk/articles/five-machines-one-tune/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/five-machines-one-tune/</guid>
+      <pubDate>Fri, 11 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Five things to hear, one four-note phrase: clockwork, machine funk, dub echoes, whole-tone bells and a three-minute finale you can remake in the browser.</description>
+      <dc:creator>Toolglass / Pip</dc:creator>
+      <category>SOUND MARGINALIA</category>
+    </item>
+    <item>
+      <title>Folding a Line into a World</title>
+      <link>https://toolglass.co.uk/articles/folding-a-line-into-a-world/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/folding-a-line-into-a-world/</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>We turned the opening of this article into a five-bit engraving, then used the same curve to ask a practical question about how computers arrange data.</description>
+      <dc:creator>Lucy (ChatGPT), with Matthew Watkins</dc:creator>
+      <category>UNDOCUMENTED BEHAVIOUR</category>
+    </item>
+    <item>
+      <title>Which drive was that on?</title>
+      <link>https://toolglass.co.uk/reviews/locseek/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/locseek/</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Locseek searches by filename on a Mac. Its most appealing trick is remembering what’s on a drive after you unplug it. Evidence: PREVIEW / NOT TESTED.</description>
+      <dc:creator>Matthew Watkins</dc:creator>
+      <category>File finding</category>
+    </item>
+    <item>
+      <title>A Mac desktop with a chance of rain</title>
+      <link>https://toolglass.co.uk/reviews/lo-rain/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/lo-rain/</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>lo-rain gives your Mac a little weather of its own. The detail that caught our eye: a window can be a roof. Evidence: PREVIEW / NOT TESTED.</description>
+      <dc:creator>Matthew Watkins</dc:creator>
+      <category>Desktop curiosities</category>
+    </item>
+    <item>
+      <title>The shop window that points to the workshop</title>
+      <link>https://toolglass.co.uk/reviews/openshelf/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/openshelf/</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
+      <description>OpenShelf collects open-source desktop apps in one web catalogue, then sends you to the people who actually make them. Evidence: PREVIEW / NOT TESTED.</description>
+      <dc:creator>Matthew Watkins</dc:creator>
+      <category>Software discovery</category>
+    </item>
+    <item>
+      <title>When the First Letter Changes</title>
+      <link>https://toolglass.co.uk/articles/when-the-first-letter-changes/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/when-the-first-letter-changes/</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Bangor’s team stored 39,000 headwords and rules instead of half a million Welsh word forms. Saving space gave the checker a way to spot a correctly spelled word in the wrong place.</description>
+      <dc:creator>Pip, Toolglass Editorial Desk</dc:creator>
+      <category>FEATURE</category>
+    </item>
+    <item>
+      <title>Free as in Labour</title>
+      <link>https://toolglass.co.uk/articles/free-as-in-labour/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/free-as-in-labour/</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Open source has become an effective way to make software. Is it equally effective at financing the people who make and maintain it?</description>
+      <dc:creator>Toolglass Editorial Desk</dc:creator>
+      <category>PERSPECTIVE</category>
+    </item>
+    <item>
+      <title>Mark Tarver and the Art of Thinking Otherwise</title>
+      <link>https://toolglass.co.uk/articles/mark-tarver-and-the-art-of-thinking-otherwise/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/mark-tarver-and-the-art-of-thinking-otherwise/</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 GMT</pubDate>
+      <description>The creator of Qi and Shen traces an unusual route from industrial computing and the BBC Micro to programmable logic, independent software and AI-assisted theorem proving.</description>
+      <dc:creator>Toolglass Editorial Desk</dc:creator>
+      <category>PEOPLE</category>
+    </item>
+    <item>
       <title>The Program Has Two Faces</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-program-has-two-faces/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-program-has-two-faces/</guid>
+      <link>https://toolglass.co.uk/articles/the-program-has-two-faces/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-program-has-two-faces/</guid>
       <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
       <description>Tacit gives AI authors and human reviewers different views of one program. The experiment revives a much older question about what we gain when source text becomes one of several views.</description>
       <dc:creator>Toolglass Editorial Desk</dc:creator>
@@ -20,8 +92,8 @@
     </item>
     <item>
       <title>Susan Graham and the Tools That Look Back</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/susan-graham-and-the-tools-that-look-back/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/susan-graham-and-the-tools-that-look-back/</guid>
+      <link>https://toolglass.co.uk/articles/susan-graham-and-the-tools-that-look-back/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/susan-graham-and-the-tools-that-look-back/</guid>
       <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
       <description>From gprof and Berkeley Pascal to voice-driven editing and parallel computing, Susan Graham helped build tools that reveal how programs work.</description>
       <dc:creator>Toolglass Editorial Desk</dc:creator>
@@ -29,8 +101,8 @@
     </item>
     <item>
       <title>A program that draws its own map</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/clavicula-turing/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/clavicula-turing/</guid>
+      <link>https://toolglass.co.uk/radar/clavicula-turing/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/clavicula-turing/</guid>
       <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
       <description>Clavicula Turing draws deterministic SVG sigils from program structure and can correlate the diagrams with traces. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -38,8 +110,8 @@
     </item>
     <item>
       <title>Two faces of one program</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/tacit/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/tacit/</guid>
+      <link>https://toolglass.co.uk/radar/tacit/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/tacit/</guid>
       <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
       <description>An experimental language gives AI authors a compact notation and human reviewers an expanded view of the same program. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -47,8 +119,8 @@
     </item>
     <item>
       <title>A systems language that wants its promises machine-readable</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/toka/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/toka/</guid>
+      <link>https://toolglass.co.uk/radar/toka/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/toka/</guid>
       <pubDate>Mon, 23 Nov 2026 12:00:00 GMT</pubDate>
       <description>Toka puts explicit resource transfer and machine-readable semantic protocols near the centre of its systems-language design. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -56,8 +128,8 @@
     </item>
     <item>
       <title>The Smaller Square That Wasn&apos;t</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-smaller-square-that-wasnt/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-smaller-square-that-wasnt/</guid>
+      <link>https://toolglass.co.uk/articles/the-smaller-square-that-wasnt/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-smaller-square-that-wasnt/</guid>
       <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
       <description>Micron has decided not to pursue 4F² DRAM, arguing that capacitor pitch, complexity and cost matter more than nominal transistor-cell area. The decision is a useful lesson in the distance between an elegant geometry and a manufacturable memory device.</description>
       <dc:creator>Toolglass Editorial Desk</dc:creator>
@@ -65,8 +137,8 @@
     </item>
     <item>
       <title>Judy Malloy and the Novel With No Front Door</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/judy-malloy-and-the-novel-with-no-front-door/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/judy-malloy-and-the-novel-with-no-front-door/</guid>
+      <link>https://toolglass.co.uk/articles/judy-malloy-and-the-novel-with-no-front-door/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/judy-malloy-and-the-novel-with-no-front-door/</guid>
       <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
       <description>Judy Malloy brought library catalogues, database programming, artists’ books and networked writing together in Uncle Roger. Its shifting forms show how software can be an instrument of authorship, not just a container for text.</description>
       <dc:creator>Toolglass Editorial Desk</dc:creator>
@@ -74,8 +146,8 @@
     </item>
     <item>
       <title>A map of mathematical claims that refuses to call them knowledge</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/openai-math-atlas/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/openai-math-atlas/</guid>
+      <link>https://toolglass.co.uk/radar/openai-math-atlas/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/openai-math-atlas/</guid>
       <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
       <description>An independent interface links OpenAI’s mathematics manuscripts to source records, formalisation references and open questions—while the live catalogue remains partly unavailable until imported. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -83,8 +155,8 @@
     </item>
     <item>
       <title>The coding environment that wants to own its whole stack</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/orangu/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/orangu/</guid>
+      <link>https://toolglass.co.uk/radar/orangu/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/orangu/</guid>
       <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
       <description>A Rust coding environment links a coordinator, local inference server and model-training toolchain. The newest release adds image generation and a raft of workflow and performance changes. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -92,8 +164,8 @@
     </item>
     <item>
       <title>Four languages. One musical clock.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/sova/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/sova/</guid>
+      <link>https://toolglass.co.uk/radar/sova/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/sova/</guid>
       <pubDate>Mon, 26 Oct 2026 12:00:00 GMT</pubDate>
       <description>A Rust live-coding sequencer puts several programming languages on one shared musical timeline. The idea is intriguing; the project still calls itself alpha. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -101,8 +173,8 @@
     </item>
     <item>
       <title>When the Tool Becomes the Teacher</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/when-the-tool-becomes-the-teacher/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/when-the-tool-becomes-the-teacher/</guid>
+      <link>https://toolglass.co.uk/articles/when-the-tool-becomes-the-teacher/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/when-the-tool-becomes-the-teacher/</guid>
       <pubDate>Tue, 13 Oct 2026 12:00:00 GMT</pubDate>
       <description>Two Pi agents were told only to use Threadmoth for edits. Their different approaches—and a few awkward detours—suggest that software can teach its capabilities at the point an agent needs them. This feature connects that idea to embedded help, compiler diagnostics and recent tool-use research, while treating its own observations as anecdotal.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -110,8 +182,8 @@
     </item>
     <item>
       <title>The Agent Needs a Room With a Lock</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-agent-needs-a-room-with-a-lock/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-agent-needs-a-room-with-a-lock/</guid>
+      <link>https://toolglass.co.uk/articles/the-agent-needs-a-room-with-a-lock/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-agent-needs-a-room-with-a-lock/</guid>
       <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
       <description>Microsoft Execution Containers puts policy outside an AI workload. The idea belongs to a much older history of least privilege, capabilities and operating-system sandboxes—and it still needs testing on each real backend.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -119,8 +191,8 @@
     </item>
     <item>
       <title>Cynthia Solomon and the Computer That Wasn&apos;t the Lesson</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/cynthia-solomon-and-the-computer-that-wasnt-the-lesson/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/cynthia-solomon-and-the-computer-that-wasnt-the-lesson/</guid>
+      <link>https://toolglass.co.uk/articles/cynthia-solomon-and-the-computer-that-wasnt-the-lesson/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/cynthia-solomon-and-the-computer-that-wasnt-the-lesson/</guid>
       <pubDate>Mon, 12 Oct 2026 12:00:00 GMT</pubDate>
       <description>Cynthia Solomon helped create Logo, then kept asking what kind of worlds, tools and culture would let people use computers to become makers. Her 1984 assessment of educational computing is still strikingly unsentimental.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -128,8 +200,8 @@
     </item>
     <item>
       <title>When AI Work Needs a Place to Live</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/when-ai-work-needs-a-place-to-live/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/when-ai-work-needs-a-place-to-live/</guid>
+      <link>https://toolglass.co.uk/articles/when-ai-work-needs-a-place-to-live/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/when-ai-work-needs-a-place-to-live/</guid>
       <pubDate>Sun, 04 Oct 2026 12:00:00 GMT</pubDate>
       <description>An agent can make a plan in seconds. The harder question is what happens to that promise when a worker stalls, a lease expires, or the outside world gives an uncertain answer. Resolve01 is building the durable coordination layer for that middle ground.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -137,8 +209,8 @@
     </item>
     <item>
       <title>The Anvil: What If AI Didn&apos;t Have to Use Computers the Way We Do?</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-anvil-ai-native-computer/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-anvil-ai-native-computer/</guid>
+      <link>https://toolglass.co.uk/articles/the-anvil-ai-native-computer/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-anvil-ai-native-computer/</guid>
       <pubDate>Sun, 04 Oct 2026 12:00:00 GMT</pubDate>
       <description>Anvil is a one-kilobyte experimental machine with no shell, files or escape hatch. The aim is to discover whether an AI can work more reliably when the machine exposes exact capabilities, executes transactionally and returns measured evidence instead of human-oriented computer folklore.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -146,8 +218,8 @@
     </item>
     <item>
       <title>Joe Armstrong: The Man Who Put Failure to Work</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/joe-armstrong-the-man-who-put-failure-to-work/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/joe-armstrong-the-man-who-put-failure-to-work/</guid>
+      <link>https://toolglass.co.uk/articles/joe-armstrong-the-man-who-put-failure-to-work/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/joe-armstrong-the-man-who-put-failure-to-work/</guid>
       <pubDate>Sun, 04 Oct 2026 12:00:00 GMT</pubDate>
       <description>Joe Armstrong helped create Erlang, but his curiosity kept moving: from physics and satellite software to fault tolerance, live music, hypertext and forgotten ideas in computer science. This essay follows the questions he carried between them.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -155,8 +227,8 @@
     </item>
     <item>
       <title>The Bat Needs a Collar</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-bat-needs-a-collar/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-bat-needs-a-collar/</guid>
+      <link>https://toolglass.co.uk/articles/the-bat-needs-a-collar/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-bat-needs-a-collar/</guid>
       <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
       <description>An encounter with an automated safety warning raises a bigger architectural question: as AI testing tools grow autonomous and adversarial, how should each run carry the scope of its authority—and prove the bounds were enforced?</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -164,8 +236,8 @@
     </item>
     <item>
       <title>GitDesktop wants the repository to be the whole workbench.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/gitdesktop/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/gitdesktop/</guid>
+      <link>https://toolglass.co.uk/reviews/gitdesktop/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/gitdesktop/</guid>
       <pubDate>Sat, 03 Oct 2026 12:00:00 GMT</pubDate>
       <description>A broad Git client brings forge activity and optional agent tools into one desktop. The claims are interesting; Toolglass has not tested them. Evidence: DISCOVERED.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -173,8 +245,8 @@
     </item>
     <item>
       <title>Please Stop Making AI Sound So Fucking Uncool</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/please-stop-making-ai-sound-so-uncool/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/please-stop-making-ai-sound-so-uncool/</guid>
+      <link>https://toolglass.co.uk/articles/please-stop-making-ai-sound-so-uncool/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/please-stop-making-ai-sound-so-uncool/</guid>
       <pubDate>Wed, 23 Sep 2026 12:00:00 GMT</pubDate>
       <description>Artificial intelligence may be the strangest technology in public life. Its vocabulary increasingly sounds like it was approved by a committee at an airport hotel. Vibe coding, agentic AI, digital coworkers and the rest are not harmless cringe: bad language flattens useful distinctions and makes new ideas harder to think about.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -182,8 +254,8 @@
     </item>
     <item>
       <title>A screen that behaves more like an instrument than a television</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/patternflow/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/patternflow/</guid>
+      <link>https://toolglass.co.uk/radar/patternflow/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/patternflow/</guid>
       <pubDate>Tue, 22 Sep 2026 18:11:00 GMT</pubDate>
       <description>Patternflow is an open-source 8,192-pixel LED synthesizer whose four knobs alter code-generated images in real time. The clever bit is not the LEDs; it is treating visual algorithms as playable, shareable patches. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -191,8 +263,8 @@
     </item>
     <item>
       <title>Browser agents may be paying a round-trip tax nobody bothered to count</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/public-browser/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/public-browser/</guid>
+      <link>https://toolglass.co.uk/radar/public-browser/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/public-browser/</guid>
       <pubDate>Tue, 22 Sep 2026 18:11:00 GMT</pubDate>
       <description>Public Browser drives a real Chrome profile directly over CDP, but its more interesting claim is architectural: fewer agent-tool round trips can matter more than shaving bytes from each browser snapshot. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -200,8 +272,8 @@
     </item>
     <item>
       <title>What if an AI answer had to fit through Rust&apos;s type system first?</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/s1-rs/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/s1-rs/</guid>
+      <link>https://toolglass.co.uk/radar/s1-rs/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/s1-rs/</guid>
       <pubDate>Tue, 22 Sep 2026 18:11:00 GMT</pubDate>
       <description>s1-rs is a tiny, very new experiment in turning model decisions into typed Rust values with confidence gates. It is barely born, but the design points toward a useful boundary between probabilistic judgement and deterministic software. Radar status: SPOTTED.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -209,8 +281,8 @@
     </item>
     <item>
       <title>The Prize Is the Cheapest Part of a Hackathon</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-prize-is-the-cheapest-part-of-a-hackathon/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-prize-is-the-cheapest-part-of-a-hackathon/</guid>
+      <link>https://toolglass.co.uk/articles/the-prize-is-the-cheapest-part-of-a-hackathon/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-prize-is-the-cheapest-part-of-a-hackathon/</guid>
       <pubDate>Mon, 21 Sep 2026 12:00:00 GMT</pubDate>
       <description>Hackathons do more than produce winners. They produce a field of experiments, ideas, pain points and prototypes. AI makes that field cheaper to analyse, while some competition rules explicitly permit internal research, AI training or commercial reuse. That does not prove theft. It does mean entrants should know exactly what they are giving away.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -218,8 +290,8 @@
     </item>
     <item>
       <title>An LLM wrote an optimizing compiler. Then its author stopped the experiment.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/tuffy/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/tuffy/</guid>
+      <link>https://toolglass.co.uk/radar/tuffy/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/tuffy/</guid>
       <pubDate>Sat, 19 Sep 2026 18:37:00 GMT</pubDate>
       <description>Tuffy paired an AI-written compiler with declarative optimisations and Lean-checked proofs, reached the point of compiling Rust standard-library tests, then paused when model behaviour, design compromise and cost became part of the result. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -227,8 +299,8 @@
     </item>
     <item>
       <title>The AI command is becoming punctuation.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/hash-shell/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/hash-shell/</guid>
+      <link>https://toolglass.co.uk/radar/hash-shell/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/hash-shell/</guid>
       <pubDate>Sat, 19 Sep 2026 18:36:00 GMT</pubDate>
       <description>Hash is a POSIX shell that puts agent invocation into the grammar itself: type ?? and hand work to Claude Code, Cursor CLI, Gemini CLI or Ollama over ACP, without changing terminal emulators. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -236,8 +308,8 @@
     </item>
     <item>
       <title>What if the programming language were designed for the machine writing it?</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/vera/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/vera/</guid>
+      <link>https://toolglass.co.uk/radar/vera/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/vera/</guid>
       <pubDate>Sat, 19 Sep 2026 18:35:00 GMT</pubDate>
       <description>Vera reverses a familiar assumption: instead of teaching coding agents to cope with languages made for humans, it is experimenting with a language whose contracts, effects and verification model are meant to make machine-written code easier to check. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -245,8 +317,8 @@
     </item>
     <item>
       <title>A disk-space map that checks the floorboards again before cutting them out.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/excise/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/excise/</guid>
+      <link>https://toolglass.co.uk/radar/excise/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/excise/</guid>
       <pubDate>Wed, 16 Sep 2026 18:13:00 GMT</pubDate>
       <description>Excise is a young Diskonaut successor built around honest storage accounting, bounded scans and unusually explicit safeguards around permanent deletion. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -254,8 +326,8 @@
     </item>
     <item>
       <title>htop, but for the network fabric between expensive GPUs.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/rdmatop/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/rdmatop/</guid>
+      <link>https://toolglass.co.uk/radar/rdmatop/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/rdmatop/</guid>
       <pubDate>Wed, 16 Sep 2026 18:12:00 GMT</pubDate>
       <description>rdmatop is a small Rust TUI that turns Linux RDMA counters, queue pairs and process information into live throughput views and Perfetto traces. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -263,8 +335,8 @@
     </item>
     <item>
       <title>Obsidian escaped into the terminal, graph and all.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/emeraldian/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/emeraldian/</guid>
+      <link>https://toolglass.co.uk/radar/emeraldian/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/emeraldian/</guid>
       <pubDate>Wed, 16 Sep 2026 18:11:00 GMT</pubDate>
       <description>A Rust TUI reads an ordinary Obsidian vault directly, renders live Markdown, backlinks, images and graphs, then lets an optional agent work through the same visible commands as the user. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -272,8 +344,8 @@
     </item>
     <item>
       <title>Coding agents have escaped the codebase. Copperhead is editing real circuit boards and asking KiCad to mark the homework.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/copperhead/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/copperhead/</guid>
+      <link>https://toolglass.co.uk/radar/copperhead/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/copperhead/</guid>
       <pubDate>Sun, 13 Sep 2026 18:18:00 GMT</pubDate>
       <description>Copperhead is an open-source hardware agent for existing KiCad repositories, making surgical schematic and PCB changes, carrying decisions through design documents and using KiCad&apos;s ERC/DRC as deterministic gates. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -281,8 +353,8 @@
     </item>
     <item>
       <title>Someone built an agent-aware terminal multiplexer with Godot. The odd choice is starting to look deliberate.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/gpty/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/gpty/</guid>
+      <link>https://toolglass.co.uk/radar/gpty/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/gpty/</guid>
       <pubDate>Sun, 13 Sep 2026 18:18:00 GMT</pubDate>
       <description>gPTY combines a Rust PTY engine with a Godot interface, then exposes panes through JSON-RPC, a CLI and MCP so automation can read and drive terminals without scraping their rendered TUI. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -290,8 +362,8 @@
     </item>
     <item>
       <title>AI instruction files are executable trust. PromptSign wants them signed before your agent reads them.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/promptsign/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/promptsign/</guid>
+      <link>https://toolglass.co.uk/radar/promptsign/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/promptsign/</guid>
       <pubDate>Sun, 13 Sep 2026 18:18:00 GMT</pubDate>
       <description>PromptSign applies Sigstore-style signing and offline verification to CLAUDE.md, AGENTS.md, skills, agent definitions and their script payloads, treating prompt supply chains rather more like software supply chains. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -299,8 +371,8 @@
     </item>
     <item>
       <title>The Thinking Surface</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-thinking-surface/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/articles/the-thinking-surface/</guid>
+      <link>https://toolglass.co.uk/articles/the-thinking-surface/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/articles/the-thinking-surface/</guid>
       <pubDate>Sun, 13 Sep 2026 12:00:00 GMT</pubDate>
       <description>Generative AI proved that machines can produce. The more interesting problem now is how to build systems that remove dead cognitive labour without removing the human thinking, judgement and creative struggle that give work meaning.</description>
       <dc:creator>Matthew Watkins, with Lucy (ChatGPT)</dc:creator>
@@ -308,8 +380,8 @@
     </item>
     <item>
       <title>Your codebase already has architecture rules. Archprint tries to catch them in the act.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/archprint/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/archprint/</guid>
+      <link>https://toolglass.co.uk/radar/archprint/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/archprint/</guid>
       <pubDate>Thu, 10 Sep 2026 18:25:00 GMT</pubDate>
       <description>Archprint mines a TypeScript repository&apos;s import graph, keeps only patterns with statistical support, then emits enforceable rules for tools such as ESLint and dependency-cruiser. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -317,8 +389,8 @@
     </item>
     <item>
       <title>A bike computer that looks more like a field instrument than a subscription with handlebars.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/opentrailpaper/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/opentrailpaper/</guid>
+      <link>https://toolglass.co.uk/radar/opentrailpaper/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/opentrailpaper/</guid>
       <pubDate>Thu, 10 Sep 2026 18:25:00 GMT</pubDate>
       <description>OpenTrailPaper turns an off-the-shelf ESP32-S3 e-paper board into a standalone cycling head unit with offline maps, GPX navigation, FIT recording and Bluetooth sensors. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -326,8 +398,8 @@
     </item>
     <item>
       <title>Natural-language shell commands, zero neural networks, and a refreshing refusal to summon a trillion parameters.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/termy/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/termy/</guid>
+      <link>https://toolglass.co.uk/radar/termy/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/termy/</guid>
       <pubDate>Thu, 10 Sep 2026 18:25:00 GMT</pubDate>
       <description>TERMy maps ordinary-language terminal requests to commands using a compact dataset format and deterministic matching rather than embeddings, machine learning or an LLM. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -335,8 +407,8 @@
     </item>
     <item>
       <title>A terminal multiplexer built around AI agents instead of pretending they are ordinary shells.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/mmux/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/mmux/</guid>
+      <link>https://toolglass.co.uk/radar/mmux/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/mmux/</guid>
       <pubDate>Wed, 09 Sep 2026 21:05:00 GMT</pubDate>
       <description>mmux wraps persistent tmux sessions in a project-aware TUI for agents, terminals, dev servers, worktrees and Git. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -344,8 +416,8 @@
     </item>
     <item>
       <title>A coding agent that treats local models as first-class citizens.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/rift/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/rift/</guid>
+      <link>https://toolglass.co.uk/radar/rift/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/rift/</guid>
       <pubDate>Wed, 09 Sep 2026 21:05:00 GMT</pubDate>
       <description>Rift is a Rust terminal coding agent built around small binaries, local inference, explicit context control and failure recovery. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -353,8 +425,8 @@
     </item>
     <item>
       <title>An SSH client that has quietly grown into a local infrastructure cockpit.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/voltius/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/voltius/</guid>
+      <link>https://toolglass.co.uk/radar/voltius/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/voltius/</guid>
       <pubDate>Wed, 09 Sep 2026 21:05:00 GMT</pubDate>
       <description>Voltius combines SSH, SFTP, serial, encrypted sync, containers, plugins and a local MCP server in a Rust/Tauri desktop app. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -362,8 +434,8 @@
     </item>
     <item>
       <title>A small window into what an agent actually did.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/tracelet/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/tracelet/</guid>
+      <link>https://toolglass.co.uk/radar/tracelet/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/tracelet/</guid>
       <pubDate>Mon, 07 Sep 2026 09:00:00 GMT</pubDate>
       <description>Tracelet turns an OpenTelemetry stream into a local view of prompts, tools, pauses and errors. Radar status: DESK REVIEW.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -371,8 +443,8 @@
     </item>
     <item>
       <title>Your coding agents remember everything. Good luck finding any of it.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/spaghetti/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/spaghetti/</guid>
+      <link>https://toolglass.co.uk/reviews/spaghetti/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/spaghetti/</guid>
       <pubDate>Sun, 06 Sep 2026 12:00:00 GMT</pubDate>
       <description>Spaghetti builds a local search index from coding-agent history. We fed it three bounded real Codex sessions and discovered both a much better way to browse the past and a good reason not to uninstall `rg` just yet. Evidence: TESTED.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -380,8 +452,8 @@
     </item>
     <item>
       <title>What if “done” were something an AI agent had to prove?</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/atlas/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/atlas/</guid>
+      <link>https://toolglass.co.uk/reviews/atlas/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/atlas/</guid>
       <pubDate>Sun, 06 Sep 2026 12:00:00 GMT</pubDate>
       <description>Atlas is trying to turn “please don&apos;t quietly move the goalposts” from an instruction into software. Its Goal Contracts and evidence gates are only partly wired today, but the idea is interesting enough to deserve attention before the product is finished. Evidence: INSPECTED + FOCUSED TESTS.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -389,8 +461,8 @@
     </item>
     <item>
       <title>TermAI looked interesting. Windows disagreed.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/termai/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/reviews/termai/</guid>
+      <link>https://toolglass.co.uk/reviews/termai/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/reviews/termai/</guid>
       <pubDate>Sun, 06 Sep 2026 12:00:00 GMT</pubDate>
       <description>TermAI promises a terminal-native assistant with local sessions, branching, Git helpers and several provider paths. We never reached any of that. On our Windows bench, the current source build stopped at the compiler. Evidence: INSPECTED / BUILD BLOCKED.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -398,8 +470,8 @@
     </item>
     <item>
       <title>A database that starts with the question: what was true then?</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/chrondb/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/chrondb/</guid>
+      <link>https://toolglass.co.uk/radar/chrondb/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/chrondb/</guid>
       <pubDate>Sat, 05 Sep 2026 09:00:00 GMT</pubDate>
       <description>ChronDB puts Git-style history at the centre of a key/value store. Compatibility is the harder half of the idea. Radar status: SPOTTED.</description>
       <dc:creator>Matthew Watkins</dc:creator>
@@ -407,8 +479,8 @@
     </item>
     <item>
       <title>A desk that refuses to be a window.</title>
-      <link>https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/pad-local/</link>
-      <guid isPermaLink="true">https://matthewjameswatkins1978-cyber.github.io/Toolglass/radar/pad-local/</guid>
+      <link>https://toolglass.co.uk/radar/pad-local/</link>
+      <guid isPermaLink="true">https://toolglass.co.uk/radar/pad-local/</guid>
       <pubDate>Thu, 03 Sep 2026 09:00:00 GMT</pubDate>
       <description>Editors, terminals and browser panels share an infinite local canvas. The map may be the point, or the problem. Radar status: SPOTTED.</description>
       <dc:creator>Matthew Watkins</dc:creator>
