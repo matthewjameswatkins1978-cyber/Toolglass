@@ -1,9 +1,11 @@
+import { publicSiteUrl } from '@/lib/site';
 import type { Metadata } from 'next';
 import { radarEntries } from '@/content/radar';
 import { sitePath } from '@/lib/utils';
 /* eslint-disable @next/next/no-img-element */
 
 export const metadata: Metadata = {
+  alternates: { canonical: publicSiteUrl + '/radar/' },
   title: 'Radar',
   description: 'Fresh signals from the edges of computing. Public evidence first; hands-on claims clearly marked.',
 };

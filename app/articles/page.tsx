@@ -1,8 +1,10 @@
+import { publicSiteUrl } from '@/lib/site';
 import { articles } from '@/content/articles-all';
 import { sitePath } from '@/lib/utils';
 
 export const metadata = {
-  title: 'Articles & essays',
+  alternates: { canonical: publicSiteUrl + '/articles/' },
+  title: 'Artificial intelligence, software and computing articles',
   description:
     'Long-form Toolglass writing about software, AI, creative technology and the ideas around them.',
 };
