@@ -3,6 +3,9 @@ name: Deploy Toolglass to GitHub Pages
 on:
   push:
     branches: [main]
+  # Refresh the curated front page once a day; it remains a static export.
+  schedule:
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:

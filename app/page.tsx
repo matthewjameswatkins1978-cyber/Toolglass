@@ -6,47 +6,17 @@ import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
+import { frontPageEdition } from '@/content/front-page-edition';
 
 const spaghetti = reviews.find((review) => review.slug === 'spaghetti')!;
 const atlas = reviews.find((review) => review.slug === 'atlas')!;
 const termai = reviews.find((review) => review.slug === 'termai')!;
-const thinkingSurface = articles.find(
-  (article) => article.slug === 'the-thinking-surface',
-)!;
-const hackathonPrize = articles.find(
-  (article) => article.slug === 'the-prize-is-the-cheapest-part-of-a-hackathon',
-)!;
-const aiVocabulary = articles.find(
-  (article) => article.slug === 'please-stop-making-ai-sound-so-uncool',
-)!;
-const resolve01 = articles.find(
-  (article) => article.slug === 'when-ai-work-needs-a-place-to-live',
-)!;
-const anvil = articles.find(
-  (article) => article.slug === 'the-anvil-ai-native-computer',
-)!;
-const batNeedsCollar = articles.find(
-  (article) => article.slug === 'the-bat-needs-a-collar',
-)!;
-
-const teacherArticle = articles.find(
-  (article) => article.slug === 'when-the-tool-becomes-the-teacher',
-)!;
-const memoryCellFeature = articles.find(
-  (article) => article.slug === 'the-smaller-square-that-wasnt',
-)!;
-const malloyProfile = articles.find(
-  (article) => article.slug === 'judy-malloy-and-the-novel-with-no-front-door',
-)!;
-
-// Curated, not date-driven. Choose from already-published articles;
-// re-surfacing a piece does not change its date, URL or feed entry.
-const coverLead = articles.find((article) => article.slug === 'when-the-first-letter-changes')!;
 const coverProfile = articles.find((article) => article.slug === 'mark-tarver-and-the-art-of-thinking-otherwise')!;
 
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
 export default function Home() {
+  const { cover: coverLead, cards } = frontPageEdition();
   return (
     <>
       <div className="issue-line">
@@ -140,192 +110,24 @@ export default function Home() {
           ))}
         </ul>
       </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">FEATURE / MEMORY ARCHITECTURE</p>
-          <h2>{memoryCellFeature.title}</h2>
-          <p>{memoryCellFeature.summary}</p>
-          <a className="read-link" href={sitePath('/articles/the-smaller-square-that-wasnt')}>
-            Read the feature ↗
-          </a>
-        </div>
-        <div className="notebook-receipt" aria-label="Memory architecture feature summary">
-          <span>4F² / 6F²</span>
-          <strong>AREA IS NOT THE WHOLE CELL</strong>
-          <span>CAPACITOR PITCH</span>
-          <span>COMPLEXITY / COST / YIELD</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">PROFILE / SOFTWARE &amp; LITERATURE</p>
-          <h2>{malloyProfile.title}</h2>
-          <p>{malloyProfile.summary}</p>
-          <a className="read-link" href={sitePath('/articles/judy-malloy-and-the-novel-with-no-front-door')}>
-            Read the profile ↗
-          </a>
-        </div>
-        <div className="notebook-receipt" aria-label="Judy Malloy profile summary">
-          <span>UNCLE ROGER</span>
-          <strong>STORY AS RETRIEVAL SYSTEM</strong>
-          <span>KEYWORDS / DATABASE / READER</span>
-          <span>SOFTWARE AS AUTHORSHIP</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">FEATURE / TOOL DESIGN &amp; AI AGENTS</p>
-          <h2>{teacherArticle.title}</h2>
-          <p>{teacherArticle.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/when-the-tool-becomes-the-teacher')}
-          >
-            Read how tools can teach agents ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="When the Tool Becomes the Teacher feature summary"
-        >
-          <span>USE THREADMOTH</span>
-          <strong>PREVIEW → MUTATE → VERIFY</strong>
-          <span>TOOLS CAN EXPLAIN</span>
-          <span>AGENT CHOOSES</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">FEATURE / AI-NATIVE COMPUTING</p>
-          <h2>{anvil.title}</h2>
-          <p>{anvil.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/the-anvil-ai-native-computer')}
-          >
-            Enter the one-kilobyte universe ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="The Anvil feature summary"
-        >
-          <span>1,024 BYTES</span>
-          <strong>NO SHELL · NO FOLKLORE</strong>
-          <span>PROPOSE → VERIFY → COMMIT</span>
-          <span>BRING BATS</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">FEATURE / COORDINATION &amp; AI SYSTEMS</p>
-          <h2>{resolve01.title}</h2>
-          <p>{resolve01.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/when-ai-work-needs-a-place-to-live')}
-          >
-            Read how Resolve keeps commitments ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="Resolve01 coordination summary"
-        >
-          <span>HUMAN / AI INTENT</span>
-          <strong>RESOLVE / COMMITMENT</strong>
-          <span>TETHERS / AUTHORITY</span>
-          <span>LANTERN / EVIDENCE</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">COLUMN / LANGUAGE &amp; AI</p>
-          <h2>{aiVocabulary.title}</h2>
-          <p>{aiVocabulary.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/please-stop-making-ai-sound-so-uncool')}
-          >
-            Read the linguistic autopsy ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="AI vocabulary column summary"
-        >
-          <span>VIBE CODING</span>
-          <strong>AGENTIC WORKFORCE</strong>
-          <span>DIGITAL COLLEAGUE</span>
-          <span>SLOP SURVIVES</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">FEATURE / AI &amp; OPEN INNOVATION</p>
-          <h2>{hackathonPrize.title}</h2>
-          <p>{hackathonPrize.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/the-prize-is-the-cheapest-part-of-a-hackathon')}
-          >
-            Read the investigation ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="Hackathon rights feature summary"
-        >
-          <span>THE LOSING PILE</span>
-          <strong>AI MAKES IT SEARCHABLE</strong>
-          <span>OWNERSHIP ≠ NARROW LICENCE</span>
-          <span>THE FIX: UNBUNDLE THE RIGHTS</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">ESSAY / HUMAN–AI COLLABORATION</p>
-          <h2>{thinkingSurface.title}</h2>
-          <p>{thinkingSurface.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/the-thinking-surface')}
-          >
-            Read the manifesto ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="The Thinking Surface essay summary"
-        >
-          <span>THE THINKING SURFACE</span>
-          <strong>INTENT &gt; BLACK BOX</strong>
-          <span>HUMAN JUDGEMENT STAYS VISIBLE</span>
-          <span>AI INSIDE THE HUMAN&apos;S LOOP</span>
-        </div>
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">ESSAY / AI TESTING &amp; AUTHORITY</p>
-          <h2>{batNeedsCollar.title}</h2>
-          <p>{batNeedsCollar.summary}</p>
-          <a
-            className="read-link"
-            href={sitePath('/articles/the-bat-needs-a-collar')}
-          >
-            Read the essay ↗
-          </a>
-        </div>
-        <div
-          className="notebook-receipt"
-          aria-label="AI testing authority essay summary"
-        >
-          <span>CAPABILITY ≠ PERMISSION</span>
-          <strong>AUTHORITY RIDES WITH THE RUN</strong>
-          <span>TETHERS DECIDES</span>
-          <span>EVIDENCE PRESERVES THE BOUNDS</span>
-        </div>
-      </section>
+      {cards.map(({ article, label, action, plate }) => (
+        <section className="notebook-feature" key={article.slug}>
+          <div>
+            <p className="eyebrow">{article.kicker}</p>
+            <h2>{article.title}</h2>
+            <p>{article.summary}</p>
+            <a className="read-link" href={sitePath(`/articles/${article.slug}`)}>
+              {action} ↗
+            </a>
+          </div>
+          <div className="notebook-receipt" aria-label={label}>
+            <span>{plate[0]}</span>
+            <strong>{plate[1]}</strong>
+            <span>{plate[2]}</span>
+            <span>{plate[3]}</span>
+          </div>
+        </section>
+      ))}
       <section className="lead archive-lead" aria-label="From the archive">
         <div>
           <p className="eyebrow">
