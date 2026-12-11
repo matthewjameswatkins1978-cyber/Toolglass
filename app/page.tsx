@@ -5,6 +5,7 @@ import { commonRoomInvite } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import { radarEntries } from '@/content/radar';
+import { threeOfTheBest } from '@/content/three-of-the-best';
 
 const spaghetti = reviews.find((review) => review.slug === 'spaghetti')!;
 const atlas = reviews.find((review) => review.slug === 'atlas')!;
@@ -122,6 +123,20 @@ export default function Home() {
             </a>
           ))}
         </div>
+      </section>
+      <section className="three-best" id="three-of-the-best" aria-labelledby="three-best-heading">
+        <header>
+          <h2 id="three-best-heading">Three of the Best</h2>
+          <time className="eyebrow" dateTime={threeOfTheBest.date}>{threeOfTheBest.label}</time>
+        </header>
+        <ul>
+          {threeOfTheBest.picks.map(({ name, href, line }) => (
+            <li key={href}>
+              <a href={href}>{name} <span aria-hidden="true">↗</span></a>
+              <p>{line}</p>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="notebook-feature">
         <div>
