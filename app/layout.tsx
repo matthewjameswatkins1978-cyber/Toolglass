@@ -7,7 +7,10 @@ import './globals.css';
 const tagline = 'Machines, minds and other curiosities.';
 
 export const metadata: Metadata = {
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: { 'msvalidate.01': '941FECC911A38A5E0E435CBB19345670' },
+  },
   metadataBase: new URL(`${publicSiteUrl}/`),
   title: {
     default: `TOOLGLASS — ${tagline}`,
@@ -88,6 +91,7 @@ export default function RootLayout({
           <a href={sitePath('/#common-room-heading')}>The Common Room</a>
           <a href={sitePath('/feed.xml')}>RSS feed ↗</a>
           <a href={sitePath('/atom.xml')}>Atom feed ↗</a>
+          <a href="https://mastodon.social/@toolglass" rel="me">Mastodon ↗</a>
           <a href="https://ko-fi.com/matmusmeows">Support Toolglass ↗</a>
           <span className="small">© 2026 TOOLGLASS</span>
         </footer>
