@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Late Shift workbench | Toolglass</title><style>
+:root{color-scheme:light;--ink:#181916;--paper:#f8f5e9;--rule:#b5b5a2;--accent:#334f35}*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.61 Georgia,serif}
+main{max-width:46rem;padding:2.4rem 1.25rem 4rem;margin:auto} header{border-top:6px solid var(--ink);border-bottom:1px solid var(--rule);padding:1rem 0}
+header>span,figcaption,summary{font:12px/1.55 ui-monospace,monospace;letter-spacing:.06em}
+header>span{color:var(--accent);text-transform:uppercase;font-weight:bold}
+h1{font-size:clamp(2.35rem,7vw,4.7rem);line-height:.98;letter-spacing:-.043em;margin:.48em 0 .25em}
+h2{font-size:1.62rem;line-height:1.16;margin:0 0 1rem;letter-spacing:-.02em}
+section{border-top:1px solid var(--rule);padding:1.3rem 0 .5rem;margin-top:1.55rem}
+figure{margin:0 0 1rem;padding:.65rem .8rem .75rem;background:#e8ebd7;border-left:3px solid var(--accent)}
+audio{display:block;width:100%;margin-bottom:.2rem}
+code,pre{font: .88em/1.55 ui-monospace,monospace} p code{overflow-wrap:anywhere}pre{overflow:auto}
+a{color:#254e36;text-underline-offset:.17em} a:focus-visible,summary:focus-visible{outline:2px solid var(--accent)}
+details{border-block:1px solid var(--rule);padding:.7em;margin:1.5em 0}
+summary{cursor:pointer;font-weight:bold}.lede{font-size:1.22em;line-height:1.38}
+cite{font-style:normal} .score{display:inline-block;padding:.32em .65em;border:1px solid var(--rule);font:500 .95em ui-monospace,monospace;letter-spacing:.18em}
+.kicker{font:12px/1.35 ui-monospace,monospace;margin:-.55em 0 .75em;color:#334f35;} figcaption{letter-spacing:.015em}
+audio[hidden]{display:none}.plate{background:transparent;border-left:0;padding:.9rem 0;margin:.6rem 0 1.1rem}
+.plate svg{display:block;width:100%;height:auto}.plate figcaption{margin-top:.4rem}
+#synth{display:grid;gap:.46rem;max-width:32rem;margin:1em 0} #synth input[type=range]{width:100%}
+#synth output{float:right} #synth select,#synth button{min-height:44px;font:inherit;padding:.18em .5em}
+.actions{display:flex;gap:.5em;flex-wrap:wrap} #render-status{min-height:2em;margin:.2rem 0}
+</style><main><header><span>Toolglass / Sound Marginalia</span><h1>Late Shift workbench</h1></header><p><a href="/articles/five-machines-one-tune/">← Back to Five Machines, One Tune</a></p><details id="workbench" open><summary>Open the Late Shift workbench</summary>
+<p>Move one control and render a short take. The pitch axis is the note that stays put when the melody flips. All sound is made here on your device.</p>
+<form id="synth">
+<label for="tempo">Tempo <output id="tempo-value">114 BPM</output></label>
+<input type="range" id="tempo" name="tempo" min="82" max="146" value="114">
+<label for="axis">Mirror around</label>
+<select id="axis" name="axis"><option value="62">D4</option><option value="63">E♭4</option><option value="65" selected>F4</option><option value="67">G4</option><option value="69">A4</option></select>
+<label for="echo">Echo <output id="echo-value">100%</output></label>
+<input type="range" id="echo" name="echo" min="0" max="140" value="100">
+<label class="full"><input name="full" type="checkbox"> Render the full three-minute arrangement</label>
+<div class="actions"><button type="submit">Render my take</button><button type="reset">Reset</button></div>
+<p id="render-status" role="status" aria-live="polite">The short take is 24 seconds. Play it when it’s ready.</p>
+<audio id="render-out" controls preload="none" aria-label="Your programmed take" hidden></audio>
+<a id="save-take" download="My Late Shift.wav" hidden>Download this take</a>
+</form><noscript><p>The workbench needs JavaScript. The original five recordings above don’t.</p></noscript>
+<details><summary>Read the synthesis source</summary><pre>/* Toolglass: Late Shift. One clock, five voices, a motif and its mirror.
+   Change the settings, not the source, in the article&#x27;s workbench. */
+globalThis.LateShift = (() =&gt; {
+  const rate=32000, tau=2*Math.PI, wave=(f,p)=&gt;Math.sin(tau*f*p);
+  const freq=Array.from({length:128},(_,n)=&gt;440*2**((n-69)/12));
+  const melody=[60,null,63,67,null,65,63,null,60,58,null,55,null,58,60,null];
+  const roots=[36,32,39,34], chords=[[0,3,7],[0,4,7],[0,4,7],[0,3,7]];
+  const clamp=(v,a,b)=&gt;Math.min(b,Math.max(a,v));
+  const settings=(raw={})=&gt;({
+    bpm:clamp(Number(raw.bpm)||114,82,146),
+    axis:clamp(Math.round(Number(raw.axis)||65),60,72),
+    echo:clamp(Number.isFinite(Number(raw.echo))?Number(raw.echo):1,0,1.4),
+    duration:raw.full===false?24:180,
+  });
+  const env=(t,a,d)=&gt;Math.min(1,t/a)*Math.exp(-t/d);
+  const tone=(f,p)=&gt;wave(f,p)+.19*wave(2*f,p);
+  const noise=t=&gt;(((t*1664525+1013904223)^Math.floor(t*2246822519/2048))&amp;65535)/32768-1;
+  function synth(raw={}) {
+    const {bpm,axis,echo,duration}=settings(raw);
+    const beat=60/bpm, step=beat/4, measure=beat*4;
+    const coda=Math.floor((duration-7)/measure);
+    function pluck(s) {
+      if(s&lt;0)return 0;
+      const k=Math.floor(s/step),b=k&gt;&gt;4,i=k&amp;15,p=s-k*step;
+      if (b===0 || (b===1 &amp;&amp; i&gt;=8) || (duration===180 &amp;&amp; b&gt;=coda)) return 0;
+      let note=melody[i];
+      if(note===null)return 0;
+      const section=b&gt;=56 ? (b&gt;&gt;2)&amp;1 : b&gt;=4 &amp;&amp; (b&lt;32||b&gt;=48);
+      if(section) note=2*axis-note;
+      return .135*tone(freq[note],p)*env(p,.008,.083);
+    }
+    const frames=Math.round(duration*rate);
+    const out=new Int16Array(frames*2);
+    function fill(from,to) {
+      for(let t=from;t&lt;Math.min(to,frames);t++) {
+        const s=t/rate;
+        const k=Math.floor(s/step), i=k&amp;15, b=k&gt;&gt;4, p=s-k*step;
+        const beatSlot=i&gt;&gt;2, bp=s-Math.floor(s/beat)*beat;
+        const root=roots[b&amp;3];
+        const quiet=(b&gt;=24 &amp;&amp; b&lt;32)||(b&gt;=48&amp;&amp;b&lt;56);
+        const ending=duration===180&amp;&amp;b&gt;=coda;
+        const n=(noise(t)-noise(t-1))*.5;
+        const bassHit=i===0||i===3||i===6||i===8||i===11||i===14;
+        const bass=bassHit&amp;&amp;!ending ? (quiet?.15:.26)*tone(freq[root+[0,0,12,7][i&gt;&gt;2]],p)*env(p,.007,.093):0;
+        const kick=!quiet&amp;&amp;!ending&amp;&amp;(beatSlot===0||beatSlot===2||(b&gt;=4&amp;&amp;beatSlot===3))?.28*Math.exp(-bp/.09)*wave(1,43*bp+4.8*(1-Math.exp(-bp/.025))):0;
+        const hat=!(i&amp;1)&amp;&amp;!ending?(quiet?.024:.057)*n*Math.exp(-p/(i%4===2?.017:.038)):0;
+        const sn=!quiet&amp;&amp;!ending&amp;&amp;(beatSlot===1||beatSlot===3)?.13*n*Math.exp(-bp/.055):0;
+        const cp=s-Math.floor(s/(beat*2))*beat*2;
+        const f=root+24, ch=chords[b&amp;3];
+        const chord=b&gt;=3&amp;&amp;!ending?.035*(wave(freq[f+ch[0]],cp)+wave(freq[f+ch[1]],cp)+wave(freq[f+ch[2]],cp))*env(cp,.05,quiet?.84:.48):0;
+        const hp=s-(b*16+14)*step;
+        const hinge=(b===3||b===31||b===55)&amp;&amp;i&gt;=14?.034*(wave(freq[59],hp)+wave(freq[62],hp)+wave(freq[65],hp)+wave(freq[68],hp))*env(hp,.012,.18):0;
+        const nd=pluck(s);
+        const delay1=pluck(s-3*step),delay2=pluck(s-6*step);
+        const release=s-coda*measure;
+        const last=ending?.09*(wave(freq[36],release)+.51*wave(freq[60],release)+.31*wave(freq[63],release)+.31*wave(freq[67],release))*env(release,.065,1.86):0;
+        const centre=bass+kick+sn+chord+hinge+nd+last;
+        const edge=Math.min(1,s/.012,(duration-s)/.36);
+        const left=(centre+hat+echo*(.41*delay1+.14*delay2))*edge;
+        const right=(centre+hat+echo*(.35*delay1+.20*delay2))*edge;
+        out[t*2]=Math.round(clamp(left,-.97,.97)*32767);
+        out[t*2+1]=Math.round(clamp(right,-.97,.97)*32767);
+      }
+    }
+    return {frames,out,fill,duration};
+  }
+  function wav(out) {
+    const data=new ArrayBuffer(44+out.length*2), v=new DataView(data);
+    const ascii=(n,s)=&gt;[...s].forEach((c,i)=&gt;v.setUint8(n+i,c.charCodeAt(0)));
+    ascii(0,&#x27;RIFF&#x27;); v.setUint32(4,data.byteLength-8,true); ascii(8,&#x27;WAVE&#x27;);
+    ascii(12,&#x27;fmt &#x27;);v.setUint32(16,16,true);v.setUint16(20,1,true);
+    v.setUint16(22,2,true);v.setUint32(24,rate,true);v.setUint32(28,rate*4,true);
+    v.setUint16(32,4,true);v.setUint16(34,16,true);
+    ascii(36,&#x27;data&#x27;);v.setUint32(40,out.length*2,true);
+    new Int16Array(data,44).set(out); // PCM is little endian in all target browsers.
+    return data;
+  }
+  return {rate,settings,synth,wav};
+})();
+</pre></details></details></main><script src="./late-shift.js"></script><script>
+(() => {
+  const f=document.querySelector('#synth'), player=document.querySelector('#render-out');
+  const save=document.querySelector('#save-take'), status=document.querySelector('#render-status');
+  const go=f.querySelector('button[type=submit]');
+  let generation=0, prior;
+  document.addEventListener('play',e=> {
+    if(e.target.tagName==='AUDIO')for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause();
+  },true);
+  const display=()=>{document.querySelector('#tempo-value').textContent=f.elements.tempo.value+' BPM';
+    document.querySelector('#echo-value').textContent=f.elements.echo.value+'%';};
+  f.addEventListener('input',display);
+  f.addEventListener('reset',()=> {
+    generation++;go.disabled=false;player.pause();player.hidden=save.hidden=true;
+    status.textContent='Back to the original settings.';setTimeout(display,0);
+  });
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const id=++generation;go.disabled=true;player.pause();
+    try {
+      const full=f.elements.full.checked;
+      const job=LateShift.synth({bpm:f.elements.tempo.value,axis:f.elements.axis.value,echo:f.elements.echo.value/100,full});
+      for(let n=0;n<job.frames;n+=LateShift.rate*2){
+        if(id!==generation)return;
+        job.fill(n,n+LateShift.rate*2);
+        status.textContent='Making sound… '+Math.min(100,Math.round((n+LateShift.rate*2)*100/job.frames))+'%';
+        await new Promise(ok=>setTimeout(ok,0));
+      }
+      if(id!==generation)return;
+      if(prior)URL.revokeObjectURL(prior);
+      prior=URL.createObjectURL(new Blob([LateShift.wav(job.out)],{type:'audio/wav'}));
+      player.src=save.href=prior;player.hidden=save.hidden=false;
+      status.textContent='Your '+(full?'three-minute':'24-second')+' take is ready. Press play.';
+    } catch(err){status.textContent='This device couldn’t render that take. Try the short version.';}
+    finally{if(id===generation)go.disabled=false;}
+  });
+})();
+</script>

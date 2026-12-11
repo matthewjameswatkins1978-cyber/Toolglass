@@ -179,6 +179,16 @@ export default async function ArticlePage({
               }
             >
               <h2>{section.heading}</h2>
+              {section.sound ? (
+                <figure className="article-sound">
+                  <figcaption><strong>{section.sound.caption}</strong> <span>{section.sound.description}</span></figcaption>
+                  <audio controls preload="none" aria-label={section.sound.label} src={sitePath(section.sound.src)} />
+                  <details><summary>See the rule</summary><code>{section.sound.rule}</code></details>
+                  {section.sound.workbench ? (
+                    <a className="read-link" href={sitePath(section.sound.workbench)}>Open the Late Shift workbench ↗</a>
+                  ) : null}
+                </figure>
+              ) : null}
 
               {section.blocks ? (
                 section.blocks.map((block, index) => {

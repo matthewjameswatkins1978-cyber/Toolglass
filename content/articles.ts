@@ -10,6 +10,7 @@ export type ArticleSection = {
   paragraphs: string[];
   blocks?: ArticleBlock[];
   pullQuote?: string | { quote: string; attribution: string };
+  sound?: { src: string; label: string; caption: string; description: string; rule: string; workbench?: string };
   diagram?: 'closed-loop' | 'transaction-journal';
   table?: { caption: string; afterParagraphs: number; headers: string[]; rows: string[][] };
 };

@@ -2138,3 +2138,15 @@ footer > a:not(.footer-brand) {
   .article-with-margin-plate > article { grid-column: 1; grid-row: 2; }
   .article-with-margin-plate > aside { grid-column: 1; grid-row: 3; }
 }
+
+/* Sound Marginalia: a small listening plate in the article, never autoplay. */
+.prose .article-sound {
+  margin: .8rem 0 1.2rem;
+  padding: .8rem 1rem;
+  border-inline-start: 3px solid currentColor;
+  border-block: 1px solid currentColor;
+}
+.article-sound audio { display: block; width: 100%; margin-block: .5rem; }
+.article-sound figcaption span { display: block; }
+.article-sound summary { cursor: pointer; }
+.article-sound code { overflow-wrap: anywhere; }
