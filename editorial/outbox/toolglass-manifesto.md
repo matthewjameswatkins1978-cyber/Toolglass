@@ -1,7 +1,7 @@
 # The Toolglass Manifesto
 
-Status: READY FOR FINISHING  
-Owner: unclaimed  
+Status: FINISHING  
+Owner: Pip  
 Slug: toolglass-manifesto  
 Byline: Toolglass editorial  
 Remaining: Consider typography and placement on the About page or a standalone editorial page; preserve the agreed closing line. Confirm Matthew's final publication approval for this statement of editorial identity. Do not treat it as a news article. No external factual sources needed.
