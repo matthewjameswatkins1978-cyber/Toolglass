@@ -46,6 +46,123 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
   {
+    "slug": "sprang-designer",
+    "name": "Sprang Designer",
+    "category": "Textile design",
+    "headline": "A drafting board for threads that cross themselves",
+    "summary": "Plan and mirror an interlinked textile pattern, then use the screen to keep your place at the frame.",
+    "what": "A pattern editor and row guide for sprang, a way of making cloth by interlinking stretched threads.",
+    "replaces": "Redrawing a mirrored pattern and losing your place in a printed chart.",
+    "notReplaces": "A frame, a length of thread or practice getting the tension right.",
+    "audience": "Textile makers and the sort of programmer who keeps stopping at weaving diagrams.",
+    "platforms": "Web browser; desktop builds available from the project",
+    "licence": "GPL-3.0",
+    "version": "Public web edition and project releases",
+    "repo": "atelekes/Sprang_pattern_designer",
+    "catch": "Sharing a PNG through an app that strips its metadata can make the pattern impossible to reopen in the editor. Keep the JSON or zip the original PNG.",
+    "intro": [
+      "In sprang, you make cloth by interlinking stretched threads instead of passing another thread across them. The computer enters at the pencil-and-paper stage. Sprang Designer lets you draw and mirror a pattern before committing it to thread.",
+      "The clever bit is the row tracker. It dims everything except the row you’re working on, a little like keeping a finger on the instructions when both hands are already busy.",
+      "A pattern can be saved as a picture, but the picture also carries information the editor needs. For sharing, keep the JSON or zip the original PNG. A chat app can preserve what the picture looks like while removing what makes it editable."
+    ],
+    "evidenceBoundary": "We read the project’s instructions and checked its source links. We did not make a pattern or follow one at a frame.",
+    "sources": [
+      {
+        "label": "Sprang Designer: browser edition",
+        "url": "https://atelekes.github.io/Sprang_pattern_designer/"
+      },
+      {
+        "label": "Project instructions and releases",
+        "url": "https://github.com/atelekes/Sprang_pattern_designer"
+      },
+      {
+        "label": "Bridges: the mathematics of sprang",
+        "url": "https://www.archive.bridgesmathart.org/2024/bridges2024-573.html"
+      }
+    ],
+    "paragraphs": [],
+    "nextTest": "",
+    "status": "SCOUTED",
+    "evidenceStatus": "PREVIEW / NOT TESTED",
+    "reviewedDate": "12 December 2026",
+    "evidenceNote": "An independent Toolglass find.",
+    "sections": []
+  },
+  {
+    "slug": "ifmapper",
+    "name": "IFMapper",
+    "category": "Interactive fiction",
+    "headline": "A map for a room made of words",
+    "summary": "A mapmaker for text adventures, with an option to draw rooms and exits from the transcript as you play.",
+    "what": "Gonzalo Garramuño’s program for drawing and annotating text-adventure maps.",
+    "replaces": "A sheet of graph paper filling up with rooms, arrows and marginal notes.",
+    "notReplaces": "A walkthrough or a guarantee that the game’s geography makes sense.",
+    "audience": "Players exploring large text adventures, and writers sketching one of their own.",
+    "platforms": "Windows, macOS and Linux installation documented; Ruby and FXRuby required",
+    "licence": "GPL-2.0",
+    "version": "Current documented RubyGems edition",
+    "repo": "ggarra13/ifmapper",
+    "catch": "Automatic mapping is for English transcripts. Rooms with identical descriptions or unpredictable exits can fool it.",
+    "intro": [
+      "Going north is simple enough. Remembering whether you came through the pantry or the passage three turns ago is another matter. IFMapper replaces the squares and arrows text-adventure players have long drawn on graph paper. It lets you mark objects and tasks, then export a map as SVG.",
+      "It can also try to draw rooms and exits from the transcript as you play. That’s the bit I like: the same prose that gets you lost can help put you back on the map.",
+      "The manual is frank about the limits. Automapping expects English and can lose its bearings when a game repeats a room description or randomises an exit. I’d keep drawing by hand in a maze that’s meant to trick you."
+    ],
+    "evidenceBoundary": "We read the project manual. We did not install IFMapper, connect a live transcript or export a map.",
+    "sources": [
+      {
+        "label": "IFMapper manual and installation notes",
+        "url": "https://ggarra13.github.io/ifmapper/en/start.html"
+      },
+      {
+        "label": "IFMapper source",
+        "url": "https://github.com/ggarra13/ifmapper"
+      }
+    ],
+    "paragraphs": [],
+    "nextTest": "",
+    "status": "SCOUTED",
+    "evidenceStatus": "PREVIEW / NOT TESTED",
+    "reviewedDate": "12 December 2026",
+    "evidenceNote": "An independent Toolglass find.",
+    "sections": []
+  },
+  {
+    "slug": "ossuary",
+    "name": "ossuary",
+    "category": "Personal archives",
+    "headline": "A filing cabinet that remembers what you used to think",
+    "summary": "An early command-line archive that stores identical files once and keeps a history of what you learn about them.",
+    "what": "A personal archive that separates the original file, descriptive records and the searchable index.",
+    "replaces": "Keeping duplicate archive files just to preserve different names or descriptions.",
+    "notReplaces": "An independent backup or a proven long-term recovery plan.",
+    "audience": "Patient digital archivists who want to see where a description came from and when it changed.",
+    "platforms": "Linux binaries; macOS builds from source are documented",
+    "licence": "Apache-2.0",
+    "version": "Pre-1.0 project",
+    "repo": "sniner/ossuary",
+    "catch": "The archive format and commands can still change. Don’t make it the only home for anything precious.",
+    "intro": [
+      "A photograph can turn up in two folders with two names and still be exactly the same file. Ossuary keeps one copy of those bytes, then records names, paths and things you learn about the file separately, with a source and a time.",
+      "Correct a description and it keeps the earlier entry rather than quietly rewriting it. The search index can be rebuilt from those records. I like the idea that the thing you search with needn’t be the thing you hope survives.",
+      "It’s an early command-line tool. Its format can still change, so I’d start with copies of a small collection and find out what it takes to get them back."
+    ],
+    "evidenceBoundary": "We read the repository and documentation. We did not import files, rebuild an index or restore an archive.",
+    "sources": [
+      {
+        "label": "ossuary design, installation and caveats",
+        "url": "https://github.com/sniner/ossuary"
+      }
+    ],
+    "paragraphs": [],
+    "nextTest": "",
+    "status": "SCOUTED",
+    "evidenceStatus": "PREVIEW / NOT TESTED",
+    "reviewedDate": "12 December 2026",
+    "evidenceNote": "An independent Toolglass find.",
+    "sections": []
+  },
+  {
     "slug": "locseek",
     "name": "Locseek",
     "category": "File finding",

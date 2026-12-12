@@ -4,6 +4,7 @@ import { articles } from './articles-all';
 // Keep illustrated covers separate from the green plates and the fixed profile.
 const coverSlugs = [
   'five-machines-one-tune',
+  'the-machine-that-watches-the-sea',
   'folding-a-line-into-a-world',
   'when-the-first-letter-changes',
 ];

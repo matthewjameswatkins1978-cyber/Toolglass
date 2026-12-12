@@ -64,36 +64,24 @@ export default function Home() {
           <a href={sitePath('/reviews')}>Browse all finds ↗</a>
         </div>
         <div className="recent-grid">
-          {[
-            [
-              'tracelet',
-              '01',
-              'Watch the agent. Not the spinner.',
-              'A local view into the calls, prompts and pauses behind an AI run.',
-            ],
-            [
-              'outl',
-              '02',
-              'Your notes. Still your files.',
-              'An outliner that puts plain Markdown at the centre of the bargain.',
-            ],
-            [
-              'chrondb',
-              '03',
-              'What if your database could rewind?',
-              'Git-style history is a compelling idea. Compatibility is the harder question.',
-            ],
-            ].map(([slug, n, title, desc]) => (
-            <a className="story" href={sitePath('/reviews/' + slug)} key={slug}>
-              <MachineGlyph name={slug === 'tracelet' ? 'prompt' : slug === 'outl' ? 'folder' : 'branch'} size={30} className="story-glyph" />
-              <p className="eyebrow">
-                {n} / {slug} <span className="badge">SCOUTED</span>
-              </p>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-              <span className="story-arrow">↗</span>
-            </a>
-          ))}
+          {([
+            ['sprang-designer', 'tape'],
+            ['ifmapper', 'branch'],
+            ['ossuary', 'folder'],
+          ] as const).map(([slug, glyph], i) => {
+            const find = reviews.find((item) => item.slug === slug)!;
+            return (
+              <a className="story" href={sitePath('/reviews/' + slug)} key={slug}>
+                <MachineGlyph name={glyph} size={30} className="story-glyph" />
+                <p className="eyebrow">
+                  {String(i + 1).padStart(2, '0')} / {find.name} <span className="badge">{find.evidenceStatus}</span>
+                </p>
+                <h3>{find.headline}</h3>
+                <p>{find.summary}</p>
+                <span className="story-arrow">↗</span>
+              </a>
+            );
+          })}
         </div>
       </section>
       <section className="three-best" id="three-of-the-best" aria-labelledby="three-best-heading">
