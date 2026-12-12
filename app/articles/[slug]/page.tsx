@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { articles } from '@/content/articles-all';
+import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
@@ -133,7 +134,11 @@ export default async function ArticlePage({
       />
 
       <div className="page-intro article-page-intro">
-        <p className="eyebrow">{article.kicker}</p>
+        <p className="eyebrow">
+          {Object.hasOwn(localWorkshop.pieces, article.slug) ? (
+            <><a href={sitePath(localWorkshop.href)}>{localWorkshop.title}</a> / {localWorkshop.pieces[article.slug]}</>
+          ) : article.kicker}
+        </p>
         <h1>{article.title}</h1>
         <p className="dek">{article.subtitle}</p>
         <p className="small">

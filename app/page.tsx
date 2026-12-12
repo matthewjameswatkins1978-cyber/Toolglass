@@ -1,5 +1,6 @@
 import { reviews } from '@/content/reviews';
 import { articles } from '@/content/articles-all';
+import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
 import { commonRoomInvite, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
@@ -36,7 +37,11 @@ export default function Home() {
       </div>
       <section className="lead">
         <div>
-          <p className="eyebrow">ON THE COVER / {coverLead.kicker}</p>
+          <p className="eyebrow">
+            ON THE COVER / {Object.hasOwn(localWorkshop.pieces, coverLead.slug)
+              ? <a href={sitePath(localWorkshop.href)}>{localWorkshop.title}</a>
+              : coverLead.kicker}
+          </p>
           <h1>{coverLead.title}</h1>
           <p className="dek">{coverLead.summary}</p>
           <a className="read-link" href={sitePath(`/articles/${coverLead.slug}`)}>
