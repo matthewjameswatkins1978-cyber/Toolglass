@@ -1,7 +1,7 @@
 # The Machine That Watches the Sea
 
-Status: READY FOR FINISHING  
-Owner: unclaimed  
+Status: FINISHING  
+Owner: Pip  
 Slug: the-machine-that-watches-the-sea  
 Byline: Toolglass editorial (proposed)  
 Evidence: DESK-RESEARCHED / NO INTERVIEW OR INDEPENDENT SEA-TRIAL INSPECTION  
