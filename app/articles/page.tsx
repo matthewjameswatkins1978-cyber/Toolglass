@@ -33,8 +33,8 @@ export default function ArticlesPage() {
           <h2 id="local-workshop-title">{localWorkshop.title}</h2>
         </div>
         <p className="dek">
-          The good stuff built in Britain&apos;s islands, villages and towns,
-          where the tech pages rarely go. We want to know what people built,
+          The good stuff built in parts of the UK the tech pages rarely visit.
+          We want to know what people built,
           why they built it that way and what happened when they switched it on.
           You don&apos;t need a local postcode.
         </p>
