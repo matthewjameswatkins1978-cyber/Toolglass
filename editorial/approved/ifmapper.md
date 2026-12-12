@@ -1,6 +1,6 @@
 # IFMapper: A map for a room made of words
 
-Evidence: PREVIEW / NOT TESTED  
+Evidence: PREVIEW / NOT TESTED
 Destination: /reviews/ifmapper/
 
 Going north is simple enough. Remembering whether you came through the pantry or the passage three turns ago is another matter. IFMapper replaces the squares and arrows text-adventure players have long drawn on graph paper. It lets you mark objects and tasks, then export a map as SVG.

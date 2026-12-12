@@ -1,7 +1,7 @@
 # The Machine That Watches the Sea
 
-Byline: Toolglass editorial  
-Evidence: DESK-RESEARCHED / NO INTERVIEW OR INDEPENDENT SEA-TRIAL INSPECTION  
+Byline: Toolglass editorial
+Evidence: DESK-RESEARCHED / NO INTERVIEW OR INDEPENDENT SEA-TRIAL INSPECTION
 Destination: /articles/the-machine-that-watches-the-sea/
 
 *On Anglesey, a small company is teaching computers to recognise marine life in a decidedly inhospitable environment.*

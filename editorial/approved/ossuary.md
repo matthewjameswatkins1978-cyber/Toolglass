@@ -1,6 +1,6 @@
 # ossuary: A filing cabinet that remembers what you used to think
 
-Evidence: PREVIEW / NOT TESTED  
+Evidence: PREVIEW / NOT TESTED
 Destination: /reviews/ossuary/
 
 A photograph can turn up in two folders with two names and still be exactly the same file. Ossuary keeps one copy of those bytes, then records names, paths and things you learn about the file separately, with a source and a time.

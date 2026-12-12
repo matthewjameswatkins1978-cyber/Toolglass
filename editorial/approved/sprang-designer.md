@@ -1,6 +1,6 @@
 # Sprang Designer: A drafting board for threads that cross themselves
 
-Evidence: PREVIEW / NOT TESTED  
+Evidence: PREVIEW / NOT TESTED
 Destination: /reviews/sprang-designer/
 
 In sprang, you make cloth by interlinking stretched threads instead of passing another thread across them. The computer enters at the pencil-and-paper stage. Sprang Designer lets you draw and mirror a pattern before committing it to thread.
