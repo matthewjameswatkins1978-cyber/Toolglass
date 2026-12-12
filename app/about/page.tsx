@@ -17,6 +17,21 @@ export default function About() {
           worth sharing, not to fill an edition.
         </p>
       </div>
+      <section className="about-manifesto" aria-labelledby="manifesto">
+        <p className="eyebrow about-manifesto-label">TOOLGLASS EDITORIAL</p>
+        <div className="about-manifesto-copy">
+          <h2 id="manifesto">The Toolglass Manifesto</h2>
+          <p className="about-manifesto-dek">{"Machines, minds and other curiosities."}</p>
+          <p>{"Toolglass exists for the pleasure of discovery, the beauty of invention and the joy of making things."}</p>
+          <p>{"We are fascinated by computing, artificial intelligence, music, art, language, design and the wonderfully unexpected places where they intersect. We appreciate technology not merely for what it does, but for what it allows us to imagine, express and create."}</p>
+          <p>{"We are independent, politically nonpartisan and beholden to no ideology. Our sympathies lie with curiosity, creativity, cultural richness and the free exploration of ideas."}</p>
+          <p>{"We believe enthusiasm need not come at the expense of critical thought, nor intelligence at the expense of humour. We have a healthy appetite for satire, absurdity and the puncturing of pretension. We prefer to punch upwards, but nobody is entirely beyond the reach of a well-aimed joke, including ourselves."}</p>
+          <p>{"We celebrate the ingenious, the eccentric, the overlooked and the experimental. We reserve the right to ridicule the ridiculous, question the fashionable and call nonsense by its proper name."}</p>
+          <p>{"We would rather ask an interesting question than repeat a fashionable answer. We would rather make something peculiar than reproduce something ordinary."}</p>
+          <p>{"Above all, Toolglass is a celebration of intelligence, imagination and invention, wherever they may be found."}</p>
+          <p className="about-manifesto-close"><strong>{"Take ideas seriously. Take ourselves considerably less so."}</strong></p>
+        </div>
+      </section>
       <section className="article-grid">
         <div className="prose">
           <h2>Software, people and ideas.</h2>

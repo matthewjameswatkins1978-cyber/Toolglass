@@ -2217,3 +2217,46 @@ footer > a:not(.footer-brand) {
   .three-best ul { grid-template-columns: minmax(0, 1fr); }
   .three-best li + li { border-top: 1px dotted currentColor; padding-top: .45rem; }
 }
+
+.about-manifesto {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 3fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  margin: 0 0 clamp(2.5rem, 7vw, 5rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-block: 1px solid var(--line);
+  background: #ecefe4;
+}
+.about-manifesto-label {
+  align-self: start;
+  border-top: 3px solid var(--blue);
+  padding-top: 0.6rem;
+}
+.about-manifesto-copy {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.65vw, 1.125rem);
+  line-height: 1.65;
+}
+.about-manifesto-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.05rem, 4.7vw, 4rem);
+  line-height: 0.98;
+  margin-bottom: 0.6rem;
+  scroll-margin-top: 2rem;
+}
+.about-manifesto-copy .about-manifesto-dek {
+  color: var(--blue);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.7vw, 1.8rem);
+  line-height: 1.15;
+  margin-bottom: 1.2rem;
+}
+.about-manifesto-copy .about-manifesto-close {
+  border-top: 1px solid var(--line);
+  margin-top: 1.4rem;
+  padding-top: 0.8rem;
+}
+@media (max-width: 650px) {
+  .about-manifesto { grid-template-columns: minmax(0, 1fr); }
+  .about-manifesto-label { max-width: 12rem; }
+}
