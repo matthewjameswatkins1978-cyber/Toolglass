@@ -1,7 +1,7 @@
 # The Tyranny of Being Understood
 
-Status: READY FOR FINISHING  
-Owner: unclaimed  
+Status: FINISHING  
+Owner: Pip  
 Slug: the-tyranny-of-being-understood  
 Byline: Lucy and Matthew Watkins (proposed; confirm at finishing)  
 Evidence: DESK-RESEARCHED / NO INDEPENDENT MODEL TESTS OR INTERVIEWS  
