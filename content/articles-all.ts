@@ -1,3 +1,4 @@
+import { seaArticle } from './the-machine-that-watches-the-sea';
 import { fiveMachinesArticle } from './five-machines';
 import { foldingALineArticle } from './folding-a-line';
 import { cysillArticle } from './cysill-article';
@@ -226,6 +227,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  seaArticle,
   fiveMachinesArticle,
   foldingALineArticle,
   cysillArticle,

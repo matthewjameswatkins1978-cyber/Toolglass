@@ -27,6 +27,11 @@ a publishing commitment. Existing rows retain their historical labels.
 | Free as in Labour | free-as-in-labour | Perspective | DESK-RESEARCHED / PUBLISHED STUDIES | yes | Lucy | INTEGRATED | /articles/free-as-in-labour/ | 7 December 2026 |
 | Mark Tarver and the Art of Thinking Otherwise | mark-tarver-and-the-art-of-thinking-otherwise | Person Profile | SOURCE-CHECKED / NO INTERVIEW | yes | Lucy | INTEGRATED | /articles/mark-tarver-and-the-art-of-thinking-otherwise/ | 7 December 2026 |
 
+| The Machine That Watches the Sea | the-machine-that-watches-the-sea | Feature | DESK-RESEARCHED / NO INDEPENDENT SEA-TRIAL INSPECTION | yes | Pip | INTEGRATED | /articles/the-machine-that-watches-the-sea/ | 12 December 2026 |
+| Sprang Designer | sprang-designer | Software Preview | PREVIEW / NOT TESTED | yes | Pip | INTEGRATED | /reviews/sprang-designer/ | 12 December 2026 |
+| IFMapper | ifmapper | Software Preview | PREVIEW / NOT TESTED | yes | Pip | INTEGRATED | /reviews/ifmapper/ | 12 December 2026 |
+| ossuary | ossuary | Software Preview | PREVIEW / NOT TESTED | yes | Pip | INTEGRATED | /reviews/ossuary/ | 12 December 2026 |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.

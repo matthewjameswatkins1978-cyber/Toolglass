@@ -1,13 +1,8 @@
 # The Machine That Watches the Sea
 
-Status: FINISHING  
-Owner: Pip  
-Slug: the-machine-that-watches-the-sea  
-Byline: Toolglass editorial (proposed)  
+Byline: Toolglass editorial  
 Evidence: DESK-RESEARCHED / NO INTERVIEW OR INDEPENDENT SEA-TRIAL INSPECTION  
-Remaining: Fact-check the current deployment status; add original illustration. Ideally interview Ecodetect founder Dr David Gold about edge computing, sonar, validation and what happens when the system is uncertain. Publish the desk-researched version if an interview is unavailable, with limitations intact.
-
----
+Destination: /articles/the-machine-that-watches-the-sea/
 
 *On Anglesey, a small company is teaching computers to recognise marine life in a decidedly inhospitable environment.*
 
@@ -15,7 +10,7 @@ The sea is a terrible place to put a computer. It is wet, corrosive, frequently 
 
 Among those things are the movements of animals around underwater energy installations. Finding out what actually happens down there is a considerable engineering problem, and an Anglesey company called Ecodetect is attempting to solve part of it with artificial intelligence.
 
-Based at M-SParc in Gaerwen and founded by Dr David Gold, Ecodetect develops automated systems for monitoring marine wildlife around offshore infrastructure. In April 2026, the company announced £490,000 in equity funding. On 27 October, Morlais announced a contract between Ecodetect and HydroWing for environmental monitoring at the latter's planned 30 MW tidal energy development off the west coast of Anglesey.
+Based at M-SParc in Gaerwen and founded by Dr David Gold, Ecodetect develops automated systems for monitoring marine wildlife around offshore infrastructure. In April 2026, the company announced £490,000 in equity funding. On 27 October, Morlais announced a contract between Ecodetect and HydroWing for environmental monitoring at the latter's planned 30 MW tidal energy development off the west coast of Anglesey. Morlais says its first HydroWing device is due in 2027. That is a project timetable, not evidence that this monitoring system is already in service there.
 
 The attraction of this story is not the appearance of the words artificial intelligence in another investment announcement. It is the peculiar nature of the problem the engineers are trying to solve.
 
@@ -33,7 +28,7 @@ In computing this is generally described as edge AI: placing some of the intelli
 
 The interesting decision is not simply which AI model achieves the best result. It is where the computation should occur, how much power is available, how much information can be transmitted, what must be stored and how the equipment can survive its environment.
 
-Imagine, for example, a device that marks a recording as likely to contain an animal. It could retain the relevant clip and some information about the circumstances of the detection. This is an illustrative possibility, not a verified description of Ecodetect's production architecture.
+Imagine, for example, a device that marks a recording as likely to contain an animal. It could retain the relevant clip and some information about the circumstances of the detection. That is one way to design such a system; we don’t know how Ecodetect decides what to retain.
 
 The complication is that the footage the machine regards as uninteresting may contain an encounter it failed to recognise. A monitoring device needs a defensible approach to that uncertainty. A mistake made by a photo-organising application may mean a photograph ends up in the wrong folder. A mistake in environmental monitoring may distort the evidence available to scientists and operators.
 
@@ -57,17 +52,9 @@ But here in North Wales is an example of AI being developed in direct conversati
 
 That seems considerably more interesting than another slide deck about digital transformation.
 
----
+## Sources
 
-## Sources and finishing notes (not article copy)
-
-- [Morlais, AI wildlife detection announced, 27 October 2026](https://www.morlaisenergy.com/en/news/latest-news/ai-wildlife-detection-announced-2026-10-27).
-- [Development Bank of Wales, investment announcement, 29 April 2026](https://developmentbank.wales/news-and-events/anglesey-marine-monitoring-business-secures-ps490000-investment-scale-ai-led).
-- [M-SParc investment announcement](https://m-sparc.com/ecodetect-investment/).
-- [AMRC, Helping an AI startup make waves in the marine renewables sector, 17 March 2026](https://www.amrc.co.uk/case-studies/helping-an-ai-startup-make-waves-in-the-marine-renewables-sector).
-- [Ecodetect company overview](https://www.ecodetect.co.uk/about).
-- [Nation.Cymru, 26 October 2026](https://nation.cymru/news/welsh-firm-to-monitor-marine-wildlife-at-tidal-energy-project) for the announced cameras, sonar and project location.
-
-Editorial angle: a recurring local strand, provisionally The Local Machine, about inventive work happening in North Wales. Avoid turning this into promotional copy. The originally suggested Menai Strait title was geographically misleading for a project on Anglesey's western coast; retain this revised title unless a better one emerges.
-
-Artwork direction: an original underwater technical illustration, part natural-history print and part engineering diagram. A restrained camera field, sonar arcs, drifting vegetation and animal silhouettes. Mark conceptual illustrations as such; don't depict speculative hardware as Ecodetect's actual design. If interviewing, ask about actual model family, compute platform, local versus remote processing, sensor integration, false negatives, uncertainty, human review, trial metrics and what is currently deployed. Contact through the company's public website; no interview has yet been conducted.
+- [Morlais: HydroWing contract and 2027 deployment timetable](https://www.morlaisenergy.com/en/news/latest-news/ai-wildlife-detection-announced-2026-10-27)
+- [Morlais: project location and deployment FAQ](https://www.morlaisenergy.com/en/news/faq)
+- [Development Bank of Wales: £490,000 equity investment](https://developmentbank.wales/news-and-events/anglesey-marine-monitoring-business-secures-ps490000-investment-scale-ai-led)
+- [AMRC Cymru: feasibility work, prototype and sea trials](https://www.amrc.co.uk/case-studies/helping-an-ai-startup-make-waves-in-the-marine-renewables-sector)
