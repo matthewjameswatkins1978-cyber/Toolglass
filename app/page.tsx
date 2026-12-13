@@ -1,3 +1,4 @@
+import { intelligenceArticle } from '@/content/intelligence-feature';
 import { reviews } from '@/content/reviews';
 import { articles } from '@/content/articles-all';
 import { localWorkshop } from '@/content/local-workshop';
@@ -49,6 +50,15 @@ export default function Home() {
           </a>
         </div>
         {coverLead.heroImage && <EditorialArt {...coverLead.heroImage} priority />}
+      </section>
+      <section className="notebook-feature" aria-labelledby="architecture-feature">
+        <div>
+          <p className="eyebrow">THE ARCHITECTURE OF INTELLIGENCE / 01</p>
+          <h2 id="architecture-feature">{intelligenceArticle.title}</h2>
+          <p>{intelligenceArticle.summary}</p>
+          <a className="read-link" href={sitePath(`/articles/${intelligenceArticle.slug}/`)}>Read the feature ↗</a>
+        </div>
+        {intelligenceArticle.heroImage && <EditorialArt {...intelligenceArticle.heroImage} />}
       </section>
       <section className="notebook-feature">
         <div>

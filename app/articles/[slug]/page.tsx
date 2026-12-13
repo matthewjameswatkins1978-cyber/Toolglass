@@ -1,3 +1,5 @@
+import IntelligenceFeature from '@/components/IntelligenceFeature';
+import { intelligenceArticle } from '@/content/intelligence-feature';
 import { notFound } from 'next/navigation';
 import { articles } from '@/content/articles-all';
 import { localWorkshop } from '@/content/local-workshop';
@@ -42,7 +44,7 @@ export async function generateMetadata({
   if (!article) return { title: 'Not found' };
 
   const canonical = `${publicSiteUrl}/articles/${article.slug}/`;
-  const previewImage = `${publicSiteUrl}${article.heroImage?.src ?? `/og/${article.slug}.svg`}`;
+  const previewImage = `${publicSiteUrl}${article.slug === intelligenceArticle.slug ? '/art/intelligence/01-anatomy.png' : (article.heroImage?.src ?? `/og/${article.slug}.svg`)}`;
 
   return {
     title: article.title,
@@ -81,9 +83,10 @@ export default async function ArticlePage({
     `${article.publishedDate} 12:00:00 GMT`,
   ).toISOString();
 
+  const isIntelligenceFeature = article.slug === intelligenceArticle.slug;
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
-  const margin = articleMargin(article);
+  const margin = isIntelligenceFeature ? null : articleMargin(article);
   const marginPlate = margin?.type === 'tortoise' ? <EditorialArt {...margin.art} priority /> :
     margin?.type === 'interactive' ? <ComputedPlate stats={extractStats(article)} /> : null;
   const introduction = (
@@ -160,7 +163,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
@@ -176,7 +179,7 @@ export default async function ArticlePage({
               <p>{article.thesis}</p>
             </aside>
           ) : null}
-          {article.sections.map((section) => (
+          {isIntelligenceFeature ? <IntelligenceFeature /> : article.sections.map((section) => (
             <section
               key={section.heading}
               className={
@@ -254,7 +257,7 @@ export default async function ArticlePage({
             </section>
           ))}
 
-          {article.sources.length > 0 ? (
+          {!isIntelligenceFeature && article.sources.length > 0 ? (
             <>
               <h2>{article.sourcesHeading ?? 'Research & sources'}</h2>
               <p>

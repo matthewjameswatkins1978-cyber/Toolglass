@@ -605,6 +605,9 @@ footer {
   margin-top: 0;
   padding: 9px 0;
 }
+@media (min-width: 681px) and (max-width: 1240px) {
+  footer { flex-wrap: wrap; row-gap: 16px; }
+}
 footer {
   border-top: 1px solid var(--ink);
   padding-top: 30px;
@@ -2216,4 +2219,19 @@ footer > a:not(.footer-brand) {
 @media (max-width: 640px) {
   .three-best ul { grid-template-columns: minmax(0, 1fr); }
   .three-best li + li { border-top: 1px dotted currentColor; padding-top: .45rem; }
+}
+
+/* Long-read layout: reserve opposing margins for the Intelligence feature. */
+.magazine-article-grid.intelligence-grid {
+  display: block;
+}
+.intelligence-grid > article, .intelligence-grid > aside {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.intelligence-grid > aside { margin-top: 2.5rem; }
+@media (min-width: 1100px) {
+  .intelligence-grid > article, .intelligence-grid > aside {
+    max-width: min(640px, calc(100% - 30.4rem));
+  }
 }
