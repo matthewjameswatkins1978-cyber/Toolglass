@@ -36,14 +36,16 @@
 .readingRoom li { padding: 0 0 .8rem .2rem; break-inside: avoid; scroll-margin-top: 1.5rem; }
 .readingRoom li:target { background: #eeeee6; outline: 1px solid var(--blue); }
 @media (min-width: 1100px) {
-  .chapter { padding-inline: 15.2rem; margin-inline: -15.2rem; }
-  .history, .anatomy, .memory { width: 13.2rem; margin-block: .35rem .8rem; }
-  .history, .memory { float: right; margin-right: -15rem; }
-  .anatomy { float: left; margin-left: -15rem; }
-  .inset { float: left; width: 13.2rem; margin: .4rem 0 .8rem -15rem; }
-  .inset figcaption { flex-direction: column; gap: .3rem; }
-  .inset figcaption span:last-child { text-align: left; }
-  .wide { margin-inline: -6rem; }
+  .chapter { padding-right: 17rem; margin-right: -17rem; }
+  .panel {
+    float: right;
+    clear: right;
+    width: 14.5rem;
+    margin: .35rem -16.8rem 1rem 0;
+  }
+  .evidence dl, .diagnostic dl > div { grid-template-columns: 1fr; gap: .25rem; }
+  .evidence dl { gap: .65rem; }
+  .wide { margin-right: -6rem; }
   .readingRoom ol { columns: 2; column-gap: 2.5rem; }
 }
 @media (max-width: 520px) {
