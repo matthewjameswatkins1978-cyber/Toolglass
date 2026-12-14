@@ -1,11 +1,15 @@
 import { notFound } from 'next/navigation';
-import { reviews, checkedDate, reviewSources } from '@/content/reviews';
+import { reviews, checkedDate, reviewSources, type Review } from '@/content/reviews';
 import ToolglassReceipt from '@/components/ToolglassReceipt';
 import EditorialArt from '@/components/EditorialArt';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
+
+function ReviewScreenshot({ shot }: { shot: NonNullable<Review['sideScreenshot']> }) {
+  return <div className="review-screenshot"><EditorialArt {...shot} kind="TOOLGLASS / SCREENSHOT" /></div>;
+}
 
 function ReviewVisual({ kind }: { kind: 'spaghetti' | 'atlas' | 'termai' }) {
   if (kind === 'spaghetti') {
@@ -173,6 +177,7 @@ export default async function ReviewPage({
               {r.sections.map((section) => (
                 <section key={section.heading}>
                   <h2>{section.heading}</h2>
+                  {section.screenshot && <ReviewScreenshot shot={section.screenshot} />}
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -242,6 +247,7 @@ export default async function ReviewPage({
           <ArticleShare title={r.headline} url={articleUrl} hearts={heartService ? { origin: heartService, article: `reviews/${r.slug}` } : undefined} />
         </article>
         <aside aria-label="Software facts">
+          {r.sideScreenshot && <ReviewScreenshot shot={r.sideScreenshot} />}
           <p className="eyebrow">AT A GLANCE / {r.name}</p>
           {r.receipt && <ToolglassReceipt rows={r.receipt} />}
           <dl className="facts">

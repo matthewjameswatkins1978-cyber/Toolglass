@@ -2234,3 +2234,9 @@ footer > a:not(.footer-brand) {
     max-width: min(680px, calc(100% - 17rem));
   }
 }
+
+/* Reviewed app screenshots show the whole observed interface, without cropping. */
+.review-screenshot { max-width: 30rem; }
+.review-screenshot .editorial-art { margin-bottom: 22px; }
+.review-screenshot .editorial-art img { aspect-ratio: auto; object-fit: contain; }
+.prose .review-screenshot { max-width: 20rem; }
