@@ -1,5 +1,7 @@
 import { weeklyScouts } from './weekly-scouts';
 
+type ReviewScreenshot = { src: string; alt: string; caption: string; width: number; height: number };
+
 export type Review = {
   slug: string;
   name: string;
@@ -24,7 +26,8 @@ export type Review = {
   evidenceBoundary?: string;
   reviewedDate?: string;
   intro?: string[];
-  sections?: { heading: string; paragraphs: string[] }[];
+  sections?: { heading: string; paragraphs: string[]; screenshot?: ReviewScreenshot }[];
+  sideScreenshot?: ReviewScreenshot;
   receipt?: { label: string; value: string }[];
   visual?: 'spaghetti' | 'atlas' | 'termai';
   art?: {
@@ -45,6 +48,72 @@ export function reviewSources(review: Review) {
 }
 
 export const reviews: Review[] = [
+{
+  "slug": "moodmello",
+  "name": "MoodMello",
+  "category": "Personal journals",
+  "headline": "MoodMello: The photos you never post",
+  "summary": "A quiet online journal for the photographs you keep to yourself. We tried its drafts, search and the archive you can take away.",
+  "what": "A web journal for writing, photos and mood check-ins.",
+  "replaces": "Keeping your private notes and everyday photos in separate places.",
+  "notReplaces": "A backup of your original photographs or a journal you can restore from an export.",
+  "audience": "People who want to keep personal photos alongside notes, without a feed.",
+  "platforms": "Web browser; tested on desktop",
+  "licence": "Commercial web service",
+  "version": "Web edition, checked 14 December 2026",
+  "catch": "The ZIP isn’t password-protected and isn’t a restore file. The test PNG came back as WebP.",
+  "sources": [
+    {
+      "label": "MoodMello and public trial terms",
+      "url": "https://moodmello.com/"
+    }
+  ],
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON REVIEW",
+  "reviewedDate": "14 December 2026",
+  "evidenceNote": "Ali, MoodMello’s maker, asked us to take a look and provided complimentary access. Toolglass chose what to test and what to write.",
+  "intro": [
+    "A lit window on the way home. Not a photograph anyone needs to see, but one you might want to keep. MoodMello gives it somewhere to go alongside a few lines about the day, without turning either into a post."
+  ],
+  "sections": [
+    {
+      "heading": "A blackbird in the drafts",
+      "paragraphs": [
+        "I gave it an invented life: an argumentative kettle, a stray brass key and a blackbird who thought he ran the railway. The blackbird stayed a draft and was there when I came back. Searching for ‘hinge’, a word in the body of an entry, found the kettle without bringing the others along."
+      ]
+    },
+    {
+      "heading": "What comes home with you",
+      "paragraphs": [
+        "The ZIP from Settings contained three finished entries and the draft. I found both mood check-ins in the JSON and opened the exported HTML without signing in. Matthew uploaded the Toolglass icon as a PNG. Its caption came with it, but the image returned as an 800 × 800 WebP. I’d say that beside the upload button: keep the original if the file matters to you.",
+        "The download page is clear that the ZIP isn’t password-protected or a way to restore the journal. Useful for taking your writing with you; not something to leave on a shared computer."
+      ]
+    },
+    {
+      "heading": "A stronger feeling, not a better day",
+      "paragraphs": [
+        "That’s the distinction MoodMello makes under its mood chart, and I’m glad it’s there. If your notebook and camera roll already work together, you probably don’t need another account. If they never quite meet, this is worth a look."
+      ],
+      "screenshot": {
+        "src": "/art/moodmello/mood.jpg",
+        "alt": "MoodMello’s chart showing two fictional check-ins, calm at four and happy at six",
+        "caption": "The bars show intensity, not a score for how well the day went.",
+        "width": 436,
+        "height": 540
+      }
+    }
+  ],
+  "evidenceBoundary": "One desktop browser session with fictional material and a separate export check. We did not test mobile, long-term use or access after membership ends. The public trial asks for payment details and renews unless cancelled; we used the maker’s complimentary access instead.",
+  "sideScreenshot": {
+    "src": "/art/moodmello/journal.jpg",
+    "alt": "MoodMello’s desktop journal showing fictional entries about a laundrette, a kettle and a brass key",
+    "caption": "The journal as we used it, with fictional entries.",
+    "width": 1120,
+    "height": 650
+  }
+},
   {
     "slug": "sprang-designer",
     "name": "Sprang Designer",
