@@ -1,8 +1,10 @@
 export type ArticleBlock = {
-  type: 'paragraph' | 'quote' | 'code' | 'pullquote' | 'question' | 'editor_note';
+  type: 'paragraph' | 'quote' | 'code' | 'pullquote' | 'question' | 'editor_note' | 'margin_note';
   text: string;
   language?: string;
   attribution?: string;
+  marginLabel?: string;
+  marginSource?: { label: string; href: string };
 };
 
 export type ArticleSection = {

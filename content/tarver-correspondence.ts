@@ -76,13 +76,17 @@ export const tarverCorrespondence: Article = {
           "text": "Your pursuit of simplicity through Qi and Shen seems almost philosophical. What have you learned about removing things from software that you wish more developers understood?"
         },
         {
-          "type": "paragraph",
-          "text": "When you develop a language and people like it, they immediately rush to add their favourite language feature from Blub. If you give into this then you follow the trajectory described by Perlis – that programs and languages start simple, become baroque, then rococo and finally crumble into dust.[[iv]] Shen stayed simple and one reason why I could do this is because Shen is incredibly flexible. Want a different type system? In Haskell you’d have to convene a committee. In Shen you write a macro or some piece of sequent calculus. So if people came to me and said ‘It would be great to have feature X’ I’d say ‘Great, write a macro and put it in the library’. So libraries grew but the language did not. There was no need to fight or convene a committee."
+          "type": "margin_note",
+          "text": "A macro rewrites a shortcut into code Shen already understands. You could teach Shen to read “3 + 4” and turn it into its usual “(+ 3 4)”, without changing how addition works. The shortcut can live in a library instead of the language itself.",
+          "marginLabel": "03 / KEEPING SHEN SMALL",
+          "marginSource": {
+            "label": "Shen’s macro guide",
+            "href": "https://shenlanguage.org/OSM/Macros.html"
+          }
         },
         {
-          "type": "pullquote",
-          "text": "So libraries grew but the language did not.",
-          "attribution": "Mark Tarver"
+          "type": "paragraph",
+          "text": "When you develop a language and people like it, they immediately rush to add their favourite language feature from Blub. If you give into this then you follow the trajectory described by Perlis – that programs and languages start simple, become baroque, then rococo and finally crumble into dust.[[iv]] Shen stayed simple and one reason why I could do this is because Shen is incredibly flexible. Want a different type system? In Haskell you’d have to convene a committee. In Shen you write a macro or some piece of sequent calculus. So if people came to me and said ‘It would be great to have feature X’ I’d say ‘Great, write a macro and put it in the library’. So libraries grew but the language did not. There was no need to fight or convene a committee."
         }
       ]
     },
@@ -129,6 +133,15 @@ export const tarverCorrespondence: Article = {
           "text": "Tarver describes his own experiments and performance figures here; Toolglass has not independently benchmarked them. The Riemann hypothesis and the Millennium Prize problem on Navier–Stokes remain open. [[clay]]"
         },
         {
+          "type": "margin_note",
+          "text": "Give THORN some premises and a claim. It searches for a chain of logical steps that gets from one to the other. In Tarver’s setup, the AI suggests useful intermediate claims to try. THORN still has to find the formal steps: a plausible suggestion isn’t a proof.",
+          "marginLabel": "05 / WHAT THORN DOES",
+          "marginSource": {
+            "label": "THORN’s project page",
+            "href": "https://shenlanguage.org/thorn.html"
+          }
+        },
+        {
           "type": "paragraph",
           "text": "My first experiments were in 2025 with ChatGPT and THORN. I wrote THORN[[x]] (Theorem prover based on HORN clause logic) to be a hyperfast ATP designed to run brute-force search very quickly. Under Bruno Deferrari’s wonderful JIT implementation of Shen[[xi]] I’ve got 43 MLips (43 million inferences per second) out of THORN. THORN handles first-order logic with equality. The 2025 work was about getting ChatGPT to provide guidance to THORN."
         },
@@ -163,11 +176,6 @@ export const tarverCorrespondence: Article = {
         {
           "type": "paragraph",
           "text": "The question remains what remains for mathematicians. There’s a sort of rearguard action trying to say ‘it’s not maths unless we (humans) can grasp it.’ This is not true; maths is no more defined by the power of the human brain than it is defined by the brain of a goldfish. And people are saying that we still need mathematicians to explain these proofs, but I do not see that as inevitably true. AI can do that, in fact CoST is doing that too by annotating the plans and proofs."
-        },
-        {
-          "type": "pullquote",
-          "text": "I see CoST as an amplifying tool for the human observation of the mathematical universe.",
-          "attribution": "Mark Tarver"
         },
         {
           "type": "paragraph",
