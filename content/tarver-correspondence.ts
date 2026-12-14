@@ -14,12 +14,12 @@ export const tarverCorrespondence: Article = {
     "At four in the morning, sometime in the 1980s, a young philosopher watched green lettering descend a computer screen. He had calculated precisely when his BBC Micro would finish its work. There was nothing particularly grand about the task: a mathematical table for playing cribbage. But for Mark Tarver, it was a moment of wonder.",
     "Four decades later, another encounter with a machine would overturn much of what he thought he knew about artificial intelligence.",
     "Tarver, the creator of Qi and Shen, occupies an unusual corner of computing, where philosophy, mathematical logic, programming languages and the economics of independent invention meet. He is equally capable of explaining the beauty of a small programming language and taking a considerable bite out of the orthodoxies of the software industry.",
-    "For the first edition of *Correspondence*, we asked him seven questions. What came back was a remarkably personal account of a life spent thinking about machines, and of what happens when those machines surprise even the people who understand them best.",
+    "For the first edition of Correspondence, we asked him seven questions. What came back was a remarkably personal account of a life spent thinking about machines, and of what happens when those machines surprise even the people who understand them best.",
     "Tarver dated his answers 8 December 2026. The views and research claims are his own. Interview text © Mark Tarver 2026."
   ],
   "sections": [
     {
-      "heading": "01 / When computers felt small",
+      "heading": "When computers felt small",
       "paragraphs": [],
       "blocks": [
         {
@@ -54,7 +54,7 @@ export const tarverCorrespondence: Article = {
       ]
     },
     {
-      "heading": "02 / A language for checking languages",
+      "heading": "A language for checking languages",
       "paragraphs": [],
       "blocks": [
         {
@@ -68,7 +68,7 @@ export const tarverCorrespondence: Article = {
       ]
     },
     {
-      "heading": "03 / The architecture of simplicity",
+      "heading": "The architecture of simplicity",
       "paragraphs": [],
       "blocks": [
         {
@@ -87,7 +87,7 @@ export const tarverCorrespondence: Article = {
       ]
     },
     {
-      "heading": "04 / Who gets to own the work?",
+      "heading": "Who gets to own the work?",
       "paragraphs": [],
       "blocks": [
         {
@@ -117,7 +117,7 @@ export const tarverCorrespondence: Article = {
       ]
     },
     {
-      "heading": "05 / A telescope for mathematics",
+      "heading": "A telescope for mathematics",
       "paragraphs": [],
       "blocks": [
         {
@@ -184,7 +184,7 @@ export const tarverCorrespondence: Article = {
       ]
     },
     {
-      "heading": "06 / Who is the manual for?",
+      "heading": "Who is the manual for?",
       "paragraphs": [],
       "blocks": [
         {
@@ -207,7 +207,7 @@ export const tarverCorrespondence: Article = {
       ]
     },
     {
-      "heading": "07 / A philosopher among computers",
+      "heading": "A philosopher among computers",
       "paragraphs": [],
       "blocks": [
         {
