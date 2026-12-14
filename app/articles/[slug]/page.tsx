@@ -174,7 +174,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${isCorrespondence ? ' correspondence-grid' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
@@ -220,6 +220,17 @@ export default async function ArticlePage({
                   if (block.type === 'quote') {
                     return <blockquote key={`${section.heading}-${index}`}>{block.text}</blockquote>;
                   }
+                  if (block.type === 'margin_note') {
+                    return (
+                      <div className="correspondence-margin-anchor" key={index}>
+                        <aside className="correspondence-margin-box" aria-label={block.marginLabel}>
+                          <p className="eyebrow">{block.marginLabel}</p>
+                          <p>{block.text}</p>
+                          {block.marginSource && <a href={block.marginSource.href}>{block.marginSource.label} ↗</a>}
+                        </aside>
+                      </div>
+                    );
+                  }
                   if (block.type === 'pullquote') {
                     return (
                       <MagazinePullQuote
@@ -236,7 +247,7 @@ export default async function ArticlePage({
                       </pre>
                     );
                   }
-                  return <p key={`${section.heading}-${index}`}>{isCorrespondence && (index === 1 || (index === 2 && section.blocks?.[1]?.type === 'editor_note')) && <strong>Mark Tarver: </strong>}{withReferences(block.text)}</p>;
+                  return <p key={`${section.heading}-${index}`}>{isCorrespondence && index === section.blocks?.findIndex((item) => item.type === 'paragraph') && <strong>Mark Tarver: </strong>}{withReferences(block.text)}</p>;
                 })
               ) : (
                 section.paragraphs.flatMap((paragraph, i) => [
