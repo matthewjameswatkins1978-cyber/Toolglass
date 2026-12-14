@@ -1,5 +1,5 @@
 export type ArticleBlock = {
-  type: 'paragraph' | 'quote' | 'code' | 'pullquote';
+  type: 'paragraph' | 'quote' | 'code' | 'pullquote' | 'question' | 'editor_note';
   text: string;
   language?: string;
   attribution?: string;
@@ -36,13 +36,14 @@ export type Article = {
     height?: number;
     placement?: 'aside';
     animationSrc?: string;
+    socialSrc?: string;
   };
   notes?: [string, string][];
   toolbox?: { term: string; description: string }[];
   toolboxHeading?: string;
   sourcesHeading?: string;
   sourcesIntro?: string;
-  sources: { label: string; href: string }[];
+  sources: { label: string; href: string; id?: string }[];
   relatedReading?: { title: string; href: string; description: string }[];
 };
 
