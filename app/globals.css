@@ -2240,3 +2240,8 @@ footer > a:not(.footer-brand) {
 .review-screenshot .editorial-art { margin-bottom: 22px; }
 .review-screenshot .editorial-art img { aspect-ratio: auto; object-fit: contain; }
 .prose .review-screenshot { max-width: 20rem; }
+
+.correspondence-question { border-left: 2px solid currentColor; padding-left: 1rem; }
+.correspondence-note { margin-block: 1.4rem; border: 1px solid currentColor; padding: .8rem 1rem; font-size: .92em; }
+.correspondence-profile { display: grid; gap: .5rem; justify-items: start; margin-bottom: 1.5rem; }
+.correspondence-profile img { width: min(100%, 8.75rem); height: auto; }

@@ -1,3 +1,4 @@
+import { tarverCorrespondence } from '@/content/tarver-correspondence';
 import IntelligenceFeature from '@/components/IntelligenceFeature';
 import { intelligenceArticle } from '@/content/intelligence-feature';
 import { notFound } from 'next/navigation';
@@ -44,7 +45,7 @@ export async function generateMetadata({
   if (!article) return { title: 'Not found' };
 
   const canonical = `${publicSiteUrl}/articles/${article.slug}/`;
-  const previewImage = `${publicSiteUrl}${article.slug === intelligenceArticle.slug ? '/art/intelligence/01-anatomy.png' : (article.heroImage?.src ?? `/og/${article.slug}.svg`)}`;
+  const previewImage = `${publicSiteUrl}${article.slug === intelligenceArticle.slug ? '/art/intelligence/01-anatomy.png' : (article.heroImage?.socialSrc ?? article.heroImage?.src ?? `/og/${article.slug}.svg`)}`;
 
   return {
     title: article.title,
@@ -84,6 +85,16 @@ export default async function ArticlePage({
   ).toISOString();
 
   const isIntelligenceFeature = article.slug === intelligenceArticle.slug;
+  const isCorrespondence = article.slug === tarverCorrespondence.slug;
+  const sourceId = (id: string) => 'source-' + id;
+  const withReferences = (text: string) => isCorrespondence
+    ? text.split(/(\[\[(?:[ivx]+|clay)\]\])/).map((part, i) => {
+        if (!part.startsWith('[[')) return part;
+        const id = part.slice(2, -2);
+        const source = article.sources.find((entry) => entry.id === id);
+        return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
+      })
+    : text;
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
   const margin = isIntelligenceFeature ? null : articleMargin(article);
@@ -113,7 +124,7 @@ export default async function ArticlePage({
           name: 'Matthew Watkins',
           url: 'https://github.com/matthewjameswatkins1978-cyber',
         },
-    ...(article.byline.startsWith('Toolglass')
+    ...(isCorrespondence || article.byline.startsWith('Toolglass')
       ? {}
       : {
           contributor: {
@@ -200,6 +211,12 @@ export default async function ArticlePage({
 
               {section.blocks ? (
                 section.blocks.map((block, index) => {
+                  if (block.type === 'question') {
+                    return <p key={index} className="correspondence-question"><strong>Toolglass:</strong> {block.text}</p>;
+                  }
+                  if (block.type === 'editor_note') {
+                    return <aside key={index} className="correspondence-note" aria-label="Editorial note"><strong>Editorial note.</strong> {withReferences(block.text)}</aside>;
+                  }
                   if (block.type === 'quote') {
                     return <blockquote key={`${section.heading}-${index}`}>{block.text}</blockquote>;
                   }
@@ -219,7 +236,7 @@ export default async function ArticlePage({
                       </pre>
                     );
                   }
-                  return <p key={`${section.heading}-${index}`}>{block.text}</p>;
+                  return <p key={`${section.heading}-${index}`}>{isCorrespondence && (index === 1 || (index === 2 && section.blocks?.[1]?.type === 'editor_note')) && <strong>Mark Tarver: </strong>}{withReferences(block.text)}</p>;
                 })
               ) : (
                 section.paragraphs.flatMap((paragraph, i) => [
@@ -266,7 +283,7 @@ export default async function ArticlePage({
               </p>
               <ul>
                 {article.sources.map((source) => (
-                  <li key={source.href}>
+                  <li key={source.href} id={source.id ? sourceId(source.id) : undefined}>
                     <a href={source.href}>{source.label} ↗</a>
                   </li>
                 ))}
@@ -309,6 +326,12 @@ export default async function ArticlePage({
 
         <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
           {sideArt ? <EditorialArt {...sideArt} priority /> : null}
+          {isCorrespondence ? (
+            <a className="correspondence-profile" href={sitePath('/articles/mark-tarver-and-the-art-of-thinking-otherwise/')}>
+              <img src={sitePath('/art/toolglass-mark-tarver.svg')} alt="" width="140" height="140" loading="lazy" />
+              <span>Read our Mark Tarver profile ↗</span>
+            </a>
+          ) : null}
           <p className="eyebrow">
             ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
           </p>
