@@ -21,6 +21,27 @@ export default function Reviews() {
           Our older evidence-backed reviews are here too.
         </p>
       </div>
+      <section className="three-best" id="carry-on-computing" aria-labelledby="carry-on-title">
+        <header>
+          <p className="eyebrow">THE TOOLGLASS DESK / 01</p>
+          <h2 id="carry-on-title">Carry On Computing</h2>
+        </header>
+        <p>Who doesn’t like a compact tool that grows with use?</p>
+        <ul>
+          <li>
+            <a href="https://panacalc.com/binary-numbers-and-two-s-complement-calculator/">PanaCalc ↗</a>
+            <p>Type <code>11111100</code>. It’s 252 unsigned and −4 in two’s complement. Add eight ones at the front and it stays −4; add eight zeros instead and it’s 252. Shane Zhang, PanaCalc’s editor, sent us the example. We tried all four.</p>
+          </li>
+          <li>
+            <a href="https://aatishb.com/patterncollider/">Pattern Collider ↗</a>
+            <p>Turn up Disorder at fivefold symmetry. The red construction grid changes on the left; on the right, little purple stars scatter across a cream carpet. Try sixfold next and watch both pictures change again.</p>
+          </li>
+          <li>
+            <a href="https://sfbgames.itch.io/chiptone">ChipTone ↗</a>
+            <p>Tom Vian’s game-sound maker has a Coin button. For once, the sound of spending money is free. Hit Mutate and watch the waveform change. We tried both controls; we didn’t verify playback or WAV export.</p>
+          </li>
+        </ul>
+      </section>
       <div className="review-list">
         {reviews.map((r, i) => (
           <article className="review-item find-item" key={r.slug}>
