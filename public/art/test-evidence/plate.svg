@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">The Wrong Green Light</title><desc id="desc">Three lamps on a test panel: installation and hashing pass, but key exchange fails.</desc>
+<defs><pattern id="fine" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#6683b7" stroke-opacity=".24"/></pattern></defs>
+<rect width="1200" height="675" fill="#eee9dc"/>
+<rect x="32" y="32" width="1136" height="611" fill="none" stroke="#202522" stroke-width="2"/>
+<path d="M32 113H1168M32 582H1168" stroke="#202522" stroke-width="2"/>
+<g fill="#202522" font-family="monospace" font-size="22"><text x="60" y="82">TOOLGLASS / TEST BENCH</text><text x="1140" y="82" text-anchor="end">FIG. 01</text><text x="60" y="619">CONTROLLED DEMO</text><text x="1140" y="619" text-anchor="end">ONE LAMP, ONE CLAIM</text></g>
+<rect x="70" y="144" width="1060" height="407" rx="14" fill="url(#fine)" stroke="#202522" stroke-width="2"/>
+<path d="M427 185V506M773 185V506" stroke="#202522" stroke-width="2"/>
+<g fill="#244de8" stroke="#202522" stroke-width="4"><circle cx="255" cy="315" r="65"/><circle cx="600" cy="315" r="65"/></g>
+<circle cx="945" cy="315" r="65" fill="#a2442c" stroke="#202522" stroke-width="4"/>
+<g fill="none" stroke="#fff7e9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M231 314L248 331L279 298M576 314L593 331L624 298M930 300L960 330M960 300L930 330"/></g>
+<g fill="#202522" font-family="monospace" text-anchor="middle"><g font-size="30"><text x="255" y="443">INSTALL</text><text x="600" y="443">HASH</text><text x="945" y="443">KEY EXCHANGE</text></g><g font-size="19"><text x="255" y="480">PASS</text><text x="600" y="480">PASS</text><text x="945" y="480">FAIL</text></g></g>
+</svg>
