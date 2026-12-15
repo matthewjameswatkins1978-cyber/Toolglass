@@ -49,6 +49,49 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "iannix",
+  "name": "IanniX",
+  "category": "Graphical sequencing",
+  "headline": "A score you can travel through",
+  "summary": "Draw paths for moving playheads instead of arranging every musical event on a single timeline.",
+  "what": "A graphical sequencer for music, digital art and installations.",
+  "replaces": "Some manually programmed event streams and linear sequencing arrangements.",
+  "notReplaces": "A sound generator or recording workstation.",
+  "audience": "Electronic musicians, sound artists and creative coders.",
+  "platforms": "Windows, macOS and Linux; check compatibility",
+  "licence": "GPL-3.0",
+  "version": "0.9.20; original project no longer actively maintained",
+  "repo": "buzzinglight/IanniX",
+  "catch": "The original team does not plan native Apple Silicon support. An independent fork aims to provide it.",
+  "intro": [
+    "Most sequencers give time a ruler and make everything march from left to right. IanniX, inspired by the work of composer Iannis Xenakis, gives it a drawing board. Scores combine paths, moving cursors and points that can trigger messages.",
+    "Imagine two cursors travelling around differently shaped loops. One sends changing coordinates to an instrument; the other encounters points that start musical events. The relative motion becomes part of the composition. Straight lines are an option, not a law of nature.",
+    "Open Sound Control messages can drive a synthesizer or visual installation, and JavaScript can generate scores. IanniX does not supply its own sound engine. You need a receiving application or device, and compatibility deserves checking before committing to a performance setup."
+  ],
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "SCOUTED",
+  "evidenceStatus": "PREVIEW / NOT TESTED",
+  "reviewedDate": "15 December 2026",
+  "evidenceNote": "Independent Toolglass desk discovery. IanniX Association and project contributors.",
+  "evidenceBoundary": "We checked the official overview, documentation and repository. We did not install the program, run a score or verify the Apple Silicon fork.",
+  "sources": [
+    {
+      "label": "IanniX official overview",
+      "url": "https://www.iannix.org/en/whatisiannix/"
+    },
+    {
+      "label": "Source and maintenance notice",
+      "url": "https://github.com/buzzinglight/IanniX"
+    },
+    {
+      "label": "Project documentation",
+      "url": "https://github.com/buzzinglight/IanniX/wiki"
+    }
+  ],
+  "sections": []
+},
+{
   "slug": "moodmello",
   "name": "MoodMello",
   "category": "Personal journals",
