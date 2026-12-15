@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move the window | Toolglass</title>
+<style>
+:root{color-scheme:light;background:#f7f7f2;color:#141717;font:1.1rem/1.55 Georgia,serif}
+body{margin:0;padding:clamp(1rem,5vw,3rem)}main{max-width:720px;margin:auto}
+h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1;margin:.35em 0;letter-spacing:-.045em}
+small,label,output,code,button{font:inherit;font-family:monospace}small{letter-spacing:.15em}a{color:#2044da}
+figure{margin:1.5rem 0;border:1px solid #141717}svg{width:100%;height:auto;display:block}
+fieldset{border:0;padding:0;margin:0}label{display:block}input{accent-color:#2044da;width:100%;margin:.5rem 0;min-height:44px}
+code{white-space:pre-wrap;overflow-wrap:anywhere}button{min-height:44px;padding:.25em .7em;background:transparent;color:inherit;border:1px solid currentColor;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2044da;outline-offset:3px}
+</style></head><body>
+<main><small>TOOLGLASS / A TORTOISE DETOUR</small><h1>Move the window.</h1>
+<p>The cobalt lines are part of a stationary drawing. Move the circle and watch which parts are allowed to show through.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="plate-title plate-desc"><title id="plate-title">One moving window</title><desc id="plate-desc">A circle reveals cobalt diagonal lines. The faint lines outside show that the drawing itself has not moved.</desc><defs><clipPath id="window-cut"><circle id="cut" cx="360" cy="210" r="119"/></clipPath></defs><rect width="720" height="420" fill="#f7f7f2"/><path d="M-350 430 l430 -430 M-278 430 l430 -430 M-206 430 l430 -430 M-134 430 l430 -430 M-62 430 l430 -430 M10 430 l430 -430 M82 430 l430 -430 M154 430 l430 -430 M226 430 l430 -430 M298 430 l430 -430 M370 430 l430 -430 M442 430 l430 -430 M514 430 l430 -430 M586 430 l430 -430 M658 430 l430 -430 M730 430 l430 -430 M802 430 l430 -430 M874 430 l430 -430 M946 430 l430 -430 M1018 430 l430 -430" fill="none" stroke="#c2c4c4" stroke-width="2"/><path d="M-350 430 l430 -430 M-278 430 l430 -430 M-206 430 l430 -430 M-134 430 l430 -430 M-62 430 l430 -430 M10 430 l430 -430 M82 430 l430 -430 M154 430 l430 -430 M226 430 l430 -430 M298 430 l430 -430 M370 430 l430 -430 M442 430 l430 -430 M514 430 l430 -430 M586 430 l430 -430 M658 430 l430 -430 M730 430 l430 -430 M802 430 l430 -430 M874 430 l430 -430 M946 430 l430 -430 M1018 430 l430 -430" fill="none" stroke="#2044da" stroke-width="24" clip-path="url(#window-cut)"/><circle id="rim" cx="360" cy="210" r="119" fill="none" stroke="#141717" stroke-width="3"/><path d="M18 38V18h20m644 0h20v20M18 382v20h20m644 0h20v-20" fill="none" stroke="#141717" stroke-width="2"/></svg></figure>
+<fieldset id="controls" hidden><label for="position">Window centre (cx)</label><input id="position" type="range" min="145" max="575" value="360" step="5" aria-describedby="rule"><p id="rule"><code>&lt;circle cx="<span id="value">360</span>" cy="210" r="119" /&gt;</code></p><button type="button" id="reset">Reset</button></fieldset>
+<noscript><p>This is the starting drawing. Scripting is needed to move the window.</p></noscript>
+<p>Original illustration and browser demo by Toolglass, inspired by <a href="https://anggtwu.net/2026-eepitch-svg.html#demos">Eduardo Ochs’s Emacs SVG experiments</a>. This is not a port of his software.</p>
+<p><a href="../../articles/change-one-line-and-see-what-moves/">← Back to the article</a></p></main>
+<script>
+const position = document.getElementById('position');
+const cut = document.getElementById('cut');
+const rim = document.getElementById('rim');
+const value = document.getElementById('value');
+function draw() {
+  const x = position.value;
+  cut.setAttribute('cx', x);
+  rim.setAttribute('cx', x);
+  value.textContent = x;
+}
+position.addEventListener('input', draw);
+document.getElementById('reset').addEventListener('click', () => {
+  position.value = position.defaultValue;
+  draw();
+});
+draw();
+document.getElementById('controls').hidden = false;
+</script></body></html>
