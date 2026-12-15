@@ -41,7 +41,7 @@ for (const entry of fs.readdirSync(source)) {
   }
 }
 
-for (const route of ['reviews', 'radar', 'articles']) {
+for (const route of ['reviews', 'radar', 'articles', 'comics']) {
   const routeDirectory = path.join(source, route);
   if (!fs.existsSync(routeDirectory)) continue;
 

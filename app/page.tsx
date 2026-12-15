@@ -8,6 +8,7 @@ import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
+import { resolveComic as comic } from '@/content/resolve-comic';
 import { frontPageEdition } from '@/content/front-page-edition';
 
 const spaghetti = reviews.find((review) => review.slug === 'spaghetti')!;
@@ -128,6 +129,14 @@ export default function Home() {
           </div>
         </section>
       ))}
+      <section className="resolve-comic" id="everybody-loves-resolve" aria-labelledby="resolve-comic-title">
+        <p className="eyebrow">The Toolglass comic / No. 001</p>
+        <h2 id="resolve-comic-title">{comic.series}</h2>
+        <a className="resolve-comic__preview" href={sitePath(comic.path)}>
+          <img src={sitePath(comic.image)} width={comic.width} height={comic.height} loading="lazy" alt="" />
+          <span className="read-link">{comic.title} · Read the strip ↗</span>
+        </a>
+      </section>
       <section className="lead archive-lead" aria-label="From the archive">
         <div>
           <p className="eyebrow">
