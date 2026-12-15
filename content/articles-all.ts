@@ -1,3 +1,4 @@
+import { testEvidenceArticle } from './test-evidence-article';
 import { tarverCorrespondence } from './tarver-correspondence';
 import { intelligenceArticle } from './intelligence-feature';
 import { seaArticle } from './the-machine-that-watches-the-sea';
@@ -229,6 +230,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  testEvidenceArticle,
   tarverCorrespondence,
   intelligenceArticle,
   seaArticle,

@@ -95,6 +95,7 @@ export default async function ArticlePage({
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
     : text;
+  const hasMarginNotes = article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
   const margin = isIntelligenceFeature ? null : articleMargin(article);
@@ -174,7 +175,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${isCorrespondence ? ' correspondence-grid' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${hasMarginNotes ? ' correspondence-grid' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
