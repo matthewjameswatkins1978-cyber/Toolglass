@@ -1,3 +1,4 @@
+import { oneLineDetour } from './one-line-detour';
 import { testEvidenceArticle } from './test-evidence-article';
 import { tarverCorrespondence } from './tarver-correspondence';
 import { intelligenceArticle } from './intelligence-feature';
@@ -230,6 +231,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  oneLineDetour,
   testEvidenceArticle,
   tarverCorrespondence,
   intelligenceArticle,
