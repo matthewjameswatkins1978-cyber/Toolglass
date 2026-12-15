@@ -18,7 +18,7 @@ const coverProfile = articles.find((article) => article.slug === 'mark-tarver-an
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
 export default function Home() {
-  const { cover: coverLead, cards } = frontPageEdition();
+  const { cover: coverLead, cards, findShelf } = frontPageEdition();
   return (
     <>
       <div className="issue-line">
@@ -76,15 +76,12 @@ export default function Home() {
           <h2>
             Software Finds <i>/ worth a look</i>
           </h2>
-          <a href={sitePath('/reviews')}>Browse all finds ↗</a>
+          <a href={sitePath('/reviews/')}>Browse all finds ↗</a>
         </div>
         <div className="recent-grid">
-          {([
-            ['sprang-designer', 'tape'],
-            ['ifmapper', 'branch'],
-            ['ossuary', 'folder'],
-          ] as const).map(([slug, glyph], i) => {
-            const find = reviews.find((item) => item.slug === slug)!;
+          {findShelf.map(([slug, glyph], i) => {
+            const find = reviews.find((item) => item.slug === slug);
+            if (!find) throw new Error(`Missing published Software Find: ${slug}`);
             return (
               <a className="story" href={sitePath('/reviews/' + slug)} key={slug}>
                 <MachineGlyph name={glyph} size={30} className="story-glyph" />

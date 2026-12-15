@@ -8,6 +8,7 @@ export const metadata = {
   alternates: { canonical: `${publicSiteUrl}/reviews/` },
 };
 export default function Reviews() {
+  const byName = [...reviews].sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
   return (
     <>
       <div className="page-intro">
@@ -21,6 +22,15 @@ export default function Reviews() {
           Our older evidence-backed reviews are here too.
         </p>
       </div>
+      <details className="three-best" aria-label="Software Finds alphabetical index">
+        <summary><strong>Find a tool by name (A–Z)</strong></summary>
+        <p>Jump straight to a review or preview.</p>
+        <ul>
+          {byName.map((review) => (
+            <li key={review.slug}><a href={sitePath('/reviews/' + review.slug + '/')}>{review.name} ↗</a></li>
+          ))}
+        </ul>
+      </details>
       <section className="three-best" id="carry-on-computing" aria-labelledby="carry-on-title">
         <header>
           <p className="eyebrow">THE TOOLGLASS DESK / 01</p>
@@ -69,7 +79,7 @@ export default function Reviews() {
                 ))}
               </div>
             </div>
-            <span className="badge">{r.evidenceStatus ?? r.status}{!r.sections && ' / NOT TESTED'}</span>
+            <span className="badge">{r.evidenceStatus ?? r.status}{!r.sections && !r.evidenceStatus?.includes('NOT TESTED') && ' / NOT TESTED'}</span>
           </article>
         ))}
       </div>
