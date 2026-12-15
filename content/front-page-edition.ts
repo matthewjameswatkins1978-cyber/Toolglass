@@ -26,6 +26,13 @@ const plates = [
   ['cynthia-solomon-and-the-computer-that-wasnt-the-lesson', 'Cynthia Solomon profile summary', 'Read the profile', ['CYNTHIA SOLOMON / LOGO', 'THE COMPUTER ISN’T THE LESSON', 'TURTLE / EXPLORATION', 'LEARN BY MAKING']],
 ] as const;
 
+// Small, varied shelves. A build shows one whole shelf, not a per-visit shuffle.
+const findShelves = [
+  [['rysuppitch', 'tape'], ['locseek', 'magnifier'], ['openshelf', 'folder']],
+  [['sprang-designer', 'tape'], ['ifmapper', 'branch'], ['ossuary', 'folder']],
+  [['moodmello', 'folder'], ['lo-rain', 'cursor'], ['waveflow', 'tape']],
+] as const;
+
 const dayMs = 86_400_000;
 const firstEdition = Date.UTC(2026, 11, 11);
 const count = 9;
@@ -47,5 +54,5 @@ export function frontPageEdition(now = new Date()) {
     const [slug, label, action, plate] = plates[(start + i) % plates.length];
     return { article: published(slug), label, action, plate };
   });
-  return { cover, cards };
+  return { cover, cards, findShelf: findShelves[wrap(day, findShelves.length)] };
 }

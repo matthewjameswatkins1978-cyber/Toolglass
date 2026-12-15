@@ -49,6 +49,64 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "rysuppitch",
+  "name": "RysUpPitch",
+  "category": "Music / pitch editing",
+  "headline": "The note was flat. The wobble was on purpose.",
+  "summary": "A five-second Toolglass test of RysUpPitch’s free browser editor, with one deliberately flat note and a pitch trace that tells on the detector too.",
+  "what": "A note-by-note pitch editor for recorded audio, with a free browser edition and a paid studio plug-in.",
+  "replaces": "Redoing an entire take for a single note, when a local edit will do.",
+  "notReplaces": "Listening to what the singer actually did, or checking DAW compatibility.",
+  "audience": "Musicians who want to correct one note without applying a setting to the whole take.",
+  "platforms": "Web browser; separate macOS and Windows plug-in",
+  "licence": "Free browser editor; optional paid plug-in",
+  "version": "Browser edition, checked 15 December 2026",
+  "catch": "The detector drew an octave dip that wasn’t in our synthetic source.",
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / WEB EDITOR",
+  "reviewedDate": "15 December 2026",
+  "evidenceNote": "Jordan Rys, the maker, asked Toolglass to take a look. We used the free public editor. No money, licence or promise of coverage changed hands.",
+  "intro": [
+    "A flat note and a wobbly note are different problems. The first might be an accident. The second might be the very reason you kept the take. RysUpPitch puts the notes on a piano roll and draws a line through them so you can see what the pitch did inside each note."
+  ],
+  "sections": [
+    {
+      "heading": "A wrong note, on purpose",
+      "paragraphs": [
+        "We made a five-second synthetic phrase from the opening pitches of Toolglass’s Late Shift. The second note was centred 36 cents flat, with a regular wobble around it. The editor loaded the clip and drew editable note shapes. Using Tab, we selected the second note, D-sharp, and set its pitch-centre strength to 100%. The control confirmed the change and the pitch trace still showed a wobble on screen.",
+        "The useful surprise was further along. The editor drew a short drop from G4 to G3 during a held G4. We hadn’t put that octave drop in the source. The picture gives you a good place to look, but don’t assume every shape on the grid is a note somebody actually sang."
+      ]
+    },
+    {
+      "heading": "Try it before buying anything",
+      "paragraphs": [
+        "The browser editor opened without an account, and it reported saving a WAV after the edit. If you already work inside a recording program, the separate plug-in is available as a one-off purchase. This test doesn’t tell us how well it fits a real studio session."
+      ]
+    }
+  ],
+  "evidenceBoundary": "One desktop-browser test with an original synthetic Toolglass phrase. We checked the displayed notes and correction control, but did not independently measure or listen to the exported WAV. We didn’t test the paid plug-in, a human vocal or DAW integration.",
+  "sources": [
+    {
+      "label": "Try the free browser editor",
+      "url": "https://rysupaudio.com/pages/pitch-editor"
+    },
+    {
+      "label": "RysUpPitch manual",
+      "url": "https://rysupaudio.com/manuals/rysuppitch"
+    },
+    {
+      "label": "Paid plug-in and host formats",
+      "url": "https://rysupaudio.com/products/rysuppitch"
+    },
+    {
+      "label": "Toolglass: Five Machines, One Tune",
+      "url": "https://toolglass.co.uk/articles/five-machines-one-tune/"
+    }
+  ]
+},
+{
   "slug": "moodmello",
   "name": "MoodMello",
   "category": "Personal journals",
