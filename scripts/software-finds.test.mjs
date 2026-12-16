@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { collectSoftwareFinds } from '../content/collect-software-finds.mjs';
+import { reviewEntrySlugs } from './software-finds-discovery.mjs';
 import { readSoftwareFindCatalogue } from './software-finds-content.mjs';
 import { readReviews } from './broadcast/content.mjs';
 
@@ -11,7 +12,7 @@ function fixture(slug, reviewedDate = '16 December 2026') {
     notReplaces: 'Another thing', audience: 'The test runner', platforms: 'Web',
     licence: 'Fixture', version: 'Fixture', catch: 'Not a real Find',
     status: 'SCOUTED', evidenceStatus: 'PREVIEW / NOT TESTED',
-    evidenceBoundary: 'Synthetic fixture only', paragraphs: [], nextTest: '',
+    evidenceBoundary: 'Synthetic fixture only', paragraphs: ['Synthetic test body.'], nextTest: '',
     sources: [{ label: 'Fixture source', url: 'https://example.invalid/' }],
   };
 }
@@ -49,4 +50,34 @@ test('the publishing tools consume the full catalogue except the historical week
   assert.deepEqual(broadcast.map(({ slug }) => slug), published.map(({ slug }) => slug));
   assert.deepEqual(broadcast.map(({ slug, evidenceStatus, headline, summary }) => ({ slug, evidenceStatus, headline, summary })),
     published.map(({ slug, evidenceStatus, status, headline, summary }) => ({ slug, evidenceStatus: evidenceStatus ?? status, headline, summary })));
+});
+
+test('reject malformed sources, body, evidence and art in new JSON records', () => {
+  const base = fixture('test-record');
+  const collect = (change) => collectSoftwareFinds([], { 'test-record.json': { ...base, ...change } });
+  for (const sources of [[{}], [{ label: 'File', url: 'file:///tmp/source' }], [{ label: ' ', url: 'https://example.com' }]]) {
+    assert.throws(() => collect({ sources }), /sources/);
+  }
+  assert.throws(() => collect({ sources: [], repo: 'invalid' }), /sources/);
+  assert.equal(collect({ sources: [], repo: 'owner/valid-repo' }).length, 1);
+  for (const change of [{ intro: [], paragraphs: [], sections: [] }, { paragraphs: [12] },
+    { sections: [{ heading: '', paragraphs: ['Text'] }] }, { sections: [{ heading: 'Valid', paragraphs: [] }] }]) {
+    assert.throws(() => collect(change), /body/);
+  }
+  assert.throws(() => collect({ status: 'TESTED' }), /evidence label/);
+  assert.throws(() => collect({ art: { src: '/art/nonexistent.png', alt: '', caption: 'Caption' } }), /artwork/);
+  assert.throws(() => collect({ art: { src: '/art/../lost.png', alt: 'Alt', caption: 'Caption' } }), /artwork/);
+  const sections = [{ heading: 'What we ran', paragraphs: ['We ran the fictional fixture.'] }];
+  assert.equal(collect({ sections, status: 'TESTED', evidenceStatus: 'HANDS-ON / WEB EDITOR', evidenceNote: 'A bounded test.' }).length, 1);
+});
+
+test('discovery XML counts every actual duplicate, but not links in descriptions', () => {
+  const prefix = 'https://example.com/reviews/';
+  const url = prefix + 'fixture/';
+  for (const [record, identity] of [['url', 'loc'], ['item', 'guid'], ['entry', 'id']]) {
+    const entry = '<' + record + '><' + identity + '>' + url + '</' + identity + '><description>' + url +
+      '</description></' + record + '>';
+    assert.deepEqual(reviewEntrySlugs(entry, prefix, record, identity), ['fixture/']);
+    assert.deepEqual(reviewEntrySlugs(entry + entry, prefix, record, identity), ['fixture/', 'fixture/']);
+  }
 });

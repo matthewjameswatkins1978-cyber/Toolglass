@@ -5,10 +5,11 @@ import path from 'node:path';
 import { readSoftwareFindCatalogue } from './software-finds-content.mjs';
 import { readReviews, SITE_URL, canonicalUrl, escapeXml } from './broadcast/content.mjs';
 
+import { reviewEntrySlugs } from './software-finds-discovery.mjs';
+
 const root = path.resolve('dist/pages');
-const { reviews, browseOnlySlugs } = readSoftwareFindCatalogue();
+const { reviews, browseOnlySlugs, newSlugs } = readSoftwareFindCatalogue();
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-const sorted = (items) => [...new Set(items)].sort();
 const reviewIndex = read('reviews/index.html');
 const sitemap = read('sitemap.xml');
 const rss = read('feed.xml');
@@ -30,18 +31,21 @@ for (const { slug } of reviews) {
 const broadcast = readReviews();
 const discoveries = reviews.filter(({ slug }) => !browseOnlySlugs.has(slug));
 assert.deepEqual(broadcast.map(({ slug }) => slug), discoveries.map(({ slug }) => slug));
-const reviewUrls = (text) => {
-  const prefix = escapeXml(SITE_URL + '/reviews/');
-  return sorted((text.match(/https?:[^<>"\s]+/g) ?? [])
-    .filter((url) => url.startsWith(prefix))
-    .map((url) => url.slice(prefix.length))
-    .filter((suffix) => /^[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(suffix))
-    .map((suffix) => suffix.slice(0, -1)));
-};
-assert.deepEqual(reviewUrls(sitemap), discoveries.map(({ slug }) => slug).sort(), 'sitemap catalogue parity');
-const feedSlugs = broadcast.filter(({ evidenceStatus }) => evidenceStatus !== 'SCOUTED').map(({ slug }) => slug).sort();
-assert.deepEqual(reviewUrls(rss), feedSlugs, 'RSS catalogue parity');
-assert.deepEqual(reviewUrls(atom), feedSlugs, 'Atom catalogue parity');
+const prefix = escapeXml(SITE_URL + '/reviews/');
+const withSlash = (slugs) => slugs.map((slug) => slug + '/').sort();
+assert.deepEqual(reviewEntrySlugs(sitemap, prefix, 'url', 'loc'),
+  withSlash(discoveries.map(({ slug }) => slug)), 'sitemap catalogue parity');
+const feedSlugs = broadcast.filter(({ evidenceStatus }) => evidenceStatus !== 'SCOUTED').map(({ slug }) => slug);
+assert.deepEqual(reviewEntrySlugs(rss, prefix, 'item', 'guid'), withSlash(feedSlugs), 'RSS catalogue parity');
+assert.deepEqual(reviewEntrySlugs(atom, prefix, 'entry', 'id'), withSlash(feedSlugs), 'Atom catalogue parity');
+
+for (const review of reviews.filter(({ slug }) => newSlugs.has(slug))) {
+  const art = [review.art, review.sideScreenshot, ...review.sections?.map((section) => section.screenshot) ?? []];
+  for (const asset of art.filter(Boolean)) {
+    assert.ok(fs.statSync(path.join(root, asset.src.slice(1)), { throwIfNoEntry: false })?.isFile(),
+      'Missing exported artwork for ' + review.slug + ': ' + asset.src);
+  }
+}
 
 for (const review of broadcast) {
   const card = read('og/' + review.slug + '.svg');

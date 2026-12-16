@@ -48,6 +48,7 @@ export function readSoftwareFindCatalogue() {
     }));
   return {
     reviews: collectSoftwareFinds(legacy, files),
+    newSlugs: new Set(Object.keys(files).map((name) => name.slice(0, -5))),
     browseOnlySlugs: new Set(weeklyScouts.map(({ slug }) => slug)),
   };
 }
