@@ -1,3 +1,4 @@
+import { openAiSatire } from './technically-bollocks';
 import { oneLineDetour } from './one-line-detour';
 import { testEvidenceArticle } from './test-evidence-article';
 import { tarverCorrespondence } from './tarver-correspondence';
@@ -231,6 +232,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  openAiSatire,
   oneLineDetour,
   testEvidenceArticle,
   tarverCorrespondence,

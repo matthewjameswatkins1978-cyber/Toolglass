@@ -2365,3 +2365,20 @@ footer > a:not(.footer-brand) {
   .resolve-comic__panel--two { --panel-left: 580; --panel-width: 572; }
   .resolve-comic__panel--three { --panel-left: 1161; --panel-width: 610; }
 }
+
+/* The Museum is a margin box on wide layouts, inline at its reading point on phones. */
+.satire-museum { background: #f0ede3; }
+.magazine-article .satire-museum h3 { margin: 0 0 .65rem; font-size: 1.32rem; line-height: 1.08; }
+.magazine-article .satire-museum ol { margin: .65rem 0; padding: 0; list-style: none; }
+.magazine-article .satire-museum li { margin: 0; padding: .55rem 0; border-top: 1px dotted var(--ink); }
+.magazine-article .satire-museum h4 { margin: 0 0 .28rem; font-size: .94rem; line-height: 1.2; }
+.magazine-article .satire-museum p:not(.eyebrow) { font-size: .9rem; line-height: 1.35; }
+.magazine-article .satire-museum li p + p { margin-top: .27rem; }
+.satire-museum li a, .satire-coda figcaption, .satire-receipts { font: .8rem/1.45 var(--sans); }
+.satire-coda { border-top: 1px dotted var(--ink); margin-top: 2rem; }
+.satire-coda figure { margin: 1rem 0; }
+.satire-coda img { display: block; max-width: 100%; height: auto; }
+.satire-coda figcaption { margin-top: .4rem; }
+.satire-receipts { margin: 1.5rem 0; }
+.satire-receipts summary { cursor: pointer; text-decoration: underline; }
+.satire-masthead .editorial-art img { aspect-ratio: 1440 / 516; object-fit: contain; }

@@ -45,3 +45,5 @@ As part of the existing editorial press, plan to rotate the homepage selection o
 | Rotation | Picks |
 |---|---|
 | 11 December 2026 | Sounding Erddig · Sandspiel · Library of Lost Books |
+
+| Has OpenAI Tried Asking ChatGPT? | has-openai-tried-asking-chatgpt | Technically Bollocks / Satire | DOCUMENTED ROLLOUT / FIRSTHAND ACCOUNT, NOT BENCHMARKED | yes | Pip | INTEGRATED | /articles/has-openai-tried-asking-chatgpt/ | 16 December 2026 |

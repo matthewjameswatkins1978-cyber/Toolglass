@@ -1,3 +1,4 @@
+import { machineMuseum, openAiSatire } from '@/content/technically-bollocks';
 import { tarverCorrespondence } from '@/content/tarver-correspondence';
 import IntelligenceFeature from '@/components/IntelligenceFeature';
 import { intelligenceArticle } from '@/content/intelligence-feature';
@@ -86,6 +87,14 @@ export default async function ArticlePage({
     `${article.publishedDate} 12:00:00 GMT`,
   ).toISOString();
 
+  const isOpeningSatire = article.slug === openAiSatire.slug;
+  const museumLinks = [
+    article.sources.find(({href}) => href.includes('march-20-chatgpt-outage')),
+    article.sources.find(({href}) => href.includes('new-ai-classifier')),
+    article.sources.find(({href}) => href.includes('expanding-on-sycophancy')),
+    article.sources.find(({href}) => href.includes('brings-back-gpt-4o')),
+    article.sources.find(({href}) => href.includes('shared-usage-limits')),
+  ];
   const isIntelligenceFeature = article.slug === intelligenceArticle.slug;
   const isCorrespondence = article.slug === tarverCorrespondence.slug;
   const sourceId = (id: string) => 'source-' + id;
@@ -97,7 +106,7 @@ export default async function ArticlePage({
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
     : text;
-  const hasMarginNotes = article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
+  const hasMarginNotes = isOpeningSatire || article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
   const margin = isIntelligenceFeature ? null : articleMargin(article);
@@ -165,7 +174,7 @@ export default async function ArticlePage({
       </div>
 
       {article.heroImage && !sideArt ? (
-        <section className="article-art" aria-label="Article illustration">
+        <section className={article.kicker.startsWith('SATIRE /') ? 'article-art satire-masthead' : 'article-art'} aria-label="Article illustration">
           <EditorialArt
             src={article.heroImage.src}
             alt={article.heroImage.alt}
@@ -271,6 +280,25 @@ export default async function ArticlePage({
                   ] : []),
                 ])
               )}
+              {isOpeningSatire && section.heading === 'Has anyone asked the machine?' ? (
+                <div className="correspondence-margin-anchor">
+                  <aside className="correspondence-margin-box satire-museum" aria-labelledby="satire-museum-title">
+                    <p className="eyebrow">THE SILICON CIRCUS</p>
+                    <h3 id="satire-museum-title">The OpenAI Museum of Unforced Errors</h3>
+                    <p><em>Admission included in your subscription. Usage limits may apply.</em></p>
+                    <ol>
+                      {machineMuseum.map((item, i) => (
+                        <li key={item.title}>
+                          <h4>{item.title}</h4>
+                          {item.paras.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                          {museumLinks[i] ? <a href={museumLinks[i]?.href}>Source ↗<span className="sr-only">: {item.title}</span></a> : null}
+                        </li>
+                      ))}
+                    </ol>
+                    <p><em>The museum is currently expanding. Please excuse the ongoing Work.</em></p>
+                  </aside>
+                </div>
+              ) : null}
               {section.diagram ? <AnvilDiagram diagram={section.diagram} /> : null}
               {section.pullQuote ? (
                 <MagazinePullQuote
@@ -289,8 +317,21 @@ export default async function ArticlePage({
             </section>
           ))}
 
+          {isOpeningSatire ? (
+            <section className="satire-coda" aria-labelledby="satire-coda-title">
+              <h2 id="satire-coda-title">An unsolicited contribution from the Silicon Circus</h2>
+              <p>During the writing of this article, ChatGPT interrupted proceedings to invite us to advertise on ChatGPT.</p>
+              <figure>
+                <img src={sitePath('/art/technically-bollocks/advertising-interruption.webp')} width="716" height="208" loading="lazy"
+                  alt="A ChatGPT banner reading ‘Create your first ChatGPT ad in minutes’ covers part of the draft Museum of Unforced Errors." />
+                <figcaption>ChatGPT’s own invitation to create an advert, captured over the draft.</figcaption>
+              </figure>
+              <p>We reproduce the screenshot without further comment, having reluctantly concluded that reality is now outperforming our satire.</p>
+            </section>
+          ) : null}
           {!isIntelligenceFeature && article.sources.length > 0 ? (
             <>
+              {isOpeningSatire ? <details className="satire-receipts"><summary>The receipts</summary><p>{article.sourcesIntro}</p><ul>{article.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label} ↗</a></li>)}</ul></details> : <>
               <h2>{article.sourcesHeading ?? 'Research & sources'}</h2>
               <p>
                 {article.sourcesIntro ??
@@ -303,6 +344,7 @@ export default async function ArticlePage({
                   </li>
                 ))}
               </ul>
+              </>}
             </>
           ) : null}
 
@@ -343,6 +385,7 @@ export default async function ArticlePage({
 
         <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
           {sideArt ? <EditorialArt {...sideArt} priority /> : null}
+          {isOpeningSatire ? <p><a href={sitePath('/art/technically-bollocks/machine-of-progress.turtle.js')} download>Get the Tortoise drawing programme ↗</a></p> : null}
           {isCorrespondence ? (
             <a className="correspondence-profile" href={sitePath('/articles/mark-tarver-and-the-art-of-thinking-otherwise/')}>
               <img src={sitePath('/art/toolglass-mark-tarver.svg')} alt="" width="140" height="140" loading="lazy" />

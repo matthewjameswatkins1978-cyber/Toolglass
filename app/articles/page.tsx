@@ -68,7 +68,7 @@ export default function ArticlesPage() {
                 {article.byline} · {article.readingTime}
               </p>
             </div>
-            <span className="badge">ESSAY ↗</span>
+            <span className="badge">{article.kicker.startsWith('SATIRE /') ? 'SATIRE' : 'ESSAY'} ↗</span>
           </a>
         ))}
       </div>
