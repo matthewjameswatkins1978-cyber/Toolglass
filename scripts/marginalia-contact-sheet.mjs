@@ -7,6 +7,7 @@
 // gets its default-seed plate exactly as the generator produces it.
 
 import { register } from 'node:module';
+import { readSoftwareFindCatalogue } from './software-finds-content.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,7 +16,6 @@ register('./marginalia-loader.mjs', import.meta.url);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { articles } = await import('../content/articles-all.ts');
-const reviewsMod = await import('../content/reviews.ts');
 const { extractStats } = await import('../lib/marginalia/stats.ts');
 const { generatePlate } = await import('../lib/marginalia/generator.ts');
 
@@ -44,7 +44,7 @@ function reviewToArticleLike(review, i) {
   };
 }
 
-const reviewList = reviewsMod.softwareFinds ?? reviewsMod.reviews ?? reviewsMod.default ?? [];
+const { reviews: reviewList } = readSoftwareFindCatalogue();
 const sources = [];
 for (const article of articles) {
   sources.push({ label: article.slug, stats: extractStats(article), kind: 'article', bespoke: !!article.heroImage });

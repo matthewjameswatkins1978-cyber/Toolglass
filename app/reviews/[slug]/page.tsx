@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { reviews, checkedDate, reviewSources, type Review } from '@/content/reviews';
+import { reviews, checkedDate, reviewSources, type Review } from '@/content/software-finds';
 import ToolglassReceipt from '@/components/ToolglassReceipt';
 import EditorialArt from '@/components/EditorialArt';
 import { sitePath } from '@/lib/utils';

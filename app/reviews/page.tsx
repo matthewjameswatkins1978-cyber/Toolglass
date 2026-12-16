@@ -1,4 +1,4 @@
-import { reviews, reviewSources } from '@/content/reviews';
+import { reviews, reviewSources } from '@/content/software-finds';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import MachineGlyph from '@/components/MachineGlyph';

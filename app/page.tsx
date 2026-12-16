@@ -1,5 +1,5 @@
 import { intelligenceArticle } from '@/content/intelligence-feature';
-import { reviews } from '@/content/reviews';
+import { reviews } from '@/content/software-finds';
 import { articles } from '@/content/articles-all';
 import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
