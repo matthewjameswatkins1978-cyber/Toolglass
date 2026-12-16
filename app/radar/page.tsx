@@ -2,6 +2,7 @@ import { publicSiteUrl } from '@/lib/site';
 import type { Metadata } from 'next';
 import { radarEntries } from '@/content/radar';
 import { sitePath } from '@/lib/utils';
+import RadarPicks from '@/components/RadarPicks';
 /* eslint-disable @next/next/no-img-element */
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default function RadarPage() {
       <div><p className="eyebrow">TOOLGLASS RADAR / LIVE SIGNAL</p><h1>Things worth<br /><em>noticing.</em></h1></div>
       <p className="dek">A quicker, lighter stream of software we have found in the wild. Radar entries are source-led until the evidence says otherwise.</p>
     </div>
-    <div className="radar-ledger" aria-label="Radar entries">
+    <RadarPicks entries={radarEntries.map(({ slug, headline, standfirst }) => ({
+      slug, headline, standfirst, href: sitePath(`/radar/${slug}`),
+    }))} />
+    <div className="radar-ledger" id="radar-index" aria-label="All Radar entries, newest first">
       {radarEntries.map((entry, index) => <a className="radar-card" href={sitePath(`/radar/${entry.slug}`)} key={entry.slug}>
         <div className="radar-card-top"><span>{String(index + 1).padStart(2, '0')} / {entry.category}</span><b>{entry.status}</b></div>
         <img src={sitePath(entry.image.src)} alt={entry.image.alt} loading="lazy" />
