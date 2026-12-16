@@ -1,0 +1,38 @@
+name: Editorial preflight
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: editorial-preflight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      TOOLGLASS_PUBLIC_URL: https://toolglass.co.uk
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.13.0
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx --no-install tsc --noEmit --incremental false
+      - name: Test Software Finds catalogue
+        run: node --test scripts/software-finds.test.mjs
+      - name: Validate Radar
+        run: npm run radar:validate
+      - name: Build static magazine
+        run: npm run build
+      - name: Prepare Pages without deployment
+        run: npm run prepare:pages
+      - name: Validate review slugs and exported routes
+        run: node scripts/editorial-preflight.mjs
