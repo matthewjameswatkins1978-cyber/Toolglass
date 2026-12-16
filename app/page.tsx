@@ -3,7 +3,7 @@ import { reviews } from '@/content/reviews';
 import { articles } from '@/content/articles-all';
 import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
-import { commonRoomInvite, publicSiteUrl } from '@/lib/site';
+import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import { radarEntries } from '@/content/radar';
@@ -318,18 +318,29 @@ export default function Home() {
           </a>
         </div>
       </section>
-      <section className="common-room" aria-labelledby="common-room-heading">
+      <section className="common-room" id="be-part-of-toolglass" aria-labelledby="common-room-heading">
         <div>
           <p className="eyebrow">READERS’ CORNER</p>
-          <h2 id="common-room-heading">The Toolglass Common Room</h2>
+          <h2 id="common-room-heading">Be part of Toolglass</h2>
+          <p>Made something interesting? Found something extraordinary? Have something to say?</p>
           <p>
-            Our new Discord room is where readers can talk about stories, share
-            software finds and submit ideas in public. If you’d rather write
-            privately, <a href={sitePath('/submit')}>send a note to the Editorial Desk</a>.
+            We welcome software and hardware submissions, contributed articles,
+            responses to our pieces, unusual discoveries, experimental ideas and
+            suggestions for the Glassery.
+          </p>
+          <p>
+            You don’t have to be an expert or a professional writer. Curiosity is
+            a perfectly adequate qualification.
+          </p>
+          <p>We’re selective about what we publish, but we’re always interested in hearing from you.</p>
+          <p>
+            <a href={sitePath('/submit')}>How to send us something</a>
+            {' · '}
+            <a href={commonRoomInvite}>Post publicly in our Discord Common Room</a>
           </p>
         </div>
-        <a className="read-link" href={commonRoomInvite}>
-          Join the Common Room on Discord <span aria-hidden="true">↗</span>
+        <a className="read-link" href={`mailto:${editorialEmail}`}>
+          Get in touch by email <span aria-hidden="true">↗</span>
         </a>
       </section>
     </>

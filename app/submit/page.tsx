@@ -5,7 +5,7 @@ export const metadata = {
   alternates: { canonical: publicSiteUrl + '/submit/' },
   title: 'Write to the Editorial Desk',
   description:
-    'Send Toolglass a letter, a software find or an article pitch by email or through our Discord Common Room.',
+    'Send Toolglass software or hardware, article pitches, letters, discoveries and Glassery suggestions by email or Discord.',
 };
 
 export default function SubmitSoftware() {
@@ -15,8 +15,8 @@ export default function SubmitSoftware() {
         <p className="eyebrow">THE EDITORIAL DESK / LETTERS & SUBMISSIONS</p>
         <h1>Write to us.</h1>
         <p className="dek">
-          Found something unusual? Have a story idea, a correction or something
-          to add to an article? We’d like to hear from you.
+          Made something interesting? Found something extraordinary? Have something to say?
+          Curiosity is a perfectly adequate qualification.
         </p>
       </div>
       <section className="article-grid">
@@ -24,15 +24,14 @@ export default function SubmitSoftware() {
           <h2>Send a private email</h2>
           <p>
             Write to <a href={`mailto:${editorialEmail}`}>{editorialEmail}</a>.
-            Send a letter, pitch an article, suggest software for us to look at,
-            or just tell us what you think. You don’t need a Discord or GitHub
-            account.
+            Send software or hardware for us to look at, pitch an article, suggest
+            a Glassery entry or tell us what you think. No Discord or GitHub account needed.
           </p>
           <h2>Post in the Common Room</h2>
           <p>
             The Common Room is Toolglass’s new Discord community. You can talk
             about a story, post a letter for other readers to see, or submit a
-            software find or article idea in the relevant channel.
+            find, experiment or article idea in the relevant channel.
           </p>
           <p>
             <a href={commonRoomInvite}>Join the Common Room on Discord ↗</a>
@@ -71,7 +70,7 @@ export default function SubmitSoftware() {
             </div>
             <div>
               <dt>Submissions</dt>
-              <dd>Send a software find, an article pitch or a person worth talking to.</dd>
+              <dd>Send a software or hardware find, an article pitch or a strange little discovery.</dd>
             </div>
             <div>
               <dt>Keep to yourself</dt>
