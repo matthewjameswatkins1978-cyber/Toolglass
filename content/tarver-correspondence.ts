@@ -155,7 +155,7 @@ export const tarverCorrespondence: Article = {
         },
         {
           "type": "paragraph",
-          "text": "The problem in 2025 is that I was the go-between between THORN and ChatGPT whereas they needed to communicate directly. Agentic AI (Codex) solved that and so was born CoST (Codex-Shen-THORN) which chewed through problems at an amazing rate.[[xii]] Suddenly I was generating proofs of thousands of lines; 31,000 lines being the current tops. And I extended this work into second-order logic and in the direction of program verification. I’m still searching for a maths grad to use CoST."
+          "text": "The problem in 2025 is that I was the go-between between THORN and ChatGPT whereas they needed to communicate directly. Agentic AI (Codex) solved that and so was born CoST (Codex-Shen-THORN) which chewed through problems at an amazing rate. Suddenly I was generating proofs of thousands of lines; 31,000 lines being the current tops. And I extended this work into second-order logic and in the direction of program verification. I’m still searching for a maths grad to use CoST."
         },
         {
           "type": "paragraph",
@@ -299,11 +299,6 @@ export const tarverCorrespondence: Article = {
       "id": "xi",
       "label": "Bruno Deferrari’s Shen JIT",
       "href": "https://github.com/tizoc/shen-jit"
-    },
-    {
-      "id": "xii",
-      "label": "CoST",
-      "href": "https://shenlanguage.org/CoST.html"
     },
     {
       "id": "xiii",

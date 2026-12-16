@@ -32,6 +32,8 @@ a publishing commitment. Existing rows retain their historical labels.
 | IFMapper | ifmapper | Software Preview | PREVIEW / NOT TESTED | yes | Pip | INTEGRATED | /reviews/ifmapper/ | 12 December 2026 |
 | ossuary | ossuary | Software Preview | PREVIEW / NOT TESTED | yes | Pip | INTEGRATED | /reviews/ossuary/ | 12 December 2026 |
 
+| Change One Line and See What Moves | change-one-line-and-see-what-moves | Detour | SOURCE-CHECKED / ORIGINAL BROWSER DEMO | yes | Pip | INTEGRATED | /articles/change-one-line-and-see-what-moves/ | 15 December 2026 |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.

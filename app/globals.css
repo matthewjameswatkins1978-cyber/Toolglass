@@ -2279,3 +2279,89 @@ footer > a:not(.footer-brand) {
     margin: 0;
   }
 }
+
+/* The comic is a pause in the front page, not another feature card. */
+.resolve-comic {
+  max-width: 66rem;
+  margin: 2rem auto;
+  border-block-start: 1px solid currentColor;
+  padding-block: 1.25rem;
+}
+
+.resolve-comic h2 {
+  margin: .2rem 0 .8rem;
+}
+
+.resolve-comic h1 {
+  margin: .2rem 0 1rem;
+}
+
+.resolve-comic figure {
+  margin: 0;
+}
+
+.resolve-comic__preview {
+  display: block;
+}
+
+.resolve-comic__preview img,
+.resolve-comic__wide {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resolve-comic .read-link {
+  display: inline-block;
+  margin-top: .65rem;
+}
+
+.resolve-comic__panels {
+  display: none;
+}
+
+.resolve-comic__transcript {
+  margin-block: 1rem;
+  max-width: 46rem;
+}
+
+.resolve-comic__transcript summary {
+  cursor: pointer;
+}
+
+.resolve-comic__transcript li + li {
+  margin-top: .6rem;
+}
+
+@media (max-width: 660px) {
+  .resolve-comic__wide {
+    display: none;
+  }
+
+  .resolve-comic__panels {
+    display: grid;
+    max-width: 27rem;
+    margin-inline: auto;
+    gap: .6rem;
+  }
+
+  /* Show each original panel at reading size, in its original order. */
+  .resolve-comic__panel {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--panel-width) / 733;
+  }
+
+  .resolve-comic__panel img {
+    position: absolute;
+    max-width: none;
+    width: calc(100% * 1774 / var(--panel-width));
+    height: auto;
+    inset-inline-start: calc(-100% * var(--panel-left) / var(--panel-width));
+    inset-block-start: calc(-100% * 151 / 733);
+  }
+
+  .resolve-comic__panel--one { --panel-left: 4; --panel-width: 567; }
+  .resolve-comic__panel--two { --panel-left: 580; --panel-width: 572; }
+  .resolve-comic__panel--three { --panel-left: 1161; --panel-width: 610; }
+}
