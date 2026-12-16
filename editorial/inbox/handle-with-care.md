@@ -2,7 +2,7 @@
 
 *Why the technology industry owes more to the people who invent its future.*
 
-Status: PARKED — feature idea, not commissioned copy
+Status: SOON — priority feature for development; HOLD FOR RELEASE
 Editors: Matthew and Lucy
 Date: 16 December 2026
 Slug: handle-with-care
@@ -31,4 +31,4 @@ This is a lead, not a verified article. Independently confirm the Prism timeline
 
 Tone: curious, rigorous, technology-positive and constructive, but willing to criticise poor stewardship. The objective is to improve the industry's treatment of research and researchers, not score points against individual companies.
 
-Suggested format: substantial Toolglass feature, with a historical timeline or case-study box and a practical research covenant box. No publishing deadline or priority override; develop through the existing editorial process.
+Suggested format: substantial Toolglass feature, with a historical timeline or case-study box and a practical research covenant box. Matthew requests development soon, but no release yet. Research, draft and prepare through the existing editorial process; do not publish or schedule for automatic publication until Matthew explicitly clears the release hold.
