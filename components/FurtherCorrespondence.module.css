@@ -1,0 +1,86 @@
+.box {
+  min-width: 0;
+  margin: 3rem 0 2rem;
+  padding: 0 clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  background: var(--paper, #f7f7f2);
+  color: var(--ink);
+  scroll-margin-top: 2rem;
+}
+.box .mast {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.box .mast h2 {
+  margin: 0;
+  color: var(--blue);
+  font: 700 .78rem/1.4 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.mark {
+  display: grid;
+  flex: 0 0 1.65rem;
+  height: 1.65rem;
+  place-items: center;
+  border: 1px solid currentColor;
+  color: var(--blue);
+  font: 1rem/1 system-ui, sans-serif;
+}
+.box .entry {
+  padding: 1.2rem 0;
+}
+.box .entry + .entry { border-top: 1px dashed var(--line); }
+.box .entryTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1.25rem;
+}
+.box .entryTitle h3, .box .entrySummary {
+  margin: 0;
+  color: var(--ink);
+  font: 600 clamp(1.35rem, 3vw, 1.85rem)/1.17 var(--serif);
+  letter-spacing: -.025em;
+}
+.box .entrySummary { cursor: pointer; }
+.box time, .box .byline, .box .readerLabel {
+  color: var(--muted, var(--ink));
+  font: .7rem/1.45 var(--mono);
+  letter-spacing: .03em;
+}
+.box time { white-space: nowrap; }
+.box .byline { margin: .45rem 0 .8rem; }
+.box .reader {
+  margin: 1rem 0 1.35rem;
+  padding: .1rem 0 .15rem .85rem;
+  border-left: 2px solid var(--blue);
+}
+.box .readerLabel { margin: 0 0 .35rem; }
+.box .letter {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  font: italic 1.05rem/1.6 var(--serif);
+}
+.box .report p { margin: 0 0 .9rem; }
+.box .credit {
+  margin: 1rem 0 0;
+  font: .86rem/1.55 var(--serif);
+}
+.box .footer {
+  padding: .65rem 0 .85rem;
+  border-top: 1px dashed var(--line);
+  font: .72rem/1.5 var(--mono);
+}
+.box a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}

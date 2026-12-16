@@ -8,6 +8,8 @@ import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
+import FurtherCorrespondence from '@/components/FurtherCorrespondence';
+import { furtherCorrespondence } from '@/content/further-correspondence';
 import EditorialArt from '@/components/EditorialArt';
 import portraitStyles from '@/components/ProfilePortrait.module.css';
 import { profilePortraits } from '@/content/profile-portraits';
@@ -108,6 +110,7 @@ export default async function ArticlePage({
       ))}
     </div>
   );
+  const letters = furtherCorrespondence[article.slug];
   const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/articles/${article.slug}/`;
   const structuredData = {
@@ -302,6 +305,8 @@ export default async function ArticlePage({
               </ul>
             </>
           ) : null}
+
+          {letters ? <FurtherCorrespondence entries={letters} /> : null}
 
           {article.relatedReading?.length ? (
             <section className="related-reading" aria-labelledby="related-reading-title">
