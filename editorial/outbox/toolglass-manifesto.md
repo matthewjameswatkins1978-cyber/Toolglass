@@ -22,6 +22,10 @@ We celebrate the ingenious, the eccentric, the overlooked and the experimental. 
 
 We would rather ask an interesting question than repeat a fashionable answer. We would rather make something peculiar than reproduce something ordinary.
 
+Our readers give us their time. We owe them something worth reading and a page that lets them read it in peace.
+
+If we ever take advertising, it will be to keep the magazine going, not to give it a job. A sponsor can buy a little clearly marked space, never a say in what we write. No tracking, no adverts in the middle of articles, and no stories written to make up the numbers. We’d rather leave the space blank than let it tell us what to do.
+
 Above all, Toolglass is a celebration of intelligence, imagination and invention, wherever they may be found.
 
 **Take ideas seriously. Take ourselves considerably less so.**
