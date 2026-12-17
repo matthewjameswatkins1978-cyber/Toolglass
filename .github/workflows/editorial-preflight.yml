@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Type check
         run: npx --no-install tsc --noEmit --incremental false
+      - name: Test Software Finds catalogue
+        run: node --test scripts/software-finds.test.mjs
       - name: Validate Radar
         run: npm run radar:validate
       - name: Build static magazine

@@ -9,7 +9,7 @@
 
 import { buildFrameHtml } from './frame-glue.ts';
 
-// @ts-expect-error -- Vite ?raw text import; resolves to the UMD asset as a string.
+// Vite ?raw text import; resolves to the UMD asset as a string.
 import turtletoyUmd from '../../node_modules/turtletoy/turtletoy.umd.cjs?raw';
 
 export const FRAME_HTML: string = buildFrameHtml(turtletoyUmd as string);

@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import ts from 'typescript';
-import { readReviews } from './broadcast/content.mjs';
+import { readSoftwareFindCatalogue } from './software-finds-content.mjs';
+import './verify-software-finds-export.mjs';
 
 // Load the same typed catalogue the site uses; do not rely only on a text scan.
 const require = createRequire(import.meta.url);
@@ -12,7 +13,7 @@ require.extensions['.ts'] = (module, filename) => {
     target: ts.ScriptTarget.ES2022,
   }), filename);
 };
-const { reviews } = require('../content/reviews.ts');
+const { reviews } = readSoftwareFindCatalogue();
 const { articles } = require('../content/articles-all.ts');
 const root = path.resolve('dist/pages');
 const seen = new Set();
@@ -35,15 +36,4 @@ for (const article of articles) route('articles', article);
 for (const index of ['index.html', 'reviews/index.html', 'articles/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
   assert(fs.existsSync(path.join(root, index)), 'Missing publication artifact: ' + index);
 }
-const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-const rss = fs.readFileSync(path.join(root, 'feed.xml'), 'utf8');
-const atom = fs.readFileSync(path.join(root, 'atom.xml'), 'utf8');
-const discovery = readReviews();
-for (const item of discovery) {
-  const url = 'https://toolglass.co.uk/reviews/' + item.slug + '/';
-  assert(sitemap.includes(url), 'Missing sitemap entry: ' + url);
-  if (item.evidenceStatus !== 'SCOUTED') {
-    assert(rss.includes(url) && atom.includes(url), 'Missing feed entry: ' + url);
-  }
-}
-console.log('Editorial preflight: ' + seen.size + ' unique article/review routes; discovery metadata checked for ' + discovery.length + ' records.');
+console.log('Editorial preflight: ' + seen.size + ' unique article/review routes checked.');

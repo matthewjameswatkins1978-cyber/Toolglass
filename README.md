@@ -46,7 +46,7 @@ The workflow also accepts an HTTPS `specific_url` for a one-project dry-run repo
 
 ## Editing
 
-`content/reviews.ts` owns the typed editorial records. `app/reviews/[slug]/page.tsx` is the shared article template. Each record includes replacement boundaries, facts, sources and a proposed test. Change evidence status only with matching recorded evidence; inspected and tested records include their bounded evidence notes and receipts.
+Give each new Find its own [`content/software-finds/<slug>.json`](content/software-finds/README.md); the site and publishing tools collect them automatically. `content/reviews.ts` holds the type and the legacy records. `app/reviews/[slug]/page.tsx` is the shared article template. Each record includes replacement boundaries, facts, sources and a proposed test. Change evidence status only with matching recorded evidence; inspected and tested records include their bounded evidence notes and receipts.
 
 `app/page.tsx` holds the curated front page. The cover can bring an older piece back without redating it or republishing it in the feed. `app/about/page.tsx` explains methodology. Shared typography, responsive layouts and navigation live in `app/globals.css` and `app/layout.tsx`.
 
