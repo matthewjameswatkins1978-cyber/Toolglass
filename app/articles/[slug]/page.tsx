@@ -105,7 +105,13 @@ export default async function ArticlePage({
         const source = article.sources.find((entry) => entry.id === id);
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
-    : text;
+    : article.slug === 'syntax-for-another-species'
+      ? text.split(/(ilo’s own examples)/).map((part, i) => {
+          if (part !== 'ilo’s own examples') return part;
+          const source = article.sources.find((entry) => entry.id === 'ilo-syntax-experiments');
+          return source ? <a key={i} href={source.href}>{part}</a> : part;
+        })
+      : text;
   const hasMarginNotes = isOpeningSatire || article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
