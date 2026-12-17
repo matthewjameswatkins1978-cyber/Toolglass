@@ -1,3 +1,4 @@
+import { paperbackRust } from './the-book-didnt-move';
 import { syntaxArticle } from './syntax-for-another-species';
 import { openAiSatire } from './technically-bollocks';
 import { oneLineDetour } from './one-line-detour';
@@ -233,6 +234,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  paperbackRust,
   syntaxArticle,
   openAiSatire,
   oneLineDetour,
