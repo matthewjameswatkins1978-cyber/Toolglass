@@ -108,11 +108,10 @@ export default async function ArticlePage({
     : text;
   const withArticleLinks = (text: string) => article.slug !== 'syntax-for-another-species'
     ? withReferences(text)
-    : text.split(/(ilo’s own examples|\b(?:Millipede(?= was written)|Python(?= to train)|ilo(?= wants)|Mog(?= is small)|AILANG(?= makes)|Vera(?= asks)|NanoLang(?= puts)|Lisp(?= put)|Eiffel(?= made)|Lua(?= was designed))\b)/).map((part, i) => {
-        const isResults = part === 'ilo’s own examples';
-        const source = article.sources.find((entry) => entry.id === (isResults ? 'ilo-syntax-experiments' : part.toLowerCase()));
-        if (!source) return part;
-        return <a key={i} href={source.href}>{isResults ? part : <strong>{part}</strong>}</a>;
+    : text.split(/(ilo’s own examples)/).map((part, i) => {
+        if (part !== 'ilo’s own examples') return part;
+        const source = article.sources.find((entry) => entry.id === 'ilo-syntax-experiments');
+        return source ? <a key={i} href={source.href}><strong>{part}</strong></a> : part;
       });
   const hasMarginNotes = isOpeningSatire || article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
@@ -123,7 +122,7 @@ export default async function ArticlePage({
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
-        <p key={paragraph}>{article.slug === 'syntax-for-another-species' ? withArticleLinks(paragraph) : paragraph}</p>
+        <p key={paragraph}>{paragraph}</p>
       ))}
     </div>
   );
@@ -278,7 +277,7 @@ export default async function ArticlePage({
                 })
               ) : (
                 section.paragraphs.flatMap((paragraph, i) => [
-                  <p key={paragraph}>{article.slug === 'syntax-for-another-species' ? withArticleLinks(paragraph) : paragraph}</p>,
+                  <p key={paragraph}>{paragraph}</p>,
                   ...(section.table && i + 1 === section.table.afterParagraphs ? [
                     <div className="article-table" key={section.table.caption}>
                       <table>
