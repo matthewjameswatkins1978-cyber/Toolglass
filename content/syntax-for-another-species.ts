@@ -52,7 +52,7 @@ export const syntaxArticle: Article = {
         },
         {
           "type": "paragraph",
-          "text": "But the source file is only one line on the bill. The model reads the manual, looks up what it wrote yesterday, reads the errors and tries again. A longer function written correctly once may be cheaper than a short one corrected five times. And two models need not break the same text into the same tokens. We’ve seen ilo’s own examples; we haven’t measured the savings."
+          "text": "But the source file is only one line on the bill. The model reads the manual, looks up what it wrote yesterday, reads the errors and tries again. A longer function written correctly once may be cheaper than a short one corrected five times. And two models need not break the same text into the same tokens. In ilo’s own examples, one early variant used 287 tokens against Python’s 871 across five programs, counted with cl100k_base. That’s the size of the code, not the cost of getting it to work. We haven’t measured that yet."
         },
         {
           "type": "paragraph",
@@ -103,6 +103,11 @@ export const syntaxArticle: Article = {
     {
       "label": "ilo: documentation and doubling example",
       "href": "https://ilo-lang.ai/"
+    },
+    {
+      "id": "ilo-syntax-experiments",
+      "label": "ilo: syntax experiments and token counts",
+      "href": "https://ilo-lang.ai/docs/reference/syntax-experiments/#results"
     },
     {
       "label": "Mog: language and capability guide",
