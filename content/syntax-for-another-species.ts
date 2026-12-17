@@ -97,10 +97,12 @@ export const syntaxArticle: Article = {
   "sourcesIntro": "We checked the projects’ documentation for this feature. We haven’t run the languages or measured their performance yet.",
   "sources": [
     {
+      "id": "millipede",
       "label": "Graydon Hoare: Millipede and its caveats",
       "href": "https://github.com/graydon/millipede"
     },
     {
+      "id": "ilo",
       "label": "ilo: documentation and doubling example",
       "href": "https://ilo-lang.ai/"
     },
@@ -110,26 +112,42 @@ export const syntaxArticle: Article = {
       "href": "https://ilo-lang.ai/docs/reference/syntax-experiments/#results"
     },
     {
+      "id": "mog",
       "label": "Mog: language and capability guide",
       "href": "https://www.moglang.org/"
     },
     {
+      "id": "ailang",
       "label": "AILANG: effects, capabilities and their limits",
       "href": "https://ailang.sunholo.com/docs/reference/security-model"
     },
     {
+      "id": "vera",
       "label": "Vera: contracts and positional references",
       "href": "https://veralang.dev/"
     },
     {
+      "id": "nanolang",
       "label": "NanoLang: shadows, tests and proofs",
       "href": "https://jordanhubbard.github.io/nanolang/guide/05_testing_and_trust.html"
     },
     {
+      "id": "python",
+      "label": "Python: about the language",
+      "href": "https://www.python.org/about/"
+    },
+    {
+      "id": "lisp",
+      "label": "John McCarthy: the original Lisp paper",
+      "href": "https://www-formal.stanford.edu/jmc/recursive.html"
+    },
+    {
+      "id": "eiffel",
       "label": "Ecma International: Eiffel language standard",
       "href": "https://ecma-international.org/publications-and-standards/standards/ecma-367/"
     },
     {
+      "id": "lua",
       "label": "About Lua",
       "href": "https://www.lua.org/about.html"
     },
