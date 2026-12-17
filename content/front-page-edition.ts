@@ -45,6 +45,26 @@ const notebookNotes = [
   ['ifmapper', 'ROOMS MADE OF WORDS', 'Project manual inspected', 'No install or export test', 'Read the preview'],
 ] as const;
 
+// Weekly selections, independent of the daily cover and notebook.
+const archivePicks = [
+  { kind: 'articles', slug: 'judy-malloy-and-the-novel-with-no-front-door', plate: ['THE NOVEL AS DATABASE', 'Uncle Roger', 'KEYWORDS → FRAGMENTS → STORY', 'FROM THE ARCHIVE / SOFTWARE & LITERATURE'] },
+  { kind: 'articles', slug: 'joe-armstrong-the-man-who-put-failure-to-work', plate: ['PROGRAMMING FOR FAILURE', 'Let it crash', 'ISOLATION → RESTART → RECOVERY', 'FROM THE ARCHIVE / PEOPLE & SYSTEMS'] },
+  { kind: 'reviews', slug: 'spaghetti', plate: ['THE MEMORY PROBLEM', 'find_it_', '988 OF 1,007 SEGMENTS SEARCHABLE IN OUR TEST', 'FROM THE ARCHIVE / HANDS-ON REVIEW'] },
+  { kind: 'articles', slug: 'cynthia-solomon-and-the-computer-that-wasnt-the-lesson', plate: ['THE COMPUTER AS A MATERIAL', 'Logo', 'TURTLE → EXPERIMENT → UNDERSTANDING', 'FROM THE ARCHIVE / PEOPLE & COMPUTING'] },
+] as const;
+
+function archiveForDay(day: number) {
+  const pick = archivePicks[wrap(Math.floor(day / 7), archivePicks.length)];
+  const href = `/${pick.kind}/${pick.slug}/`;
+  if (pick.kind === 'articles') {
+    const article = published(pick.slug);
+    return { ...pick, href, title: article.title, summary: article.summary, label: article.kicker, action: 'Read the article' };
+  }
+  const review = reviews.find((entry) => entry.slug === pick.slug);
+  if (!review?.evidenceStatus) throw new Error(`Missing published archive review or evidence label: ${pick.slug}`);
+  return { ...pick, href, title: review.headline, summary: review.summary, label: review.evidenceStatus, action: 'Read the hands-on review' };
+}
+
 const dayMs = 86_400_000;
 const firstEdition = Date.UTC(2026, 11, 11);
 const count = 9;
@@ -61,14 +81,16 @@ export function frontPageEdition(now = new Date()) {
   const day = Math.floor((now.getTime() - firstEdition) / dayMs);
   const cover = published(coverSlugs[wrap(day, coverSlugs.length)]);
   if (!cover.heroImage) throw new Error(`Missing artwork for cover: ${cover.slug}`);
-  const start = wrap(day * 3, plates.length);
+  const archive = archiveForDay(day);
+  const availablePlates = plates.filter(([slug]) => slug !== archive.slug);
+  const start = wrap(day * 3, availablePlates.length);
   const cards = Array.from({ length: count }, (_, i) => {
-    const [slug, label, action, plate] = plates[(start + i) % plates.length];
+    const [slug, label, action, plate] = availablePlates[(start + i) % availablePlates.length];
     return { article: published(slug), label, action, plate };
   });
   const findShelf = findShelves[wrap(day, findShelves.length)];
   const [slug, plate, checked, limit, action] = notebookNotes[wrap(day, notebookNotes.length)];
   const review = reviews.find((entry) => entry.slug === slug);
   if (!review?.evidenceStatus) throw new Error(`Missing published Field Notebook find or evidence label: ${slug}`);
-  return { cover, cards, findShelf, notebook: { review, plate, checked, limit, action } };
+  return { cover, cards, findShelf, archive, notebook: { review, plate, checked, limit, action } };
 }

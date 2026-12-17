@@ -67,3 +67,25 @@ const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const block = home.match(/<section[^>]+aria-labelledby="field-notebook-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert(block && notebookCycle.has(block.match(/href="[^"]*\/reviews\/([^/"?]+)\/?"/)?.[1]), 'Missing rendered Field Notebook card/link');
 console.log('Field Notebook: 60 daily editions checked; all six finds present with no adjacent repeats or shelf duplicates.');
+
+const weeklyArchive = [];
+for (let week = -1; week < 8; week++) {
+  const first = new Date(Date.UTC(2026, 11, 11 + week * 7, 6, 17));
+  const { archive } = frontPageEdition(first);
+  assert(archive.slug !== weeklyArchive.at(-1), 'Archive repeated from one week to the next: ' + archive.slug);
+  assert(seen.has(archive.kind + '/' + archive.slug), 'Missing published archive feature: ' + archive.slug);
+  weeklyArchive.push(archive.slug);
+  for (let day = 0; day < 7; day++) {
+    const edition = frontPageEdition(new Date(first.getTime() + 86_400_000 * day));
+    assert(edition.archive.slug === archive.slug, 'Archive moved before next week');
+    assert(edition.cards.every(({ article }) => article.slug !== archive.slug), 'Archive repeated in the green cards: ' + archive.slug);
+  }
+}
+assert(new Set(weeklyArchive).size === 4 && weeklyArchive.includes('spaghetti'), 'Archive did not retain all four selections');
+const archiveStart = home.indexOf('id="from-the-archive"');
+assert(home.indexOf('id="everybody-loves-resolve"') >= 0 && home.indexOf('id="everybody-loves-resolve"') < archiveStart, 'The comic no longer leads into the Archive');
+const radar = home.match(/<section[^>]*aria-labelledby="radar-pulse-heading"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert(radar?.includes('/reviews/atlas/') && radar.includes('/radar/'), 'Radar is missing its index or archive link');
+assert(home.includes('scope.nielsleenheer.com') && home.includes('id="oddware"'), 'Missing published Oddware feature');
+assert(!home.includes('ADVERTISEMENT / EXAMPLE SPACE'), 'Unwanted sample ad is still present');
+console.log('Archive: all four selections held a full week, with no green-card duplicates; rendered homepage slots checked.');
