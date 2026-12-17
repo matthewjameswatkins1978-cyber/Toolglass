@@ -17,7 +17,7 @@ const coverProfile = articles.find((article) => article.slug === 'mark-tarver-an
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
 export default function Home() {
-  const { cover: coverLead, cards, findShelf, notebook, archive } = frontPageEdition();
+  const { cover: coverLead, cards, findShelf, notebook, archive, press } = frontPageEdition();
   return (
     <>
       <div className="issue-line">
@@ -142,12 +142,37 @@ export default function Home() {
           <p className="dek">{archive.summary}</p>
           <a className="read-link" href={sitePath(archive.href)}>{archive.action} ↗</a>
         </div>
-        <div className="lead-art">
-          <p className="eyebrow">{archive.plate[0]}</p>
-          <div className="diagram-title">{archive.plate[1]}</div>
-          <div className="diagram-core">{archive.plate[2]}</div>
-          <p className="eyebrow">{archive.plate[3]}</p>
-        </div>
+        <aside className="lead-art press-counter" id="press-counter" aria-labelledby="press-counter-title">
+          <p className="eyebrow">TOOLGLASS / PRESS ROOM</p>
+          <h2 className="diagram-title" id="press-counter-title">Press Counter</h2>
+          <p className="diagram-core">A TALLY OF WHAT WE’VE MADE</p>
+          <dl className="index-receipt">
+            <div className="index-receipt__coverage">
+              <dt>Articles published</dt>
+              <dd className="index-receipt__count" id="press-article-count">
+                <strong>{press.articleCount}</strong>
+                <a href={sitePath('/articles/')}>Browse articles ↗</a>
+              </dd>
+            </div>
+            <div className="press-counter__finds">
+              <dt>Hands-on Software Finds</dt>
+              <dd id="press-find-count">
+                <strong>{press.handsOn}</strong> of <strong>{press.findCount}</strong> in the catalogue
+                <div className="press-counter__tape" aria-hidden="true"><span style={{ width: `${press.handsOnPercent}%` }} /></div>
+              </dd>
+            </div>
+            {press.latest && (
+              <div className="index-receipt__slice">
+                <dt>Newest article</dt>
+                <dd><a href={sitePath(`/articles/${press.latest.slug}/`)}>{press.latest.date} ↗</a></dd>
+              </div>
+            )}
+            <div className="index-receipt__slice">
+              <dt>Front page set</dt>
+              <dd><time dateTime={press.placed}>{press.placedLabel} UTC</time></dd>
+            </div>
+          </dl>
+        </aside>
       </section>
       <section className="radar-pulse" aria-labelledby="radar-pulse-heading">
         <div className="section-title"><h2 id="radar-pulse-heading">Latest from Radar <i>/ fresh signals</i></h2><a href={sitePath('/radar')}>Open the observatory ↗</a></div>
