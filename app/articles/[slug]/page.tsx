@@ -106,6 +106,14 @@ export default async function ArticlePage({
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
     : text;
+  const withArticleLinks = (text: string) => article.slug !== 'syntax-for-another-species'
+    ? withReferences(text)
+    : text.split(/(ilo’s own examples|\b(?:Millipede(?= was written)|Python(?= to train)|ilo(?= wants)|Mog(?= is small)|AILANG(?= makes)|Vera(?= asks)|NanoLang(?= puts)|Lisp(?= put)|Eiffel(?= made)|Lua(?= was designed))\b)/).map((part, i) => {
+        const isResults = part === 'ilo’s own examples';
+        const source = article.sources.find((entry) => entry.id === (isResults ? 'ilo-syntax-experiments' : part.toLowerCase()));
+        if (!source) return part;
+        return <a key={i} href={source.href}>{isResults ? part : <strong>{part}</strong>}</a>;
+      });
   const hasMarginNotes = isOpeningSatire || article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
@@ -115,7 +123,7 @@ export default async function ArticlePage({
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph}>{article.slug === 'syntax-for-another-species' ? withArticleLinks(paragraph) : paragraph}</p>
       ))}
     </div>
   );
@@ -266,11 +274,11 @@ export default async function ArticlePage({
                       </pre>
                     );
                   }
-                  return <p key={`${section.heading}-${index}`}>{isCorrespondence && index === section.blocks?.findIndex((item) => item.type === 'paragraph') && <strong>Mark Tarver: </strong>}{withReferences(block.text)}</p>;
+                  return <p key={`${section.heading}-${index}`}>{isCorrespondence && index === section.blocks?.findIndex((item) => item.type === 'paragraph') && <strong>Mark Tarver: </strong>}{withArticleLinks(block.text)}</p>;
                 })
               ) : (
                 section.paragraphs.flatMap((paragraph, i) => [
-                  <p key={paragraph}>{paragraph}</p>,
+                  <p key={paragraph}>{article.slug === 'syntax-for-another-species' ? withArticleLinks(paragraph) : paragraph}</p>,
                   ...(section.table && i + 1 === section.table.afterParagraphs ? [
                     <div className="article-table" key={section.table.caption}>
                       <table>

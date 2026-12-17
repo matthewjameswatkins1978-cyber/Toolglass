@@ -52,7 +52,7 @@ export const syntaxArticle: Article = {
         },
         {
           "type": "paragraph",
-          "text": "But the source file is only one line on the bill. The model reads the manual, looks up what it wrote yesterday, reads the errors and tries again. A longer function written correctly once may be cheaper than a short one corrected five times. And two models need not break the same text into the same tokens. We’ve seen ilo’s own examples; we haven’t measured the savings."
+          "text": "But the source file is only one line on the bill. The model reads the manual, looks up what it wrote yesterday, reads the errors and tries again. A longer function written correctly once may be cheaper than a short one corrected five times. And two models need not break the same text into the same tokens. In ilo’s own examples, one early variant used 287 tokens against Python’s 871 across five programs, counted with cl100k_base. That’s the size of the code, not the cost of getting it to work. We haven’t measured that yet."
         },
         {
           "type": "paragraph",
@@ -97,34 +97,57 @@ export const syntaxArticle: Article = {
   "sourcesIntro": "We checked the projects’ documentation for this feature. We haven’t run the languages or measured their performance yet.",
   "sources": [
     {
+      "id": "millipede",
       "label": "Graydon Hoare: Millipede and its caveats",
       "href": "https://github.com/graydon/millipede"
     },
     {
+      "id": "ilo",
       "label": "ilo: documentation and doubling example",
       "href": "https://ilo-lang.ai/"
     },
     {
+      "id": "ilo-syntax-experiments",
+      "label": "ilo: syntax experiments and token counts",
+      "href": "https://ilo-lang.ai/docs/reference/syntax-experiments/#results"
+    },
+    {
+      "id": "mog",
       "label": "Mog: language and capability guide",
       "href": "https://www.moglang.org/"
     },
     {
+      "id": "ailang",
       "label": "AILANG: effects, capabilities and their limits",
       "href": "https://ailang.sunholo.com/docs/reference/security-model"
     },
     {
+      "id": "vera",
       "label": "Vera: contracts and positional references",
       "href": "https://veralang.dev/"
     },
     {
+      "id": "nanolang",
       "label": "NanoLang: shadows, tests and proofs",
       "href": "https://jordanhubbard.github.io/nanolang/guide/05_testing_and_trust.html"
     },
     {
+      "id": "python",
+      "label": "Python: about the language",
+      "href": "https://www.python.org/about/"
+    },
+    {
+      "id": "lisp",
+      "label": "John McCarthy: the original Lisp paper",
+      "href": "https://www-formal.stanford.edu/jmc/recursive.html"
+    },
+    {
+      "id": "eiffel",
       "label": "Ecma International: Eiffel language standard",
       "href": "https://ecma-international.org/publications-and-standards/standards/ecma-367/"
     },
     {
+      "id": "lua",
       "label": "About Lua",
       "href": "https://www.lua.org/about.html"
     },
