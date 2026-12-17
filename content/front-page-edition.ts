@@ -1,4 +1,5 @@
 import { articles } from './articles-all';
+import { reviews } from './reviews';
 
 // These are editorial selections from published articles, not new publications.
 // Keep illustrated covers separate from the green plates and the fixed profile.
@@ -33,6 +34,17 @@ const findShelves = [
   [['moodmello', 'folder'], ['lo-rain', 'cursor'], ['waveflow', 'tape']],
 ] as const;
 
+// Curated evidence plates for the separate Field Notebook slot.
+// Staggered against the three Software Finds shelves so nothing appears twice.
+const notebookNotes = [
+  ['sprang-designer', 'THREADS THAT CROSS', 'Instructions inspected', 'No sample woven', 'Read the preview'],
+  ['iannix', 'A SCORE WITH PATHS', 'Documentation checked', 'No score run', 'Read the preview'],
+  ['rysuppitch', 'ONE FLAT NOTE', 'Free browser editor tried', 'Export audio not verified', 'Read the hands-on note'],
+  ['moodmello', 'A PRIVATE PHOTO JOURNAL', 'Desktop session and export', 'Mobile not tested', 'Read the review'],
+  ['termai', 'BUILD BLOCKED', 'Windows / before first launch', 'No credentials · no runtime', 'Read the build-blocked note'],
+  ['ifmapper', 'ROOMS MADE OF WORDS', 'Project manual inspected', 'No install or export test', 'Read the preview'],
+] as const;
+
 const dayMs = 86_400_000;
 const firstEdition = Date.UTC(2026, 11, 11);
 const count = 9;
@@ -54,5 +66,9 @@ export function frontPageEdition(now = new Date()) {
     const [slug, label, action, plate] = plates[(start + i) % plates.length];
     return { article: published(slug), label, action, plate };
   });
-  return { cover, cards, findShelf: findShelves[wrap(day, findShelves.length)] };
+  const findShelf = findShelves[wrap(day, findShelves.length)];
+  const [slug, plate, checked, limit, action] = notebookNotes[wrap(day, notebookNotes.length)];
+  const review = reviews.find((entry) => entry.slug === slug);
+  if (!review?.evidenceStatus) throw new Error(`Missing published Field Notebook find or evidence label: ${slug}`);
+  return { cover, cards, findShelf, notebook: { review, plate, checked, limit, action } };
 }
