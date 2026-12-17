@@ -2,23 +2,23 @@ type Pick = { name: string; href: string; line: string };
 
 // One checked rotation at a time. Previous selections go in the editorial queue.
 export const threeOfTheBest = {
-  date: '2026-12-11',
-  label: '11 December 2026',
+  date: '2026-12-18',
+  label: '18 December 2026',
   picks: [
     {
-      name: 'Sounding Erddig',
-      href: 'https://erddig.soton.ac.uk/',
-      line: 'Hear a house near Wrexham through its servants’ bells, courtyard rain and the music once played there.',
+      name: 'Fireflies',
+      href: 'https://ncase.me/fireflies/',
+      line: 'Give Nicky Case’s fireflies one rule and watch scattered flashes find a rhythm without a conductor.',
     },
     {
-      name: 'Sandspiel',
-      href: 'https://sandspiel.club/',
-      line: 'Paint with sand, water and fire, then watch a handful of rules turn your drawing into something you didn’t plan.',
+      name: 'Cartoons in Welsh Newspapers',
+      href: 'https://newspapers.library.wales/image?illustration%5B%5D=cartoon&order=desc&rows=12&sort=date',
+      line: 'Rummage through old newspaper cartoons in the National Library of Wales’s digitised collection.',
     },
     {
-      name: 'Library of Lost Books',
-      href: 'https://libraryoflostbooks.leobaeck.org/joinin/',
-      line: 'Follow bookplates and ownership stamps to help trace a Jewish scholarly library looted by the Nazis.',
+      name: 'Ghost Signs Archive',
+      href: 'https://www.hatads.org.uk/catalogue/search.aspx?titleType=Ghostsigns',
+      line: 'Find the shops and products that outlived themselves in fading paint on brick walls.',
     },
   ] satisfies [Pick, Pick, Pick],
 };

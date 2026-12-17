@@ -2160,6 +2160,7 @@ footer > a:not(.footer-brand) {
   justify-content: space-between;
 }
 .three-best h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.three-best .three-best-strapline { margin: .15rem 0 0; font-size: .88rem; }
 .three-best ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
