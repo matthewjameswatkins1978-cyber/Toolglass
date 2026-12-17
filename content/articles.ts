@@ -4,6 +4,7 @@ export type ArticleBlock = {
   language?: string;
   attribution?: string;
   marginLabel?: string;
+  marginExamples?: { label: string; code: string }[];
   marginSource?: { label: string; href: string };
 };
 

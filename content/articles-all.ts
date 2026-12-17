@@ -1,3 +1,4 @@
+import { syntaxArticle } from './syntax-for-another-species';
 import { openAiSatire } from './technically-bollocks';
 import { oneLineDetour } from './one-line-detour';
 import { testEvidenceArticle } from './test-evidence-article';
@@ -232,6 +233,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  syntaxArticle,
   openAiSatire,
   oneLineDetour,
   testEvidenceArticle,

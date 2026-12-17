@@ -238,6 +238,12 @@ export default async function ArticlePage({
                       <div className="correspondence-margin-anchor" key={index}>
                         <aside className="correspondence-margin-box" aria-label={block.marginLabel}>
                           <p className="eyebrow">{block.marginLabel}</p>
+                          {block.marginExamples?.map(({label, code}) => (
+                            <div className="margin-code" key={label}>
+                              <strong>{label}</strong>
+                              <pre><code>{code}</code></pre>
+                            </div>
+                          ))}
                           <p>{block.text}</p>
                           {block.marginSource && <a href={block.marginSource.href}>{block.marginSource.label} ↗</a>}
                         </aside>
@@ -392,6 +398,7 @@ export default async function ArticlePage({
               <span>Read our Mark Tarver profile ↗</span>
             </a>
           ) : null}
+          {article.notes?.length !== 0 ? <>
           <p className="eyebrow">
             ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
           </p>
@@ -408,6 +415,7 @@ export default async function ArticlePage({
               </div>
             ))}
           </dl>
+          </> : null}
           {article.toolbox ? (
             <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
               <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
