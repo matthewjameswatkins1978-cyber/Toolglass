@@ -2349,3 +2349,23 @@ footer > a:not(.footer-brand) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* The archive story changes weekly. Its cobalt companion counts the magazine as a whole. */
+.archive-lead .press-counter { justify-content: start; gap: 14px; }
+.archive-lead .press-counter h2 {
+  font: clamp(42px, 5.6vw, 76px)/0.98 'Space Grotesk', Arial, sans-serif;
+  letter-spacing: -0.06em;
+  margin: 0 0 3px;
+}
+.press-counter .diagram-core { margin: 0; }
+.press-counter .index-receipt { margin: 4px 0 0; }
+.press-counter .index-receipt dt { margin-bottom: 3px; }
+.press-counter a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.press-counter a:hover { color: inherit; }
+.press-counter__finds { grid-column: 1 / -1; }
+.press-counter__tape { margin-top: 7px; border: 1px solid var(--paper); height: 10px; }
+.press-counter__tape span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(to right, var(--paper) 0 4px, var(--blue) 4px 5px);
+}

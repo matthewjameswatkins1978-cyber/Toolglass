@@ -47,10 +47,10 @@ const notebookNotes = [
 
 // Weekly selections, independent of the daily cover and notebook.
 const archivePicks = [
-  { kind: 'articles', slug: 'judy-malloy-and-the-novel-with-no-front-door', plate: ['THE NOVEL AS DATABASE', 'Uncle Roger', 'KEYWORDS → FRAGMENTS → STORY', 'FROM THE ARCHIVE / SOFTWARE & LITERATURE'] },
-  { kind: 'articles', slug: 'joe-armstrong-the-man-who-put-failure-to-work', plate: ['PROGRAMMING FOR FAILURE', 'Let it crash', 'ISOLATION → RESTART → RECOVERY', 'FROM THE ARCHIVE / PEOPLE & SYSTEMS'] },
-  { kind: 'reviews', slug: 'spaghetti', plate: ['THE MEMORY PROBLEM', 'find_it_', '988 OF 1,007 SEGMENTS SEARCHABLE IN OUR TEST', 'FROM THE ARCHIVE / HANDS-ON REVIEW'] },
-  { kind: 'articles', slug: 'cynthia-solomon-and-the-computer-that-wasnt-the-lesson', plate: ['THE COMPUTER AS A MATERIAL', 'Logo', 'TURTLE → EXPERIMENT → UNDERSTANDING', 'FROM THE ARCHIVE / PEOPLE & COMPUTING'] },
+  { kind: 'articles', slug: 'judy-malloy-and-the-novel-with-no-front-door' },
+  { kind: 'articles', slug: 'joe-armstrong-the-man-who-put-failure-to-work' },
+  { kind: 'reviews', slug: 'spaghetti' },
+  { kind: 'articles', slug: 'cynthia-solomon-and-the-computer-that-wasnt-the-lesson' },
 ] as const;
 
 function archiveForDay(day: number) {
@@ -76,6 +76,29 @@ function published(slug: string) {
   return article;
 }
 
+export function pressCounter(
+  now: Date,
+  catalogue: readonly Pick<(typeof articles)[number], 'slug' | 'publishedDate'>[] = articles,
+  finds: readonly Pick<(typeof reviews)[number], 'status'>[] = reviews,
+) {
+  const latest = catalogue.reduce<{ slug: string; time: number; date: string } | null>((newest, article) => {
+    const time = Date.parse(article.publishedDate + ' 00:00:00 GMT');
+    if (!Number.isFinite(time)) throw new Error(`Invalid Press Counter date for ${article.slug}`);
+    return !newest || time > newest.time ? { slug: article.slug, date: article.publishedDate, time } : newest;
+  }, null);
+  const handsOn = finds.filter(({ status }) => status === 'TESTED').length;
+  const placed = now.toISOString();
+  return {
+    articleCount: catalogue.length,
+    findCount: finds.length,
+    handsOn,
+    handsOnPercent: finds.length ? (handsOn / finds.length) * 100 : 0,
+    latest,
+    placed,
+    placedLabel: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(now),
+  };
+}
+
 export function frontPageEdition(now = new Date()) {
   // The Pages build sets the edition. No timers, visitor tracking or browser shuffle.
   const day = Math.floor((now.getTime() - firstEdition) / dayMs);
@@ -92,5 +115,5 @@ export function frontPageEdition(now = new Date()) {
   const [slug, plate, checked, limit, action] = notebookNotes[wrap(day, notebookNotes.length)];
   const review = reviews.find((entry) => entry.slug === slug);
   if (!review?.evidenceStatus) throw new Error(`Missing published Field Notebook find or evidence label: ${slug}`);
-  return { cover, cards, findShelf, archive, notebook: { review, plate, checked, limit, action } };
+  return { cover, cards, findShelf, archive, press: pressCounter(now), notebook: { review, plate, checked, limit, action } };
 }

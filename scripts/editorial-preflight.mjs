@@ -89,3 +89,17 @@ assert(radar?.includes('/reviews/atlas/') && radar.includes('/radar/'), 'Radar i
 assert(home.includes('scope.nielsleenheer.com') && home.includes('id="oddware"'), 'Missing published Oddware feature');
 assert(!home.includes('ADVERTISEMENT / EXAMPLE SPACE'), 'Unwanted sample ad is still present');
 console.log('Archive: all four selections held a full week, with no green-card duplicates; rendered homepage slots checked.');
+
+const { pressCounter } = require('../content/front-page-edition.ts');
+const pressFixture = pressCounter(new Date('2026-12-17T06:17:00Z'), [
+  { slug: 'older', publishedDate: '12 October 2026' },
+  { slug: 'newer', publishedDate: '16 December 2026' },
+], [{ status: 'TESTED' }, { status: 'SCOUTED' }, { status: 'INSPECTED' }]);
+assert(pressFixture.articleCount === 2 && pressFixture.findCount === 3 && pressFixture.handsOn === 1, 'Press Counter included the wrong hands-on finds');
+assert(pressFixture.latest.slug === 'newer' && pressFixture.placedLabel === '17 Dec', 'Press Counter confused the latest article and page date');
+const emptyPress = pressCounter(new Date('2026-12-17T06:17:00Z'), [], []);
+assert(emptyPress.handsOnPercent === 0 && emptyPress.latest === null, 'Empty Press Counter did not handle missing data');
+assert(home.match(/id="press-article-count"[^>]*>\s*<strong>([0-9]+)<\/strong>/)?.[1] === String(articles.length), 'Rendered Press Counter article total is stale');
+const renderedFinds = home.match(/id="press-find-count"[^>]*>\s*<strong>([0-9]+)<\/strong>\s+of\s+<strong>([0-9]+)<\/strong>/);
+assert(renderedFinds?.[1] === String(reviews.filter(({ status }) => status === 'TESTED').length) && renderedFinds[2] === String(reviews.length), 'Rendered Press Counter find totals are stale');
+console.log('Press Counter: build totals agree with both catalogues; date and evidence boundaries checked.');
