@@ -14,6 +14,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const { reviews } = require('../content/reviews.ts');
 const { articles } = require('../content/articles-all.ts');
+const { frontPageEdition } = require('../content/front-page-edition.ts');
 const root = path.resolve('dist/pages');
 const seen = new Set();
 function assert(ok, message) {
@@ -47,3 +48,22 @@ for (const item of discovery) {
   }
 }
 console.log('Editorial preflight: ' + seen.size + ' unique article/review routes; discovery metadata checked for ' + discovery.length + ' records.');
+
+const notebookCycle = new Set();
+let previousNotebook;
+for (let offset = 0; offset < 60; offset++) {
+  const date = new Date(Date.UTC(2026, 11, 9 + offset, 6, 17));
+  const { notebook, findShelf } = frontPageEdition(date);
+  const slug = notebook.review.slug;
+  assert(slug !== previousNotebook, 'Field Notebook repeated on consecutive days: ' + slug);
+  assert(!findShelf.some(([find]) => find === slug), 'Field Notebook duplicated the Software Finds shelf: ' + slug);
+  assert(fs.existsSync(path.join(root, 'reviews', slug, 'index.html')), 'Missing exported notebook review: ' + slug);
+  assert(notebook.review.evidenceStatus && notebook.checked && notebook.limit, 'Missing notebook evidence: ' + slug);
+  notebookCycle.add(slug);
+  previousNotebook = slug;
+}
+assert(notebookCycle.size === 6 && notebookCycle.has('termai'), 'Field Notebook did not retain all six finds');
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const block = home.match(/<section[^>]+aria-labelledby="field-notebook-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert(block && notebookCycle.has(block.match(/href="[^"]*\/reviews\/([^/"?]+)\/?"/)?.[1]), 'Missing rendered Field Notebook card/link');
+console.log('Field Notebook: 60 daily editions checked; all six finds present with no adjacent repeats or shelf duplicates.');

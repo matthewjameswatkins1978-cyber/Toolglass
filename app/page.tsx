@@ -13,13 +13,12 @@ import { frontPageEdition } from '@/content/front-page-edition';
 
 const spaghetti = reviews.find((review) => review.slug === 'spaghetti')!;
 const atlas = reviews.find((review) => review.slug === 'atlas')!;
-const termai = reviews.find((review) => review.slug === 'termai')!;
 const coverProfile = articles.find((article) => article.slug === 'mark-tarver-and-the-art-of-thinking-otherwise')!;
 
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
 export default function Home() {
-  const { cover: coverLead, cards, findShelf } = frontPageEdition();
+  const { cover: coverLead, cards, findShelf, notebook } = frontPageEdition();
   return (
     <>
       <div className="issue-line">
@@ -220,20 +219,20 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="notebook-feature">
+      <section className="notebook-feature" aria-labelledby="field-notebook-title">
         <div>
-          <p className="eyebrow">NOTEBOOK / SCOUT NOTE READY</p>
-          <h2>{termai.headline}</h2>
-          <p>{termai.summary}</p>
-          <a className="read-link" href={sitePath('/reviews/termai')}>
-            Read the build-blocked note ↗
+          <p className="eyebrow">FIELD NOTEBOOK / {notebook.review.evidenceStatus}</p>
+          <h2 id="field-notebook-title">{notebook.review.headline}</h2>
+          <p>{notebook.review.summary}</p>
+          <a className="read-link" href={sitePath(`/reviews/${notebook.review.slug}/`)}>
+            {notebook.action} ↗
           </a>
         </div>
-        <div className="notebook-receipt" aria-label="TermAI evidence summary">
-          <span>TERMAI / WINDOWS BENCH</span>
-          <strong>BUILD BLOCKED</strong>
-          <span>BEFORE FIRST LAUNCH</span>
-          <span>NO CREDENTIALS · NO RUNTIME</span>
+        <div className="notebook-receipt" aria-label={`${notebook.review.name} evidence summary`}>
+          <span>{notebook.review.name} / {notebook.review.category}</span>
+          <strong>{notebook.plate}</strong>
+          <span>{notebook.checked}</span>
+          <span>{notebook.limit}</span>
         </div>
       </section>
       <section className="discovery">
