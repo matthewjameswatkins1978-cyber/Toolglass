@@ -36,6 +36,25 @@ export default function SubmitSoftware() {
           <p>
             <a href={commonRoomInvite}>Join the Common Room on Discord ↗</a>
           </p>
+          <h2>Pitch an article</h2>
+          <p>
+            An overlooked piece of engineering, a strange subject worth taking
+            seriously, or something personal that changed how you think about
+            technology: any of those could be a Toolglass article. It doesn’t
+            have to be about you. A good explanation of how something works is
+            a story in its own right.
+          </p>
+          <p>
+            Don’t flatten the technical bits. Use the proper names for things,
+            and explain the ones a reader needs to follow you. A small worked
+            example, a diagram or a link to the original work can do more than
+            a paragraph of throat-clearing.
+          </p>
+          <p>
+            A few lines are enough for a pitch. Tell us what caught your
+            attention and what you’d like the reader to come away knowing.
+            Toolglass has the final say on edits and publication.
+          </p>
           <h2>What makes a useful lead?</h2>
           <p>
             A link and a few lines about what makes it interesting are enough to
