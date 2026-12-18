@@ -26,10 +26,10 @@ verdict, follow-up test or publication promise is required.
 
 ## Screenshot
 
-Include one useful, real screenshot in a preview, not a gallery. Pick the view
-that shows what makes the software worth looking at. Hands-on reviews should
-also have a representative screenshot where practical; add a second only if it
-shows a different finding. An illustration or logo is not a screenshot.
+Use one picture in a preview, not a gallery. Prefer a real screenshot that
+shows what makes the software worth looking at. A hands-on review may include
+more pictures when they show distinct findings or useful examples of work made
+with the tool. Label screenshots and original artwork separately.
 
 Use an image we captured with non-private test material, or an explicitly
 reusable image with credit, a source link and a licence. Keep the file with the
