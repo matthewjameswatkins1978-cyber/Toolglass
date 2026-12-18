@@ -105,6 +105,32 @@ export const reviews: Review[] = [
       "label": "The original Toolglass Mechanical Ouroboros",
       "url": "https://toolglass.co.uk/articles/syntax-for-another-species/"
     }
+  ],
+  "prints": [
+    {
+      "title": "Toolglass Registration Proof",
+      "src": "/art/kurvengefahr-toolglass-registration-proof.svg",
+      "alt": "Cobalt lines fill a square around an unmarked T, with small rust registration marks.",
+      "caption": "The real Toolglass T, left blank in a field of cobalt lines. Rust ticks show where the two pens meet.",
+      "width": 250,
+      "height": 210
+    },
+    {
+      "title": "Relay Cascade",
+      "src": "/art/kurvengefahr-relay-cascade.svg",
+      "alt": "A staircase of cobalt traces with four diagonally hatched relays and rust contact rings.",
+      "caption": "Ten cobalt traces climb past four hatched relays. Rust rings mark the contacts.",
+      "width": 250,
+      "height": 210
+    },
+    {
+      "title": "Interference Meter",
+      "src": "/art/kurvengefahr-interference-meter.svg",
+      "alt": "Two overlapping circles formed from black and cobalt curved lines, centred on a rust reticle.",
+      "caption": "Two offset fields cross over a rust reticle. The mesh appears where the ink and cobalt lines meet.",
+      "width": 250,
+      "height": 210
+    }
   ]
 },
 {
