@@ -1,4 +1,5 @@
 import { syntaxArticle } from './syntax-for-another-species';
+import { ceefaxWelsh } from './when-ceefax-spoke-welsh';
 import { openAiSatire } from './technically-bollocks';
 import { oneLineDetour } from './one-line-detour';
 import { testEvidenceArticle } from './test-evidence-article';
@@ -234,6 +235,7 @@ export const anvilArticle: MagazineArticle = {
 
 export const articles: MagazineArticle[] = [
   syntaxArticle,
+  ceefaxWelsh,
   openAiSatire,
   oneLineDetour,
   testEvidenceArticle,
