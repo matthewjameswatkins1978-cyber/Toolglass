@@ -84,8 +84,7 @@ export const fiveMachinesArticle: MagazineArticle = {
     {
       "heading": "One clock, five opinions",
       "paragraphs": [
-        "Reverse a list and you change the order of events. Reflect the pitches and you change where the tune goes without changing when it gets there. Change the spacing of the hits and you can keep every note and still make a different groove. They are all quick changes in code. Deciding which one sounds worth keeping is the longer bit.",
-        "All five pieces were made for Toolglass from code. No recorded samples are used, and nothing plays until you ask it to."
+        "Go back to Paper Teeth and listen for the heavy knock. It takes four bars to land on the same note again. By then you’ve heard the tune three times. Nothing changed except which note got the knock."
       ]
     }
   ],
@@ -99,7 +98,7 @@ export const fiveMachinesArticle: MagazineArticle = {
     "placement": "aside"
   },
   "sourcesHeading": "Follow the thread",
-  "sourcesIntro": "A few places to carry on playing with the ideas in these pieces.",
+  "sourcesIntro": "All five pieces were made for Toolglass from code. No recorded samples are used, and nothing plays until you ask it to. A few places to carry on playing with the ideas in these pieces.",
   "sources": [
     {
       "label": "Viznut — the 2011 bytebeat experiments",

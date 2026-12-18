@@ -8,44 +8,27 @@ export const seaArticle: Article = {
   "summary": "A boat is an inconvenient way to fetch a hard drive. An Anglesey company is working out what a computer can learn about marine life before the data leaves the water.",
   "byline": "Toolglass editorial",
   "publishedDate": "12 December 2026",
-  "readingTime": "5 min read",
+  "readingTime": "3 min read",
   "thesis": "Putting computation close to a sensor can make monitoring at sea more practical. What the machine fails to notice matters as much as what it sends ashore.",
   "intro": [
-    "The sea is a terrible place to put a computer. It is wet, corrosive, frequently violent and has a rather indifferent attitude towards Wi-Fi. Unfortunately, it is also where a great many interesting things happen.",
-    "Among those things are the movements of animals around underwater energy installations. Finding out what actually happens down there is a considerable engineering problem, and an Anglesey company called Ecodetect is attempting to solve part of it with artificial intelligence.",
-    "Based at M-SParc in Gaerwen and founded by Dr David Gold, Ecodetect develops automated systems for monitoring marine wildlife around offshore infrastructure. In April 2026, the company announced £490,000 in equity funding. On 27 October, Morlais announced a contract between Ecodetect and HydroWing for environmental monitoring at the latter's planned 30 MW tidal energy development off the west coast of Anglesey. Morlais says its first HydroWing device is due in 2027. That is a project timetable, not evidence that this monitoring system is already in service there.",
-    "The attraction of this story is not the appearance of the words artificial intelligence in another investment announcement. It is the peculiar nature of the problem the engineers are trying to solve."
+    "A boat is an inconvenient way to fetch a hard drive. Worse, AMRC Cymru’s account of offshore monitoring describes motion-triggered cameras filling those drives with seaweed, algae and litter. The occasional encounter worth keeping was buried in thousands of hours of footage.",
+    "David Gold’s team at Ecodetect, based at M-SParc on Anglesey, had software that could sift the recordings. It did the work off-site. Somebody still had to go to sea to get the footage.",
+    "Could the computer do some of the sifting before anybody set out in a boat?"
   ],
   "sections": [
     {
-      "heading": "The tyranny of the moving object",
+      "heading": "From the factory to the water",
       "paragraphs": [
-        "A motion-triggered underwater camera is an enthusiastic recorder of almost everything except, necessarily, the thing you wish to see. Seaweed moves. Litter moves. Algae and suspended material can interfere with a clear view. The marine environment has no particular obligation to furnish a clean image of an animal against a neutral background.",
-        "A March 2026 case study from AMRC Cymru, which worked with Ecodetect on a feasibility study, describes the accumulation of thousands of hours of footage and terabytes of data. The company had developed algorithms to reduce the material requiring examination, but there remained the inconvenience of retrieving equipment and processing footage elsewhere.",
-        "The obvious question was whether some of that work could be done where the recordings were made.",
-        "In computing this is generally described as edge AI: placing some of the intelligence near the sensor rather than shipping everything to a distant computer for processing. The phrase sounds rather abstract until the sensor is attached to something in the sea and the person who has to retrieve it needs a boat."
+        "An AMRC Cymru engineer worked through Gold’s code and looked for hardware that could run it near the camera. The team had previously used local processing to count things in food production. The useful bit travelled: instead of taking a whole recording back to a computer, bring enough computer to the recording.",
+        "The feasibility study mapped out hardware, testing and what the offshore device and the computers on shore would each have to do. AMRC Cymru says Ecodetect built a prototype and tested it at sea. Its account doesn’t say what changed between the first prototype and the trials, or how often the device missed an animal."
       ]
     },
     {
-      "heading": "Putting the intelligence in the right place",
+      "heading": "What gets left behind",
       "paragraphs": [
-        "The interesting decision is not simply which AI model achieves the best result. It is where the computation should occur, how much power is available, how much information can be transmitted, what must be stored and how the equipment can survive its environment.",
-        "Imagine, for example, a device that marks a recording as likely to contain an animal. It could retain the relevant clip and some information about the circumstances of the detection. That is one way to design such a system; we don’t know how Ecodetect decides what to retain.",
-        "The complication is that the footage the machine regards as uninteresting may contain an encounter it failed to recognise. A monitoring device needs a defensible approach to that uncertainty. A mistake made by a photo-organising application may mean a photograph ends up in the wrong folder. A mistake in environmental monitoring may distort the evidence available to scientists and operators.",
-        "That is why the most revealing questions about an application like this are often about its failures. How does it behave in poor visibility? How are uncommon species represented in the training material? What happens if a sensor stops working? How much of the original information can be retained to check a model's conclusions?",
-        "The announced HydroWing monitoring solution includes both cameras and sonar. These are particularly interesting companions: sound and light reveal different things about the underwater environment. It is worth asking whether and how the company combines the information from these sensors, rather than assuming that a particular sensor-fusion architecture is already in use.",
-        "AMRC Cymru's account reports that Ecodetect developed a prototype and carried out sea-trial testing following the feasibility work. That is evidence of progress beyond a proposal, although the account does not establish the accuracy or reliability achieved under the conditions of the future Morlais installation."
-      ]
-    },
-    {
-      "heading": "Machines outside the office",
-      "paragraphs": [
-        "One charming aspect of the AMRC collaboration is that its engineers drew on prior experience with edge processing in the food industry. Computing knowledge developed for one rather ordinary industrial setting might be useful for an entirely different one.",
-        "There is something delightful about that sort of technological migration. An idea for inspecting objects in a factory can, with sufficient ingenuity and a great deal of practical engineering, acquire a life at sea.",
-        "It is also a reminder that some of the most interesting artificial intelligence is not conversational. No one needs a dolphin to be addressed by a chatbot. A small specialist model that can identify something in difficult conditions may be more useful than an enormous general-purpose model that can write an impressive essay about marine biology.",
-        "The commercial and environmental significance of Ecodetect's work will ultimately depend on how its systems perform. The funding and the contract establish that people are willing to invest in and procure the technology, not that every technical question has been answered.",
-        "But here in North Wales is an example of AI being developed in direct conversation with the physical world. Its problems are cameras, water, power, data, living creatures and the rather awkward business of making a computer useful somewhere it would probably prefer not to be.",
-        "That seems considerably more interesting than another slide deck about digital transformation."
+        "Moving a decision underwater makes a mistake harder to check. Suppose the device keeps only clips it thinks contain an animal. How do you catch the encounter it decided was seaweed? That’s one possible design, not a description of Ecodetect’s system: the records we saw don’t tell us what the prototype kept or discarded.",
+        "In October, Morlais announced that HydroWing had contracted Ecodetect to monitor wildlife using cameras and sonar. The first HydroWing device is due in 2027, according to Morlais. That’s a timetable, not a trial result, and the announcement doesn’t say how the two sensors’ readings will be used together.",
+        "The point is to save the boat trip without losing the reason you would have made it."
       ]
     }
   ],
