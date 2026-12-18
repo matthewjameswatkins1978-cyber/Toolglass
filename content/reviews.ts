@@ -49,6 +49,66 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "sonic-visualiser",
+  "name": "Sonic Visualiser",
+  "category": "Music / audio analysis",
+  "headline": "The notes between the notes",
+  "summary": "Put a recording under a musical microscope, then mark the details a score leaves out.",
+  "what": "A desktop application for studying and annotating recorded sound.",
+  "replaces": "Some manual timing notes and separate waveform or spectrogram viewers.",
+  "notReplaces": "A recording workstation, a reliable automatic transcription, or musical judgement.",
+  "audience": "Musicians, musicologists, archivists and curious listeners.",
+  "platforms": "Windows, macOS and Linux; upstream downloads",
+  "licence": "GPL-2.0 or later",
+  "version": "5.2.3 (15 December 2026)",
+  "repo": "sonic-visualiser/sonic-visualiser",
+  "catch": "Vamp analysis plugins are installed separately; the application does not support VST, AudioUnit or LV2 plugins.",
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "SCOUTED",
+  "evidenceStatus": "PREVIEW / NOT TESTED",
+  "reviewedDate": "17 December 2026",
+  "evidenceNote": "Independent desk discovery. Developed at Queen Mary University of London’s Centre for Digital Music, principally by Chris Cannam and collaborators.",
+  "intro": [
+    "A score tells you where the notes ought to be. A recording tells you where somebody actually put them. Between those two things lies a considerable part of music: the late entrance, the bent note, the bass player who makes the beat feel wider without changing the tempo.",
+    "Sonic Visualiser gives those details somewhere to live. You can examine a recording as a waveform or spectrogram, add annotations to particular moments and replay a troublesome passage at a different speed."
+  ],
+  "sections": [
+    {
+      "heading": "A measurement is not an interpretation",
+      "paragraphs": [
+        "The interesting part is the separation of the recording from the observations you make about it. A researcher can mark phrases by hand, or use a Vamp analysis plugin to propose beat positions or pitches. Those proposals are another layer to inspect, not a verdict on what the musician played.",
+        "The project grew out of music research at Queen Mary University of London. Its related command-line tool, Sonic Annotator, uses the same analysis plugin family for processing recordings in batches. That is a useful bridge between listening closely to one performance and investigating a collection."
+      ]
+    },
+    {
+      "heading": "Bring your own questions",
+      "paragraphs": [
+        "Version 5.2.3, released on 15 December 2026, fixes a Windows packaging problem that stopped plugins loading. Analysis plugins are separate downloads, and familiar studio plugin formats such as VST are not supported. Start with a recording you know intimately: mark the attacks of a short phrase, then compare your marks with an automatic analysis. The disagreements might be the most interesting part."
+      ]
+    }
+  ],
+  "evidenceBoundary": "Official project overview, downloads and source documentation checked. We did not install the software, run a plugin or verify analysis accuracy.",
+  "sources": [
+    {
+      "label": "Official project and research citation",
+      "url": "https://sonicvisualiser.org/"
+    },
+    {
+      "label": "Downloads and plugin limitations",
+      "url": "https://sonicvisualiser.org/download.html"
+    },
+    {
+      "label": "Version 5.2.3 release notes",
+      "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/tag/sv_v5.2.3"
+    },
+    {
+      "label": "Source and contributor credits",
+      "url": "https://github.com/sonic-visualiser/sonic-visualiser"
+    }
+  ]
+},
+{
   "slug": "iannix",
   "name": "IanniX",
   "category": "Graphical sequencing",
