@@ -25,7 +25,7 @@ require.extensions['.ts'] = (module, filename) => {
     filename,
   );
 };
-const { resolveComic } = require('../../content/resolve-comic.ts');
+const { resolveComic, escalationComic } = require('../../content/resolve-comic.ts');
 const { articles } = require('../../content/articles-all.ts');
 const articlePublishedAt = (article) => {
   const publishedAt = new Date(article.publishedDate + ' 12:00:00 GMT');
@@ -41,6 +41,7 @@ const cardsDir = path.join(publicDir, 'og');
 fs.mkdirSync(cardsDir, { recursive: true });
 
 const pages = [
+  { url: SITE_URL + escalationComic.path, lastmod: '2026-12-22' },
   { url: SITE_URL + resolveComic.path, lastmod: '2026-12-15' },
   { url: `${SITE_URL}/`, lastmod: '2026-09-06' },
   { url: `${SITE_URL}/reviews/`, lastmod: '2026-09-06' },

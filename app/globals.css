@@ -2375,3 +2375,10 @@ footer > a:not(.footer-brand) {
 .review-prints-grid .editorial-art { margin-bottom:8px; }
 .review-prints-grid .editorial-art img { aspect-ratio:auto; object-fit:contain; }
 @media (max-width:650px) { .review-prints-grid { grid-template-columns:1fr; gap:24px; } }
+
+@media (max-width: 660px) {
+  .resolve-comic--escalation .resolve-comic__panel--one { --panel-left: 5; --panel-width: 449; }
+  .resolve-comic--escalation .resolve-comic__panel--two { --panel-left: 465; --panel-width: 376; }
+  .resolve-comic--escalation .resolve-comic__panel--three { --panel-left: 852; --panel-width: 405; }
+  .resolve-comic--escalation .resolve-comic__panel--four { --panel-left: 1267; --panel-width: 505; }
+}
