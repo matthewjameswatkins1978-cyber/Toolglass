@@ -17,7 +17,7 @@ const coverProfile = articles.find((article) => article.slug === 'mark-tarver-an
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
 export default function Home() {
-  const { cover: coverLead, cards, findShelf, notebook, archive, press } = frontPageEdition();
+  const { cover: coverLead, cards, findShelf, notebook, archive, overlooked, press } = frontPageEdition();
   return (
     <>
       <div className="issue-line">
@@ -200,15 +200,15 @@ export default function Home() {
       </section>
       <section className="discovery">
         <div>
-          <p className="eyebrow">THE OVERLOOKED</p>
+          <p className="eyebrow" id="overlooked">THE OVERLOOKED</p>
           <h2>
             Why isn’t
             <br />
             this <em>famous?</em>
           </h2>
           <p>Good software doesn’t always have a marketing department.</p>
-          <a className="read-link" href={sitePath('/reviews/mcp')}>
-            mcp: a protocol meets the command line ↗
+          <a className="read-link" href={sitePath(overlooked.href)}>
+            {overlooked.name}: {overlooked.headline} ↗
           </a>
         </div>
         <div className="under">
