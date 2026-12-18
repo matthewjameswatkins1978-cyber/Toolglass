@@ -4,6 +4,8 @@ A shared finishing desk for Matthew, Lucy and Pip. This is for substantially wri
 
 ## How to use it
 
+Use the [Toolglass story rule](../ARTICLE-STORY-STANDARD.md) for the final read on articles and features.
+
 - Put one Markdown file per piece here, with a title, slug, byline, complete draft, sources and a short finishing note. Link supporting assets if available.
 - Use a short handoff header: `Status: READY FOR FINISHING`, `Owner: unclaimed`, and `Remaining: ...`. No elaborate tickets or mandatory templates.
 - Pip checks this directory at the beginning of each editorial production session, picks a suitable unclaimed piece, records `Owner: Pip` and `Status: FINISHING` in a commit, then completes it. If a competing claim appears, reconcile before continuing.
