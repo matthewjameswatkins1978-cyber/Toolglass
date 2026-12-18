@@ -7,8 +7,8 @@ import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 
-function ReviewScreenshot({ shot }: { shot: NonNullable<Review['sideScreenshot']> }) {
-  return <div className="review-screenshot"><EditorialArt {...shot} kind="TOOLGLASS / SCREENSHOT" /></div>;
+function ReviewScreenshot({ shot, lead = false }: { shot: NonNullable<Review['sideScreenshot']>; lead?: boolean }) {
+  return <div className={lead ? "review-screenshot review-screenshot--lead" : "review-screenshot"}><EditorialArt {...shot} kind={shot.kind ?? "TOOLGLASS / SCREENSHOT"} /></div>;
 }
 
 function ReviewVisual({ kind }: { kind: 'spaghetti' | 'atlas' | 'termai' }) {
@@ -165,6 +165,7 @@ export default async function ReviewPage({
       <div className="article-grid">
         <article className="prose">
           {r.art && <EditorialArt {...r.art} />}
+          {r.leadScreenshot && <ReviewScreenshot shot={r.leadScreenshot} lead />}
           {r.visual && <ReviewVisual kind={r.visual} />}
           {r.sections ? (
             <>
