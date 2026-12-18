@@ -36,6 +36,19 @@ export default function SubmitSoftware() {
           <p>
             <a href={commonRoomInvite}>Join the Common Room on Discord ↗</a>
           </p>
+          <h2 id="contributor-terms">Credit and payment</h2>
+          <p>
+            Toolglass is a small independent magazine. At the moment nobody’s
+            paid, including those of us who put it together. It costs nothing to
+            send something in, and sending it doesn’t guarantee we’ll cover it.
+          </p>
+          <p>
+            If we publish your article or run a preview or review of something
+            you’ve made, we’ll put your chosen name and a link to your website
+            at the end so readers can find more of your work. There’s no charge
+            for that, and Toolglass has the final say on what we publish and how
+            we cover it.
+          </p>
           <h2>Pitch an article</h2>
           <p>
             An overlooked piece of engineering, a strange subject worth taking
@@ -53,12 +66,11 @@ export default function SubmitSoftware() {
           <p>
             A few lines are enough for a pitch. Tell us what caught your
             attention and what you’d like the reader to come away knowing.
-            Toolglass has the final say on edits and publication.
           </p>
           <h2>What makes a useful lead?</h2>
           <p>
             A link and a few lines about what makes it interesting are enough to
-            start. Submissions are free and don’t guarantee coverage or publication.
+            start.
           </p>
           <p>
             If you already use GitHub, you can also leave a public lead in the{' '}
