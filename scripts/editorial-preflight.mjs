@@ -103,3 +103,26 @@ assert(home.match(/id="press-article-count"[^>]*>\s*<strong>([0-9]+)<\/strong>/)
 const renderedFinds = home.match(/id="press-find-count"[^>]*>\s*<strong>([0-9]+)<\/strong>\s+of\s+<strong>([0-9]+)<\/strong>/);
 assert(renderedFinds?.[1] === String(reviews.filter(({ status }) => status === 'TESTED').length) && renderedFinds[2] === String(reviews.length), 'Rendered Press Counter find totals are stale');
 console.log('Press Counter: build totals agree with both catalogues; date and evidence boundaries checked.');
+
+const overlookedSeen = new Set();
+let previousOverlooked;
+for (let week = 0; week < 10; week++) {
+  const friday = new Date(Date.UTC(2026, 11, 18 + week * 7, 6, 17));
+  const { overlooked } = frontPageEdition(friday);
+  assert(overlooked.slug !== previousOverlooked, 'The Overlooked repeated a weekly pick');
+  assert(seen.has('reviews/' + overlooked.slug), 'Missing exported Overlooked review: ' + overlooked.slug);
+  assert(overlooked.href === '/reviews/' + overlooked.slug + '/', 'Wrong Overlooked review URL');
+  overlookedSeen.add(overlooked.slug);
+  previousOverlooked = overlooked.slug;
+  for (let day = 0; day < 7; day++) {
+    const edition = frontPageEdition(new Date(friday.getTime() + day * 86_400_000));
+    const shelf = [edition.notebook.review.slug, ...edition.findShelf.map(([slug]) => slug)];
+    assert(edition.overlooked.slug === overlooked.slug, 'The Overlooked changed before Friday');
+    assert(!shelf.includes(overlooked.slug) && edition.archive.slug !== overlooked.slug, 'Duplicate Overlooked front-page pick');
+  }
+}
+assert(overlookedSeen.size === 5, 'The Overlooked did not rotate through all five picks');
+const overlookedBlock = home.match(/id="overlooked"[\s\S]*?<\/div>/)?.[0];
+const overlookedHref = overlookedBlock?.match(/href="[^"]*\/reviews\/([^/"]+)\/?"/)?.[1];
+assert(overlookedHref && overlookedSeen.has(overlookedHref), 'Missing rendered Overlooked link');
+console.log('The Overlooked: checked ten weekly editions, five distinct picks and the exported link.');

@@ -65,6 +65,17 @@ function archiveForDay(day: number) {
   return { ...pick, href, title: review.headline, summary: review.summary, label: review.evidenceStatus, action: 'Read the hands-on review' };
 }
 
+// One overlooked find per Friday edition. These are published pages, not new reviews.
+const overlookedSlugs = ['vectorcraft', 'outl', 'tracelet', 'jbundle', 'mcp'] as const;
+
+function overlookedForDay(day: number) {
+  // First refreshed edition starts Friday 18 December 2026; use the same UTC build day as Archive.
+  const slug = overlookedSlugs[wrap(Math.floor((day - 7) / 7), overlookedSlugs.length)];
+  const review = reviews.find((entry) => entry.slug === slug);
+  if (!review) throw new Error(`Missing published Overlooked find: ${slug}`);
+  return { slug, href: `/reviews/${slug}/`, name: review.name, headline: review.headline };
+}
+
 const dayMs = 86_400_000;
 const firstEdition = Date.UTC(2026, 11, 11);
 const count = 9;
@@ -105,6 +116,7 @@ export function frontPageEdition(now = new Date()) {
   const cover = published(coverSlugs[wrap(day, coverSlugs.length)]);
   if (!cover.heroImage) throw new Error(`Missing artwork for cover: ${cover.slug}`);
   const archive = archiveForDay(day);
+  const overlooked = overlookedForDay(day);
   const availablePlates = plates.filter(([slug]) => slug !== archive.slug);
   const start = wrap(day * 3, availablePlates.length);
   const cards = Array.from({ length: count }, (_, i) => {
@@ -115,5 +127,5 @@ export function frontPageEdition(now = new Date()) {
   const [slug, plate, checked, limit, action] = notebookNotes[wrap(day, notebookNotes.length)];
   const review = reviews.find((entry) => entry.slug === slug);
   if (!review?.evidenceStatus) throw new Error(`Missing published Field Notebook find or evidence label: ${slug}`);
-  return { cover, cards, findShelf, archive, press: pressCounter(now), notebook: { review, plate, checked, limit, action } };
+  return { cover, cards, findShelf, archive, overlooked, press: pressCounter(now), notebook: { review, plate, checked, limit, action } };
 }
