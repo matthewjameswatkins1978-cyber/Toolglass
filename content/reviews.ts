@@ -84,7 +84,7 @@ export const reviews: Review[] = [
     {
       "heading": "Bring your own questions",
       "paragraphs": [
-        "The official download page lists version 5.2.3, released two days before this preview. Analysis plugins are separate downloads, and familiar studio plugin formats such as VST are not supported. Start with a recording you know intimately: mark the attacks of a short phrase, then compare your marks with an automatic analysis. The disagreements might be the most interesting part."
+        "Version 5.2.3, released on 15 December 2026, fixes a Windows packaging problem that stopped plugins loading. Analysis plugins are separate downloads, and familiar studio plugin formats such as VST are not supported. Start with a recording you know intimately: mark the attacks of a short phrase, then compare your marks with an automatic analysis. The disagreements might be the most interesting part."
       ]
     }
   ],
@@ -97,6 +97,10 @@ export const reviews: Review[] = [
     {
       "label": "Downloads and plugin limitations",
       "url": "https://sonicvisualiser.org/download.html"
+    },
+    {
+      "label": "Version 5.2.3 release notes",
+      "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/tag/sv_v5.2.3"
     },
     {
       "label": "Source and contributor credits",
