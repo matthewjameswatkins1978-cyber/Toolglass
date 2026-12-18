@@ -184,16 +184,16 @@ export const reviews: Review[] = [
   "evidenceBoundary": "Official project overview, downloads and source documentation checked. The screenshot is from a credited third party. We did not install the software, run a plugin or verify analysis accuracy.",
   "sources": [
     {
+      "label": "Official project and research citation",
+      "url": "https://sonicvisualiser.org/"
+    },
+    {
       "label": "Screenshot by Sagenat2 (Wikimedia Commons)",
       "url": "https://commons.wikimedia.org/wiki/File:Audio_spectrogram_sonic_visualiser.png"
     },
     {
       "label": "Screenshot licence: CC BY-SA 4.0",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-    },
-    {
-      "label": "Official project and research citation",
-      "url": "https://sonicvisualiser.org/"
     },
     {
       "label": "Downloads and plugin limitations",
