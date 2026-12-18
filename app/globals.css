@@ -2195,6 +2195,7 @@ footer > a:not(.footer-brand) {
 .review-screenshot .editorial-art { margin-bottom: 22px; }
 .review-screenshot .editorial-art img { aspect-ratio: auto; object-fit: contain; }
 .prose .review-screenshot { max-width: 20rem; }
+.prose .review-screenshot--lead { max-width: none; }
 
 .correspondence-question { border-left: 2px solid currentColor; padding-left: 1rem; }
 .correspondence-note { margin-block: 1.4rem; border: 1px solid currentColor; padding: .8rem 1rem; font-size: .92em; }

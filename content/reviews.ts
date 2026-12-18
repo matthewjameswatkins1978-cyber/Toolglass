@@ -1,6 +1,6 @@
 import { weeklyScouts } from './weekly-scouts';
 
-type ReviewScreenshot = { src: string; alt: string; caption: string; width: number; height: number };
+type ReviewScreenshot = { src: string; alt: string; caption: string; width: number; height: number; kind?: string };
 
 export type Review = {
   slug: string;
@@ -27,6 +27,7 @@ export type Review = {
   reviewedDate?: string;
   intro?: string[];
   sections?: { heading: string; paragraphs: string[]; screenshot?: ReviewScreenshot }[];
+  leadScreenshot?: ReviewScreenshot;
   sideScreenshot?: ReviewScreenshot;
   receipt?: { label: string; value: string }[];
   visual?: 'spaghetti' | 'atlas' | 'termai';
@@ -88,8 +89,24 @@ export const reviews: Review[] = [
       ]
     }
   ],
-  "evidenceBoundary": "Official project overview, downloads and source documentation checked. We did not install the software, run a plugin or verify analysis accuracy.",
+  "leadScreenshot": {
+    "src": "/art/sonic-visualiser-spectrogram.png",
+    "alt": "Sonic Visualiser spectrogram with a frequency scale at left and bright yellow bursts across a dark blue plot.",
+    "caption": "An infrasonic recording in Sonic Visualiser. Brighter colours mark stronger energy at each frequency. Screenshot: Sagenat2, CC BY-SA 4.0, unmodified.",
+    "kind": "SOURCE SCREENSHOT",
+    "width": 1101,
+    "height": 569
+  },
+  "evidenceBoundary": "Official project overview, downloads and source documentation checked. The screenshot is from a credited third party. We did not install the software, run a plugin or verify analysis accuracy.",
   "sources": [
+    {
+      "label": "Screenshot by Sagenat2 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Audio_spectrogram_sonic_visualiser.png"
+    },
+    {
+      "label": "Screenshot licence: CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
     {
       "label": "Official project and research citation",
       "url": "https://sonicvisualiser.org/"
