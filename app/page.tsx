@@ -97,7 +97,10 @@ export default function Home() {
       </section>
       <section className="three-best" id="three-of-the-best" aria-labelledby="three-best-heading">
         <header>
-          <h2 id="three-best-heading">Three of the Best</h2>
+          <div>
+            <h2 id="three-best-heading">Three of the Best</h2>
+            <p className="three-best-strapline">Three websites worth a wander.</p>
+          </div>
           <time className="eyebrow" dateTime={threeOfTheBest.date}>{threeOfTheBest.label}</time>
         </header>
         <ul>
