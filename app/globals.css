@@ -2370,3 +2370,8 @@ footer > a:not(.footer-brand) {
   height: 100%;
   background: repeating-linear-gradient(to right, var(--paper) 0 4px, var(--blue) 4px 5px);
 }
+
+.review-prints-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.review-prints-grid .editorial-art { margin-bottom:8px; }
+.review-prints-grid .editorial-art img { aspect-ratio:auto; object-fit:contain; }
+@media (max-width:650px) { .review-prints-grid { grid-template-columns:1fr; gap:24px; } }

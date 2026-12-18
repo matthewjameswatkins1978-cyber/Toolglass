@@ -28,6 +28,7 @@ export type Review = {
   intro?: string[];
   sections?: { heading: string; paragraphs: string[]; screenshot?: ReviewScreenshot }[];
   leadScreenshot?: ReviewScreenshot;
+  prints?: { title: string; src: string; alt: string; caption: string; width: number; height: number }[];
   sideScreenshot?: ReviewScreenshot;
   receipt?: { label: string; value: string }[];
   visual?: 'spaghetti' | 'atlas' | 'termai';
@@ -49,6 +50,63 @@ export function reviewSources(review: Review) {
 }
 
 export const reviews: Review[] = [
+{
+  "slug": "kurvengefahr",
+  "name": "Kurvengefahr",
+  "category": "Creative tools / pen plotting",
+  "headline": "The pen is going to draw that",
+  "summary": "A browser workshop for turning a drawing into a route a real pen can follow.",
+  "what": "A browser-based design and toolpath editor for pen plotters.",
+  "replaces": "Some of the handwork between drawing an SVG and deciding what the pen should draw, in what order.",
+  "notReplaces": "A test plot on the actual machine, with the actual pen and paper.",
+  "audience": "Pen plotter owners, generative artists and anyone who likes seeing how a drawing is made.",
+  "platforms": "Browser; hands-on in desktop Chrome",
+  "licence": "GPL-2.0-only",
+  "version": "Public web build checked 18 December 2026; build number not displayed",
+  "repo": "tibordp/kurvengefahr",
+  "catch": "Filled shapes can become hatch strokes. Check what looks like background before sending a job.",
+  "paragraphs": [],
+  "nextTest": "Run the same file on a correctly configured physical pen plotter and inspect the result on paper.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / DIGITAL TOOLPATH ONLY",
+  "reviewedDate": "18 December 2026",
+  "evidenceNote": "Independent discovery. We used the public browser editor with an original Toolglass SVG and inspected the exported file.",
+  "leadScreenshot": {
+    "src": "/art/kurvengefahr-toolglass-toolpath.jpg",
+    "alt": "Kurvengefahr shows Toolglass’s circular engraved snake overlaid by a red and black rosette, with the toolpath timeline at its end.",
+    "caption": "The finished two-pen preview. The top of the editor still says Generate G-code; nothing was sent to a plotter.",
+    "width": 1363,
+    "height": 936
+  },
+  "intro": [
+    "A pen plotter takes the paper rather literally. We opened our Mechanical Ouroboros in Kurvengefahr, fitted it to 150 mm square, and found the editor planning diagonal strokes across the ivory. To us that was the paper. To the plotter it was a filled shape.",
+    "We hid the background, enabled a second pen and added a red-and-black rosette. Scrub through the preview and it stops looking like an engraving and starts looking like a route: lift here, cross there, put the pen down again."
+  ],
+  "sections": [
+    {
+      "heading": "A pause for a human hand",
+      "paragraphs": [
+        "The Prusa-profile export contained 3,831 lines. The useful one was ‘M0 Change to Pen 2’. The picture doesn’t just happen to have two colours on screen; the instructions tell the machine where to stop so somebody can swap the pen.",
+        "The view that earned its keep wasn’t the pretty final frame. It was seeing what the pen would draw before wasting the paper."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We imported and edited the SVG, inspected the time-ordered preview and parsed the downloaded G-code. We did not connect a plotter, run the file on hardware or assess the result on paper.",
+  "sources": [
+    {
+      "label": "Open the browser editor",
+      "url": "https://kurvengefahr.org/"
+    },
+    {
+      "label": "Project source and plotter documentation",
+      "url": "https://github.com/tibordp/kurvengefahr"
+    },
+    {
+      "label": "The original Toolglass Mechanical Ouroboros",
+      "url": "https://toolglass.co.uk/articles/syntax-for-another-species/"
+    }
+  ]
+},
 {
   "slug": "sonic-visualiser",
   "name": "Sonic Visualiser",

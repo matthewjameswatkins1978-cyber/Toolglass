@@ -219,6 +219,20 @@ export default async function ReviewPage({
               <p>{r.nextTest}</p>
             </>
           )}
+          {r.prints?.length ? (
+            <section className="review-prints" aria-labelledby="review-prints-title">
+              <h2 id="review-prints-title">Three prints from the plotting desk</h2>
+              <p>Original Toolglass artwork, made as digital plots. Open an SVG to see the penwork at full size.</p>
+              <div className="review-prints-grid">
+                {r.prints.map(({ title, src, alt, caption, width, height }) => (
+                  <div key={src}>
+                    <EditorialArt src={src} alt={alt} caption={caption} width={width} height={height} kind={title} />
+                    <a className="small" href={sitePath(src)}>Open {title} (SVG) ↗</a>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <h2>Sources & evidence</h2>
           <ul>
             {sources.map(({ label, url }) => (
