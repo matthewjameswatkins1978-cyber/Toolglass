@@ -281,6 +281,10 @@ export default function Home() {
             You don’t have to be an expert or a professional writer. Curiosity is
             a perfectly adequate qualification.
           </p>
+          <p>
+            Contributions are unpaid for now. If we publish your piece or cover
+            something you’ve made, we’ll credit you and link to your website.
+          </p>
           <p>We’re selective about what we publish, but we’re always interested in hearing from you.</p>
           <p>
             <a href={sitePath('/submit')}>How to send us something</a>
