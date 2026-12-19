@@ -2376,3 +2376,29 @@ footer > a:not(.footer-brand) {
 .review-prints-grid .editorial-art { margin-bottom:8px; }
 .review-prints-grid .editorial-art img { aspect-ratio:auto; object-fit:contain; }
 @media (max-width:650px) { .review-prints-grid { grid-template-columns:1fr; gap:24px; } }
+
+.toast-documentary {
+  margin-block-start: 3rem;
+  border-block-start: 2px solid var(--ink);
+  padding-block-start: 1.4rem;
+}
+
+.toast-documentary figure {
+  border-inline-start: 2px solid var(--ink);
+  padding-inline-start: .75rem;
+}
+
+.toast-release ul {
+  padding-inline-start: 1.1em;
+  margin-block: .55rem 0;
+}
+
+.prose .toast-release h2 {
+  font-size: 1.05rem;
+  margin-block: .35rem;
+}
+
+.satire-series-note {
+  border-block-start: 1px dotted var(--ink);
+  padding-block-start: 1rem;
+}
