@@ -44,9 +44,33 @@ export const metadata: Metadata = {
   },
   icons: { icon: `${publicSiteUrl}/favicon.svg` },
 };
+
+function ChristmasWordmark() {
+  return (
+    <span data-christmas-masthead="" aria-hidden="true">
+      TOOLGL<svg
+        viewBox="0 0 64 78"
+        focusable="false"
+        style={{ width: '0.65em', height: '0.79em', verticalAlign: '-0.016em', display: 'inline-block' }}
+      >
+        <path fill="#185739" d="M32 12 50 36h-8l15 16H47l15 18H2l15-18H7l15-16h-8Z" />
+        <path fill="#185739" d="M32 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" />
+        <path fill="#31744a" d="M54 16l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5Z" />
+        <path fill="#8c2629" d="M27 69h10v7H27Z" />
+        <circle fill="#df574f" cx="36" cy="30" r="3.6" />
+        <circle fill="#df574f" cx="25" cy="46" r="3.8" />
+        <circle fill="#df574f" cx="43" cy="58" r="4" />
+      </svg>SS
+    </span>
+  );
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // The existing morning Pages build switches the print treatment on and off.
+  const editionDate = new Date().toISOString().slice(0, 10);
+  const christmasMasthead = editionDate >= '2026-12-24' && editionDate <= '2026-12-26';
   return (
     <html lang="en">
       <body>
@@ -59,7 +83,7 @@ export default function RootLayout({
             <span>CURIOUS ABOUT COMPUTING</span>
           </div>
           <a className="masthead" href={sitePath('/')} aria-label="Toolglass home">
-            <MastheadWordmark /><span className="brand-dot">↗</span>
+            {christmasMasthead ? <ChristmasWordmark /> : <MastheadWordmark />}<span className="brand-dot">↗</span>
           </a>
           <div className="navline">
             <p>{tagline}</p>
