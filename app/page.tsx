@@ -6,6 +6,7 @@ import { sitePath } from '@/lib/utils';
 import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
+import CtrlAltDespise from '@/components/CtrlAltDespise';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
 import { resolveComic as comic } from '@/content/resolve-comic';
@@ -177,6 +178,7 @@ export default function Home() {
           </dl>
         </aside>
       </section>
+      <CtrlAltDespise />
       <section className="radar-pulse" aria-labelledby="radar-pulse-heading">
         <div className="section-title"><h2 id="radar-pulse-heading">Latest from Radar <i>/ fresh signals</i></h2><a href={sitePath('/radar')}>Open the observatory ↗</a></div>
         <div className="radar-pulse-grid">{radarEntries.slice(0, 3).map((entry) => <a href={sitePath(`/radar/${entry.slug}`)} key={entry.slug}><span className="eyebrow">{entry.status} / {entry.category}</span><h3>{entry.headline}</h3><p>{entry.standfirst}</p><span className="story-arrow">↗</span></a>)}</div>
