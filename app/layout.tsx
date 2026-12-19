@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_SITE_VERIFICATION,
     other: { 'msvalidate.01': '941FECC911A38A5E0E435CBB19345670' },
   },
+  // Keep Google discovery open, with a short excerpt rather than unrestricted reuse in Search AI.
+  // This is a Search preview setting, not a crawl, training, or archive restriction.
+  robots: { googleBot: { 'max-snippet': 160 } },
   metadataBase: new URL(`${publicSiteUrl}/`),
   title: {
     default: `TOOLGLASS — ${tagline}`,
