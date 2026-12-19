@@ -1,0 +1,3 @@
+labyrinth: exact fixture match
+garden: exact fixture match
+bank: exact fixture match
