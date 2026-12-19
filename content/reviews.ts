@@ -51,6 +51,45 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "pngpond-transparency-checker",
+  "name": "PNGPond Transparency Checker",
+  "category": "Image utilities / PNG",
+  "headline": "That checkerboard isn’t transparency",
+  "summary": "A small browser tool that counts the actual transparent pixels in a PNG.",
+  "what": "A browser-based checker for the opacity of every decoded pixel in a PNG.",
+  "replaces": "Guessing whether a checkerboard is part of a PNG or just the way an editor displays it.",
+  "notReplaces": "A background remover or a judgement about whether an image was deliberately flattened.",
+  "audience": "Anyone handed a logo or sticker that is supposedly ready to drop onto another background.",
+  "platforms": "Web browser; tested in desktop Chrome",
+  "licence": "Public web tool",
+  "version": "Public web build checked 19 December 2026; no build number shown",
+  "sources": [
+    {
+      "label": "Open PNGPond’s Transparency Checker",
+      "url": "https://pngpond.com/tools/png-transparency-checker"
+    }
+  ],
+  "catch": "The pixel counts tell you what is transparent. The checkerboard warning is a guess, and the interface says so.",
+  "paragraphs": [
+    "We made two versions of the Toolglass T. Both looked at home on a checkerboard. In one file the squares were only behind the logo; in the other they were part of the image. Each was 128 × 128 pixels.",
+    "The checker counted 12,028 fully transparent pixels, 260 partly transparent pixels and 4,096 opaque pixels in the first file. In the second: 16,384 opaque pixels and not one transparent pixel. Both results matched an independent count of the files. It also flagged the flattened image as a possible baked-in checkerboard.",
+    "If you only need a quick look, drop the image onto a solid colour in an editor. If you want an exact answer without opening an editor, this does the job. We didn’t independently verify PNGPond’s claim that the image stays on the device."
+  ],
+  "nextTest": "Try a larger logo with soft shadows and check whether the reported visible bounds include the faintest pixels.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / BROWSER TEST",
+  "reviewedDate": "19 December 2026",
+  "evidenceNote": "PNGPond sent the tool to Toolglass. We tested it with our own images. No money changed hands.",
+  "leadScreenshot": {
+    "src": "/art/pngpond-toolglass-check.jpg",
+    "alt": "PNGPond displays a blue Toolglass T on a checkerboard and reports zero fully or partly transparent pixels and 16,384 opaque pixels.",
+    "caption": "The flattened Toolglass T. PNGPond counts 16,384 opaque pixels and calls the painted checkerboard a possibility, not a certainty.",
+    "width": 678,
+    "height": 587,
+    "kind": "TOOLGLASS / SCREENSHOT OF PNGPOND"
+  }
+},
+{
   "slug": "kurvengefahr",
   "name": "Kurvengefahr",
   "category": "Creative tools / pen plotting",
