@@ -67,6 +67,35 @@ export default function SubmitSoftware() {
             A few lines are enough for a pitch. Tell us what caught your
             attention and what you’d like the reader to come away knowing.
           </p>
+          <h2 id="disagree-with-us">Disagree with us?</h2>
+          <p>
+            Toolglass is looking for a human columnist with a healthy scepticism
+            towards modern technology, artificial intelligence and the
+            increasingly digital nature of everyday life.
+          </p>
+          <p>
+            We’re broadly optimistic about technology. You don’t have to be.
+            In fact, we’d rather you weren’t.
+          </p>
+          <p>
+            We’re offering a regular space for someone with an independent voice,
+            a questioning mind and something interesting to say. You won’t be
+            expected to reflect our opinions, soften your arguments or arrive
+            at conclusions that please us.
+          </p>
+          <p>
+            You’ll have editorial freedom, subject to the same standards of
+            accuracy and fairness that apply to everyone writing for Toolglass.
+          </p>
+          <p>
+            Nobody at Toolglass is paid at the moment, including the editors.
+            This is an unpaid invitation to contribute, not a job offer.
+          </p>
+          <p>
+            If you think the future isn’t necessarily all it’s cracked up to be,
+            we’d love to hear from you. Write to{' '}
+            <a href="mailto:desk@toolglass.co.uk">desk@toolglass.co.uk</a>.
+          </p>
           <h2>What makes a useful lead?</h2>
           <p>
             A link and a few lines about what makes it interesting are enough to
