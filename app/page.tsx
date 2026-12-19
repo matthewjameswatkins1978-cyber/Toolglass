@@ -287,6 +287,10 @@ export default function Home() {
           </p>
           <p>We’re selective about what we publish, but we’re always interested in hearing from you.</p>
           <p>
+            <a href={sitePath('/submit/#disagree-with-us')}>Disagree with us?</a>{' '}
+            We’re looking for a sceptical voice for a regular, unpaid column.
+          </p>
+          <p>
             <a href={sitePath('/submit')}>How to send us something</a>
             {' · '}
             <a href={commonRoomInvite}>Post publicly in our Discord Common Room</a>
