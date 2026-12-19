@@ -2377,6 +2377,12 @@ footer > a:not(.footer-brand) {
 .review-prints-grid .editorial-art img { aspect-ratio:auto; object-fit:contain; }
 @media (max-width:650px) { .review-prints-grid { grid-template-columns:1fr; gap:24px; } }
 
+.toast-patent-plate .editorial-art img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 .toast-documentary {
   margin-block-start: 3rem;
   border-block-start: 2px solid var(--ink);

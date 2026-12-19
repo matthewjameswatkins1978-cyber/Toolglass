@@ -208,14 +208,16 @@ export default async function ArticlePage({
             </div>
           ) : introduction}
           {isToastSatire ? (
-            <EditorialArt
-              src="/art/technically-bollocks/toast-002/bread-apparatus.svg"
-              alt="Patent engraving of a bowler-hatted gentleman presenting a geared toaster with a weather display, beside a small ordinary toaster."
-              caption="FIG. 1. THE FULLY CONNECTED AUTOMATIC BREAD IMPROVEMENT APPARATUS."
-              kind="ORIGINAL TORTOISE ILLUSTRATION / PIP"
-              width={1200}
-              height={640}
-            />
+            <div className="toast-patent-plate">
+              <EditorialArt
+                src="/art/technically-bollocks/toast-002/bread-apparatus.svg"
+                alt="Patent engraving of a bowler-hatted gentleman presenting a geared toaster with a weather display, beside a small ordinary toaster."
+                caption="The ordinary toaster, at right, has no weather forecast."
+                kind="ORIGINAL TORTOISE ILLUSTRATION / PIP"
+                width={1200}
+                height={640}
+              />
+            </div>
           ) : null}
           {article.thesis ? (
             <aside className="article-thesis" aria-label="Article thesis">
