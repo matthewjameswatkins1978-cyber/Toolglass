@@ -2471,3 +2471,11 @@ footer > a:not(.footer-brand) {
     padding: .9rem 0 0;
   }
 }
+
+/* The top-of-page article plates must show the drawing, not a centre crop. */
+.notebook-feature[data-front-pick] { align-items: center; }
+.notebook-feature[data-front-pick] .editorial-art img {
+  aspect-ratio: auto;
+  max-height: 18rem;
+  object-fit: contain;
+}
