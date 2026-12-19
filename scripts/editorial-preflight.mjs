@@ -90,7 +90,30 @@ assert(home.includes('scope.nielsleenheer.com') && home.includes('id="oddware"')
 assert(!home.includes('ADVERTISEMENT / EXAMPLE SPACE'), 'Unwanted sample ad is still present');
 console.log('Archive: all four selections held a full week, with no green-card duplicates; rendered homepage slots checked.');
 
-const { pressCounter } = require('../content/front-page-edition.ts');
+const { pressCounter, recentFrontPagePicks } = require('../content/front-page-edition.ts');
+const freshDay = new Date('2026-12-19T12:00:00Z');
+const sample = [
+  { slug: 'cover', publishedDate: '19 December 2026' },
+  { slug: 'unselected', publishedDate: '19 December 2026' },
+  { slug: 'tomorrow', publishedDate: '20 December 2026' },
+  { slug: 'expired', publishedDate: '12 December 2026' },
+  { slug: 'second', publishedDate: '13 December 2026' },
+  { slug: 'first', publishedDate: '18 December 2026' },
+];
+assert(recentFrontPagePicks(freshDay, sample, [
+  'cover', 'missing', 'tomorrow', 'expired', 'second', 'first', 'first',
+], ['cover']).map(({ slug }) => slug).join(',') === 'first,second', 'Recent picks admitted unselected, future, expired, or duplicate items');
+for (let day = 0; day < 30; day++) {
+  const edition = frontPageEdition(new Date(Date.UTC(2026, 11, 15 + day)));
+  assert(edition.top.length === 2, 'The top desk slots were not filled');
+  const slugs = [edition.cover.slug, edition.archive.slug, ...edition.top.map(({ article }) => article.slug)];
+  assert(new Set(slugs).size === slugs.length, 'The cover, top slots or archive repeat a pick');
+  assert(edition.cards.every(({ article }) => !slugs.includes(article.slug)), 'A green card repeats a promoted pick');
+}
+const topOnPage = [...home.matchAll(/data-front-pick="(recent|editors)"/g)];
+assert(topOnPage.length === 2 && topOnPage[1].index < home.indexOf('Software Finds <'), 'Both desk slots must render above Software Finds');
+console.log('Top desk: selected releases age out, with rotating fallbacks and no duplicate picks.');
+
 const pressFixture = pressCounter(new Date('2026-12-17T06:17:00Z'), [
   { slug: 'older', publishedDate: '12 October 2026' },
   { slug: 'newer', publishedDate: '16 December 2026' },
