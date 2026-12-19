@@ -2,13 +2,41 @@ import { articles } from './articles-all';
 import { reviews } from './reviews';
 
 // These are editorial selections from published articles, not new publications.
-// Keep illustrated covers separate from the green plates and the fixed profile.
+// Keep illustrated covers separate from the green plates.
 const coverSlugs = [
   'five-machines-one-tune',
   'the-machine-that-watches-the-sea',
   'folding-a-line-into-a-world',
   'when-the-first-letter-changes',
 ];
+
+// Editorial choices, not a firehose. Add a slug with its release only when it
+// earns a top slot. On the same publication date, the order below breaks ties.
+const freshPicks = [
+  'the-right-to-use-the-thing-you-just-bought',
+  'when-ceefax-spoke-welsh',
+  'syntax-for-another-species',
+];
+
+export function recentFrontPagePicks<T extends { slug: string; publishedDate: string }>(
+  now: Date,
+  catalogue: readonly T[],
+  chosenSlugs: readonly string[],
+  excluded: readonly string[],
+) {
+  const today = Math.floor(now.getTime() / dayMs) * dayMs;
+  const bySlug = new Map(catalogue.map((article) => [article.slug, article]));
+  return [...new Set(chosenSlugs)]
+    .flatMap((slug) => {
+      const article = bySlug.get(slug);
+      if (!article || excluded.includes(slug)) return [];
+      const publishedOn = Date.parse(article.publishedDate + ' 00:00:00 GMT');
+      return publishedOn <= today && publishedOn > today - 7 * dayMs ? [{ article, publishedOn }] : [];
+    })
+    .sort((a, b) => b.publishedOn - a.publishedOn)
+    .slice(0, 2)
+    .map(({ article }) => article);
+}
 
 const plates = [
   ['the-smaller-square-that-wasnt', 'Memory architecture feature summary', 'Read the feature', ['4F² / 6F²', 'AREA IS NOT THE WHOLE CELL', 'CAPACITOR PITCH', 'COMPLEXITY / COST / YIELD']],
@@ -117,7 +145,17 @@ export function frontPageEdition(now = new Date()) {
   if (!cover.heroImage) throw new Error(`Missing artwork for cover: ${cover.slug}`);
   const archive = archiveForDay(day);
   const overlooked = overlookedForDay(day);
-  const availablePlates = plates.filter(([slug]) => slug !== archive.slug);
+  const excluded = [cover.slug, archive.slug];
+  const recent = recentFrontPagePicks(now, articles, freshPicks, excluded);
+  const standby = plates.filter(([slug]) => !excluded.includes(slug) && !recent.some((pick) => pick.slug === slug));
+  const top = [
+    ...recent.map((article) => ({ article, fresh: true })),
+    ...Array.from({ length: 2 - recent.length }, (_, i) => ({
+      article: published(standby[wrap(day * 2 + i, standby.length)][0]),
+      fresh: false,
+    })),
+  ];
+  const availablePlates = standby.filter(([slug]) => !top.some(({ article }) => article.slug === slug));
   const start = wrap(day * 3, availablePlates.length);
   const cards = Array.from({ length: count }, (_, i) => {
     const [slug, label, action, plate] = availablePlates[(start + i) % availablePlates.length];
@@ -127,5 +165,5 @@ export function frontPageEdition(now = new Date()) {
   const [slug, plate, checked, limit, action] = notebookNotes[wrap(day, notebookNotes.length)];
   const review = reviews.find((entry) => entry.slug === slug);
   if (!review?.evidenceStatus) throw new Error(`Missing published Field Notebook find or evidence label: ${slug}`);
-  return { cover, cards, findShelf, archive, overlooked, press: pressCounter(now), notebook: { review, plate, checked, limit, action } };
+  return { cover, top, cards, findShelf, archive, overlooked, press: pressCounter(now), notebook: { review, plate, checked, limit, action } };
 }

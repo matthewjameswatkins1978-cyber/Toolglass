@@ -14,6 +14,8 @@ Pick the checklist for the thing readers will get, not for its word count. Run *
 
 ## Article, feature or profile
 
+- [ ] Decide whether the piece earns a top front-page slot. If so, add its slug to `freshPicks` in `content/front-page-edition.ts` in the release PR. Only published picks from the past seven days are eligible; when there is no strong new contender, the rotating editorial picks carry the page.
+
 - [ ] Open with something a reader wants to follow. Make the middle do real work: what happened, how it worked, which choice mattered or what went wrong. End the story deliberately; don't just stop after the last fact.
 - [ ] Verify names, dates, quotations and technical claims against original sources where possible. Distinguish what we observed from what someone reported or what we inferred. Check byline and source links. In satire, separate the invention from the verified real-world material.
 - [ ] Read twice: once for the reader's journey and once for rhythm. Cut repetition without flattening the voice or stripping useful technical detail. Box-outs should reward a detour, not carry anything the story needs to make sense.
