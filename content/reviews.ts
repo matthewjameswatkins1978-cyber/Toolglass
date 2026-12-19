@@ -70,12 +70,7 @@ export const reviews: Review[] = [
     }
   ],
   "catch": "The pixel counts tell you what is transparent. The checkerboard warning is a guess, and the interface says so.",
-  "paragraphs": [
-    "We made two versions of the Toolglass T. Both looked at home on a checkerboard. In one file the squares were only behind the logo; in the other they were part of the image. Each was 128 × 128 pixels.",
-    "The checker counted 12,028 fully transparent pixels, 260 partly transparent pixels and 4,096 opaque pixels in the first file. In the second: 16,384 opaque pixels and not one transparent pixel. Both results matched an independent count of the files. It also flagged the flattened image as a possible baked-in checkerboard.",
-    "If you only need a quick look, drop the image onto a solid colour in an editor. If you want an exact answer without opening an editor, this does the job. We didn’t independently verify PNGPond’s claim that the image stays on the device.",
-    "PNGPond sent the tool in. No money changed hands."
-  ],
+  "paragraphs": [],
   "nextTest": "Try a larger logo with soft shadows and check whether the reported visible bounds include the faintest pixels.",
   "status": "TESTED",
   "evidenceStatus": "HANDS-ON / BROWSER TEST",
@@ -88,7 +83,25 @@ export const reviews: Review[] = [
     "width": 678,
     "height": 587,
     "kind": "TOOLGLASS / SCREENSHOT OF PNGPOND"
-  }
+  },
+  "intro": [
+    "We made two versions of the Toolglass T. Both looked at home on a checkerboard. In one file the squares were only behind the logo; in the other they were part of the image. Each was 128 × 128 pixels."
+  ],
+  "sections": [
+    {
+      "heading": "Two logos, two answers",
+      "paragraphs": [
+        "The checker counted 12,028 fully transparent pixels, 260 partly transparent pixels and 4,096 opaque pixels in the first file. In the second: 16,384 opaque pixels and not one transparent pixel. Both results matched an independent count of the files. It also flagged the flattened image as a possible baked-in checkerboard."
+      ]
+    },
+    {
+      "heading": "Worth a bookmark?",
+      "paragraphs": [
+        "If you only need a quick look, drop the image onto a solid colour in an editor. If you want an exact answer without opening an editor, this does the job."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We tested two 128 × 128 PNGs in desktop Chrome and checked the counts independently. We didn’t audit PNGPond’s claim that the images stay on the device."
 },
 {
   "slug": "kurvengefahr",
