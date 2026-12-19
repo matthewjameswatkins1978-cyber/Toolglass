@@ -14,7 +14,8 @@ Pick the checklist for the thing readers will get, not for its word count. Run *
 
 ## Article, feature or profile
 
-- [ ] Decide whether the piece earns a top front-page slot. If so, add its slug to `freshPicks` in `content/front-page-edition.ts` in the release PR. Only published picks from the past seven days are eligible; when there is no strong new contender, the rotating editorial picks carry the page.
+- [ ] Decide placement, not grade. In `content/front-page-edition.ts`, opt into A only if the article earns one of the three lead slots. Set `cover: true` only when the art works in the cover at desktop and phone widths. A normally expires after seven calendar days; when justified use a dated `through: 'YYYY-MM-DD'` extension and recheck it at the next release. New articles default to B and enter the main body; ordinary small items stay in their existing shelves (C). An article explicitly kept out of the lead and body can be marked C without changing its index or feed entry.
+- [ ] The Press windows and weekly calendar are chances to publish, not obligations to fill recurring formats. Put the strongest ready work first, preserve explicitly booked commitments, and leave the comic, archive, coloured boxes and smaller shelves where they are.
 
 - [ ] Open with something a reader wants to follow. Make the middle do real work: what happened, how it worked, which choice mattered or what went wrong. End the story deliberately; don't just stop after the last fact.
 - [ ] Verify names, dates, quotations and technical claims against original sources where possible. Distinguish what we observed from what someone reported or what we inferred. Check byline and source links. In satire, separate the invention from the verified real-world material.
