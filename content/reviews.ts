@@ -51,6 +51,54 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "bitpont-practice-server",
+  "name": "Bitpont Practice Server",
+  "category": "Developer tools / payment simulation",
+  "headline": "The payment went through. The reply didn’t.",
+  "summary": "A local practice server for the moment you can’t tell whether a payment failed or only its reply went missing.",
+  "what": "A Node.js sandbox that simulates transactions and their receipts locally.",
+  "replaces": "Guesswork about how a client handles an ambiguous response.",
+  "notReplaces": "Testing with a real payment provider or network.",
+  "audience": "Developers building anything with a Pay button and a Retry button.",
+  "platforms": "Node.js 24; tested on Linux with 24.24.0",
+  "licence": "Publicly downloadable practice server",
+  "version": "Public build checked 19 December 2026",
+  "sources": [
+    {
+      "label": "Bitpont’s local practice server documentation",
+      "url": "https://www.bitpont.com/developers/quickstart/#test-locally-with-the-rest-and-mcp-sandbox"
+    }
+  ],
+  "catch": "It returns an explicit error. It doesn’t reproduce a connection that simply goes quiet.",
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "TESTED",
+  "evidenceStatus": "PREVIEW / LOCAL SIMULATION",
+  "reviewedDate": "19 December 2026",
+  "evidenceNote": "Viorel Ciprian Brisc of Bitpont sent us the sandbox. We ran it locally with simulated transactions.",
+  "leadScreenshot": {
+    "src": "/art/bitpont-practice-test.png",
+    "alt": "Toolglass test output for REST and MCP. Both lose the acknowledgement, recover the original finalised receipt and return the same transaction on retry.",
+    "caption": "Output from Toolglass’s local test, formatted for reading. Both interfaces recovered the original simulated receipt.",
+    "width": 650,
+    "height": 327,
+    "kind": "TOOLGLASS / LOCAL TEST OUTPUT"
+  },
+  "intro": [
+    "The server says it lost the reply. That doesn’t mean it lost the payment. If your first instinct is to press the button again, how do you know that’s not two payments?"
+  ],
+  "sections": [
+    {
+      "heading": "Look before you retry",
+      "paragraphs": [
+        "Bitpont’s practice server saved a simulated transaction, then reported that the acknowledgement had gone missing. We looked up the original request and found its receipt marked finalised. Resending that same submission returned the same transaction ID and left the receipt unchanged. That held in three runs each over REST and MCP.",
+        "The trick is to keep hold of the original request ID. The sandbox gives you a chance to practise looking it up before the Retry button starts looking awfully tempting."
+      ]
+    }
+  ],
+  "evidenceBoundary": "Local Node.js sandbox only. The demo signalled the lost reply with an explicit error, not a silent timeout. No real wallet, money or live Bitpont service was tested."
+},
+{
   "slug": "pngpond-transparency-checker",
   "name": "PNGPond Transparency Checker",
   "category": "Image utilities / PNG",
