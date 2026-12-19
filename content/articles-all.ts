@@ -1,6 +1,7 @@
 import { syntaxArticle } from './syntax-for-another-species';
 import { ceefaxWelsh } from './when-ceefax-spoke-welsh';
 import { openAiSatire } from './technically-bollocks';
+import { toastSatire } from './toast-satire';
 import { oneLineDetour } from './one-line-detour';
 import { testEvidenceArticle } from './test-evidence-article';
 import { tarverCorrespondence } from './tarver-correspondence';
@@ -234,6 +235,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  toastSatire,
   syntaxArticle,
   ceefaxWelsh,
   openAiSatire,
