@@ -10,33 +10,41 @@ const coverSlugs = [
   'when-the-first-letter-changes',
 ];
 
-// Editorial choices, not a firehose. Add a slug with its release only when it
-// earns a top slot. On the same publication date, the order below breaks ties.
-const freshPicks = [
-  'the-book-didnt-move',
-  'the-right-to-use-the-thing-you-just-bought',
-  'when-ceefax-spoke-welsh',
-  'syntax-for-another-species',
-];
+// Internal placement, not public grades. Unlisted articles are B; small formats
+// already have their own shelves. A picks tie-break in the order written here.
+type Placement = { tier: 'A'; cover?: boolean; through?: string } | { tier: 'C' };
+const placement: Readonly<Record<string, Placement>> = {
+  'the-book-didnt-move': { tier: 'A', cover: true },
+  'the-right-to-use-the-thing-you-just-bought': { tier: 'A' },
+  'when-ceefax-spoke-welsh': { tier: 'A' },
+  'syntax-for-another-species': { tier: 'A' },
+};
 
-export function recentFrontPagePicks<T extends { slug: string; publishedDate: string }>(
+export function selectFrontPageArticles<T extends { slug: string; publishedDate: string; heroImage?: unknown }>(
   now: Date,
   catalogue: readonly T[],
-  chosenSlugs: readonly string[],
-  excluded: readonly string[],
+  choices: Readonly<Record<string, Placement>>,
+  archiveSlug: string,
 ) {
   const today = Math.floor(now.getTime() / dayMs) * dayMs;
-  const bySlug = new Map(catalogue.map((article) => [article.slug, article]));
-  return [...new Set(chosenSlugs)]
-    .flatMap((slug) => {
-      const article = bySlug.get(slug);
-      if (!article || excluded.includes(slug)) return [];
-      const publishedOn = Date.parse(article.publishedDate + ' 00:00:00 GMT');
-      return publishedOn <= today && publishedOn > today - 7 * dayMs ? [{ article, publishedOn }] : [];
-    })
-    .sort((a, b) => b.publishedOn - a.publishedOn)
-    .slice(0, 2)
-    .map(({ article }) => article);
+  const choiceOrder = new Map(Object.keys(choices).map((slug, i) => [slug, i]));
+  const byRecent = catalogue.filter(({ slug }) => slug !== archiveSlug)
+    .map((article) => ({
+      article, publishedOn: Date.parse(article.publishedDate + ' 00:00:00 GMT'),
+      choice: Object.hasOwn(choices, article.slug) ? choices[article.slug] : undefined,
+    }))
+    .filter(({ publishedOn }) => publishedOn <= today)
+    .sort((a, b) => b.publishedOn - a.publishedOn ||
+      (choiceOrder.get(a.article.slug) ?? Number.MAX_SAFE_INTEGER) - (choiceOrder.get(b.article.slug) ?? Number.MAX_SAFE_INTEGER));
+  const isFresh = (publishedOn: number) => publishedOn > today - 7 * dayMs;
+  const a = byRecent.filter(({ publishedOn, choice }) => choice?.tier === 'A' &&
+    (isFresh(publishedOn) || (choice.through && Date.parse(choice.through + 'T00:00:00Z') >= today)));
+  const b = byRecent.filter(({ publishedOn, choice }) => !choice && isFresh(publishedOn));
+  return {
+    cover: a.find(({ article, choice }) => choice?.tier === 'A' && choice.cover && article.heroImage)?.article,
+    leads: a.map(({ article }) => article),
+    body: b.map(({ article }) => article),
+  };
 }
 
 const plates = [
@@ -142,13 +150,20 @@ export function pressCounter(
 export function frontPageEdition(now = new Date()) {
   // The Pages build sets the edition. No timers, visitor tracking or browser shuffle.
   const day = Math.floor((now.getTime() - firstEdition) / dayMs);
-  const cover = published(coverSlugs[wrap(day, coverSlugs.length)]);
-  if (!cover.heroImage) throw new Error(`Missing artwork for cover: ${cover.slug}`);
   const archive = archiveForDay(day);
   const overlooked = overlookedForDay(day);
-  const excluded = [cover.slug, archive.slug];
-  const recent = recentFrontPagePicks(now, articles, freshPicks, excluded);
-  const standby = plates.filter(([slug]) => !excluded.includes(slug) && !recent.some((pick) => pick.slug === slug));
+  const selected = selectFrontPageArticles(now, articles, placement, archive.slug);
+  const cover = selected.cover ?? published(coverSlugs[wrap(day, coverSlugs.length)]);
+  if (!cover.heroImage) throw new Error(`Missing artwork for cover: ${cover.slug}`);
+  const excluded = new Set([cover.slug, archive.slug]);
+  const recent = selected.leads.filter(({ slug }) => !excluded.has(slug)).slice(0, 2);
+  recent.forEach(({ slug }) => excluded.add(slug));
+
+  // Put up to three recent B pieces first in the body; don't consume them as
+  // standby leads. Preserve the old plates and rotation for the rest.
+  const body = selected.body.filter(({ slug }) => !excluded.has(slug)).slice(0, 3);
+  const bodySlugs = new Set(body.map(({ slug }) => slug));
+  const standby = plates.filter(([slug]) => !excluded.has(slug) && !bodySlugs.has(slug) && placement[slug]?.tier !== 'C');
   const top = [
     ...recent.map((article) => ({ article, fresh: true })),
     ...Array.from({ length: 2 - recent.length }, (_, i) => ({
@@ -156,12 +171,19 @@ export function frontPageEdition(now = new Date()) {
       fresh: false,
     })),
   ];
-  const availablePlates = standby.filter(([slug]) => !top.some(({ article }) => article.slug === slug));
+  top.forEach(({ article }) => excluded.add(article.slug));
+  const availablePlates = plates.filter(([slug]) => !excluded.has(slug) && !bodySlugs.has(slug) && placement[slug]?.tier !== 'C');
   const start = wrap(day * 3, availablePlates.length);
-  const cards = Array.from({ length: count }, (_, i) => {
-    const [slug, label, action, plate] = availablePlates[(start + i) % availablePlates.length];
-    return { article: published(slug), label, action, plate };
-  });
+  const cards = [
+    ...body.map((article) => ({
+      article, label: 'Publication details', action: 'Read the piece',
+      plate: ['NEW ON TOOLGLASS', article.kicker, article.publishedDate, article.readingTime],
+    })),
+    ...Array.from({ length: Math.min(count - body.length, availablePlates.length) }, (_, i) => {
+      const [slug, label, action, plate] = availablePlates[(start + i) % availablePlates.length];
+      return { article: published(slug), label, action, plate };
+    }),
+  ];
   const findShelf = findShelves[wrap(day, findShelves.length)];
   const [slug, plate, checked, limit, action] = notebookNotes[wrap(day, notebookNotes.length)];
   const review = reviews.find((entry) => entry.slug === slug);

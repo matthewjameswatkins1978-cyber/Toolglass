@@ -90,29 +90,51 @@ assert(home.includes('scope.nielsleenheer.com') && home.includes('id="oddware"')
 assert(!home.includes('ADVERTISEMENT / EXAMPLE SPACE'), 'Unwanted sample ad is still present');
 console.log('Archive: all four selections held a full week, with no green-card duplicates; rendered homepage slots checked.');
 
-const { pressCounter, recentFrontPagePicks } = require('../content/front-page-edition.ts');
+const { pressCounter, selectFrontPageArticles } = require('../content/front-page-edition.ts');
 const freshDay = new Date('2026-12-19T12:00:00Z');
 const sample = [
-  { slug: 'cover', publishedDate: '19 December 2026' },
-  { slug: 'unselected', publishedDate: '19 December 2026' },
-  { slug: 'tomorrow', publishedDate: '20 December 2026' },
+  { slug: 'archive', publishedDate: '19 December 2026', heroImage: {} },
+  { slug: 'no-cover-art', publishedDate: '19 December 2026' },
+  { slug: 'cover', publishedDate: '19 December 2026', heroImage: {} },
+  { slug: 'tomorrow', publishedDate: '20 December 2026', heroImage: {} },
   { slug: 'expired', publishedDate: '12 December 2026' },
-  { slug: 'second', publishedDate: '13 December 2026' },
-  { slug: 'first', publishedDate: '18 December 2026' },
+  { slug: 'extended', publishedDate: '10 December 2026' },
+  { slug: 'body-old', publishedDate: '15 December 2026' },
+  { slug: 'body-new', publishedDate: '18 December 2026' },
+  { slug: 'small', publishedDate: '19 December 2026' },
 ];
-assert(recentFrontPagePicks(freshDay, sample, [
-  'cover', 'missing', 'tomorrow', 'expired', 'second', 'first', 'first',
-], ['cover']).map(({ slug }) => slug).join(',') === 'first,second', 'Recent picks admitted unselected, future, expired, or duplicate items');
+const choices = {
+  archive: { tier: 'A', cover: true },
+  'no-cover-art': { tier: 'A', cover: true },
+  cover: { tier: 'A', cover: true },
+  tomorrow: { tier: 'A', cover: true },
+  expired: { tier: 'A' },
+  extended: { tier: 'A', through: '2026-12-19' },
+  small: { tier: 'C' },
+  missing: { tier: 'A' },
+};
+const selected = selectFrontPageArticles(freshDay, sample, choices, 'archive');
+assert(selected.cover?.slug === 'cover', 'Cover requires art and cannot be future or duplicate the Archive');
+assert(selected.leads.map(({ slug }) => slug).join(',') === 'no-cover-art,cover,extended',
+  'A picks must respect publication date, editorial order, and dated extensions');
+assert(selected.body.map(({ slug }) => slug).join(',') === 'body-new,body-old',
+  'New default B articles should lead the body; C stays out');
+assert(!selectFrontPageArticles(new Date('2026-12-20T12:00:00Z'), sample, choices, 'archive')
+  .leads.some(({ slug }) => slug === 'extended'), 'A extension did not expire');
+const paperbackEdition = frontPageEdition(freshDay);
+assert(paperbackEdition.cover.slug === 'the-book-didnt-move', 'New hand-picked feature did not get the cover');
+assert(paperbackEdition.cards[0]?.label === 'Publication details', 'Recent B story did not reach the main body');
 for (let day = 0; day < 30; day++) {
   const edition = frontPageEdition(new Date(Date.UTC(2026, 11, 15 + day)));
   assert(edition.top.length === 2, 'The top desk slots were not filled');
   const slugs = [edition.cover.slug, edition.archive.slug, ...edition.top.map(({ article }) => article.slug)];
   assert(new Set(slugs).size === slugs.length, 'The cover, top slots or archive repeat a pick');
   assert(edition.cards.every(({ article }) => !slugs.includes(article.slug)), 'A green card repeats a promoted pick');
+  assert(new Set(edition.cards.map(({ article }) => article.slug)).size === edition.cards.length, 'Main editorial body contains a duplicate');
 }
 const topOnPage = [...home.matchAll(/data-front-pick="(recent|editors)"/g)];
 assert(topOnPage.length === 2 && topOnPage[1].index < home.indexOf('Software Finds <'), 'Both desk slots must render above Software Finds');
-console.log('Top desk: selected releases age out, with rotating fallbacks and no duplicate picks.');
+console.log('Front-page desk: editorial cover, dated extensions, recent body and rotating fallbacks checked.');
 
 const pressFixture = pressCounter(new Date('2026-12-17T06:17:00Z'), [
   { slug: 'older', publishedDate: '12 October 2026' },
