@@ -13,6 +13,7 @@ const coverSlugs = [
 // Editorial choices, not a firehose. Add a slug with its release only when it
 // earns a top slot. On the same publication date, the order below breaks ties.
 const freshPicks = [
+  'the-book-didnt-move',
   'the-right-to-use-the-thing-you-just-bought',
   'when-ceefax-spoke-welsh',
   'syntax-for-another-species',
