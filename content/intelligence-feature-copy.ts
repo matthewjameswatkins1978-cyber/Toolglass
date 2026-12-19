@@ -11,11 +11,9 @@ export const copy = {
     "thesis": "",
     "intro": [
       "There is something wonderfully absurd about watching an artificial intelligence capable of explaining quantum mechanics repeatedly fail to open a file.",
-      "It is tempting to conclude that the machine is not quite as clever as advertised. Depending on one's allegiance in the increasingly theological world of AI model preferences, one might blame the manufacturer, the reasoning budget or the unfortunate position of Mercury.",
-      "But we might be looking at the wrong part of the machine.",
-      "An AI agent is an arrangement of intelligence, software, instructions, memory, instruments and feedback. Some of those components are intelligent. Some are reassuringly stupid. Some need to remain stupid because their job is to prevent the intelligent components from doing something spectacularly daft.",
-      "A recent conversation about an Astra-led team struggling to work with Claude-powered agents raised an interesting question. Were the models incompatible? Or were we looking at several very clever pieces of machinery connected in a rather unfortunate fashion?",
-      "We cannot diagnose that particular incident without its configuration and execution traces. But it is a splendid excuse to dissect the contemporary artificial agent."
+      "Two coding agents can make an equally good mess of something less grand. In this invented example, a lead hands a worker a database repair. The worker says it’s done. Local tests pass. The integration fails.",
+      "Was the worker careless? Did it have the right schema? Could it run the integration test, and did anyone say it had to? Those are different questions, though they look much the same from a chat window with ‘done’ at the bottom.",
+      "A conversation about a mixed-model team prompted this example. We didn’t see the logs and can’t diagnose that incident. This invented repair lets us follow the evidence we’d want to see."
     ],
     "heroImage": {
       "src": "/art/intelligence/01-anatomy.svg",
@@ -59,44 +57,11 @@ export const copy = {
   },
   "sections": [
     {
-      "heading": "Before the machines could talk",
-      "blocks": [
-        {
-          "kind": "prose",
-          "text": "In the 1970s, researchers building a speech-understanding system called Hearsay-II faced a problem familiar to today's AI developers: how do independent specialists cooperate when none possesses the complete answer?"
-        },
-        {
-          "kind": "prose",
-          "text": "Their solution was the blackboard. Different programs contributed tentative interpretations to a shared working space. Other programs could use or refine them; a control mechanism selected promising contributions. Spoken language was gradually assembled from imperfect evidence. [1]"
-        },
-        {
-          "kind": "prose",
-          "text": "No large language model. No chatbot. Nobody was being asked to subscribe to an intelligent workforce platform."
-        },
-        {
-          "kind": "prose",
-          "text": "By 1987, the Soar cognitive architecture was exploring general problem-solving and learning through an organised collection of mechanisms. [2] The modern language model is a remarkable new component in a much older intellectual project: making intelligence operational."
-        },
-        {
-          "kind": "sidebar",
-          "text": "history"
-        },
-        {
-          "kind": "prose",
-          "text": "What changed with LLMs was the breadth of problems that a single reasoning engine could tackle. In 2022, ReAct demonstrated the value of interleaving language-model reasoning with actions and observations from an environment. [3] The machine could consult something beyond its initial prompt and revise its approach accordingly."
-        },
-        {
-          "kind": "prose",
-          "text": "An answer is a piece of language. A task is a sequence of decisions, actions, observations and corrections. The latter requires rather more machinery."
-        }
-      ]
-    },
-    {
       "heading": "The mind and its instruments",
       "blocks": [
         {
           "kind": "prose",
-          "text": "There is no universally agreed anatomy of an LLM agent. For diagnosing the things that go wrong, we suggest five concerns and an external condition: intelligence, execution, continuity, coordination, governance and environment."
+          "text": "Start with the test the worker didn’t run. Did it ask for the wrong command, or have no way to call the right one? The first points to the model’s decision. The second sends us looking for the harness: the software that receives an action from the model and makes it happen, or refuses it."
         },
         {
           "kind": "sidebar",
@@ -109,6 +74,10 @@ export const copy = {
         {
           "kind": "prose",
           "text": "The harness supplies the machinery of agency. It constructs the input, exposes tools, validates and routes proposed actions, reports results and decides when another inference is required. Permissions, retries, timeouts and context management may all live here. The model can request that a file be opened; the harness ordinarily arranges for the request to be executed."
+        },
+        {
+          "kind": "prose",
+          "text": "In 2022, ReAct showed why it helps to alternate reasoning with action and observation. [3] A test failure gives the agent something it can change its mind about. An integration command it can’t run gives it nothing."
         },
         {
           "kind": "prose",
@@ -133,7 +102,7 @@ export const copy = {
         },
         {
           "kind": "prose",
-          "text": "Imagine employing a brilliant engineer who arrives every morning having forgotten the previous day's work. You could respond by employing an even more brilliant engineer. Or you could give them a notebook."
+          "text": "Go back a step. The lead sent an old schema. The worker could remember every instruction and still be working on the wrong database. The handoff needs to say where the schema came from, when it was checked and whether the next agent ought to look again."
         },
         {
           "kind": "prose",
@@ -174,15 +143,15 @@ export const copy = {
         },
         {
           "kind": "prose",
-          "text": "Two intelligent agents do not automatically form an intelligent team. Anyone who has attended a sufficiently long committee meeting will find this entirely unsurprising."
+          "text": "Now read the handoff. Did ‘done’ mean the patch existed, that local tests passed, or that the lead could integrate it? In our example the two agents read the same word and stop at different places."
         },
         {
           "kind": "prose",
-          "text": "The problem becomes particularly interesting when we mix models and harnesses. One agent might announce that an implementation is complete when the code exists. Another might expect passing tests. A third might consider the work incomplete until it has been committed and independently verified."
+          "text": "Hearsay-II used a blackboard to let independent speech-recognition programs leave tentative readings for others to build on. Some process still had to decide which contribution to use. [1] Soar likewise put problem-solving in an architecture of cooperating mechanisms. [2]"
         },
         {
-          "kind": "prose",
-          "text": "They agree perfectly in English and disagree entirely in operational terms."
+          "kind": "sidebar",
+          "text": "history"
         },
         {
           "kind": "prose",
@@ -209,6 +178,10 @@ export const copy = {
     {
       "heading": "In praise of the stupid bits",
       "blocks": [
+        {
+          "kind": "prose",
+          "text": "The worker’s local tests really passed. The authority to write a patch and the authority to declare it ready are separate things. If integration is out of reach, the handoff should say who checks it and what evidence they need."
+        },
         {
           "kind": "prose",
           "text": "Let the model discover an approach. Let a test establish whether a specified behaviour works. Let the model propose a change. Let the permission system establish whether the action is allowed."
@@ -244,23 +217,11 @@ export const copy = {
       ]
     },
     {
-      "heading": "The case of the uncooperative agents",
+      "heading": "What the trace would have to show",
       "blocks": [
         {
           "kind": "prose",
-          "text": "Suppose an Astra lead assigns a Claude worker a database repair. The worker returns a confident completion message. The integration fails."
-        },
-        {
-          "kind": "prose",
-          "text": "Rather than declaring a model incompatible, imagine examining the trace. The lead supplied an old schema. The worker's harness never exposed the integration-test command. Its local tests passed, and its definition of completion did not include checking the real integration."
-        },
-        {
-          "kind": "prose",
-          "text": "We have just discovered three separate failures: continuity, execution and governance. The choice of model might matter, but replacing it without fixing those problems would be a remarkably expensive way of keeping them."
-        },
-        {
-          "kind": "prose",
-          "text": "This is an invented example, not an account of the actual Astra conversation. In a real investigation we might discover the opposite: every relevant tool was exposed, every instruction was clear and the model simply ignored the evidence. The distinction is the point."
+          "text": "In our invented trace, the lead sent the old schema, the harness did not expose the integration command, and nobody made integration part of the finish line. A stronger model might spot the stale schema; it still can’t run a command it doesn’t have. A real trace might show that all three were in order and the model ignored the evidence. The next experiment depends on which story the trace tells."
         },
         {
           "kind": "sidebar",
@@ -281,23 +242,11 @@ export const copy = {
       "blocks": [
         {
           "kind": "prose",
-          "text": "Training a frontier model is beyond the reach of most independent developers. Designing a more effective tool interface is not. Neither is inventing a memory system, a useful communication protocol or a little program that knows exactly when to reject an invalid result."
+          "text": "A small workshop can give the worker a way to check its schema, expose one well-defined test, or require the result before the lead accepts the patch. Each change can tell us something about where the trouble was."
         },
         {
           "kind": "prose",
-          "text": "We need not reproduce the intelligence industry in miniature to contribute to it. We can arrange existing intelligence in novel and productive ways."
-        },
-        {
-          "kind": "prose",
-          "text": "The next remarkable improvement in an artificial agent might arrive in the form of a database, a compiler, a notebook or a message queue. It might be a tiny model given a much better job to do. It might be a large model freed from a collection of scaffolding that it no longer needs."
-        },
-        {
-          "kind": "prose",
-          "text": "The plumbing is interesting."
-        },
-        {
-          "kind": "prose",
-          "text": "Perhaps the most beautiful machines of the coming years will not necessarily contain the greatest intelligence. They will be the ones in which intelligence has been most intelligently arranged."
+          "text": "On this repair I’d ask for the integration result before I asked for a better brain."
         }
       ]
     }

@@ -33,14 +33,14 @@ export const cysillArticle: Article = {
     {
       "heading": "The cost of finding the right word",
       "paragraphs": [
-        "For the grammar checker, that was a head start. Many Welsh mutations are prompted by a word or two immediately before them, so a small set of rules could catch a fair number of mistakes without making the computer analyse the whole sentence. Some cases did need more grammar than these rules could handle. And the smaller dictionary exacted a price elsewhere: a spelling suggestion might have to go through the same detective work just to find out it wasn’t a word at all."
+        "Take ei goes hi, a deliberate mistake. Goes is a real form of coes: it’s the one we met in ei goes ef, ‘his leg’. With hi, ‘her leg’ takes choes. A flat word list could wave goes through. CySill’s spelling machinery could hand the grammar checker more than a yes: it knew which change had produced the form. Many mutations can be checked against the words nearby, though some take more grammar than that. The smaller dictionary cost time elsewhere: even a bad spelling suggestion might have to be taken apart before CySill knew it wasn’t a word."
       ]
     },
     {
       "heading": "From Bangor to Office",
       "paragraphs": [
         "In May 2000 the Welsh Language Board recorded an announcement that the next Microsoft Office would include Welsh spelling based on CySill. Hicks identifies Office XP as the first release to get that spellchecking. The fuller grammar checker was a separate tool. A spelling checker made in Bangor had changed what a mass-market word processor could recognise.",
-        "The part I keep coming back to is the space saving. Had Bangor kept the half-million entries, it could have looked up choes and carried on. By making the computer work out how the word got there, the team gave it something better to do with the answer.\n"
+        "Bangor set out to save space in a dictionary. In doing so, the team gave the computer a way to tell what had happened to the word before it got there. It wasn’t enough to know that goes was Welsh. It had to know whose leg it was."
       ]
     }
   ],

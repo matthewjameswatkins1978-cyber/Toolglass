@@ -14,6 +14,7 @@ require.extensions['.ts'] = (module, filename) => {
 };
 const { reviews } = require('../content/reviews.ts');
 const { articles } = require('../content/articles-all.ts');
+const { frontPageEdition } = require('../content/front-page-edition.ts');
 const root = path.resolve('dist/pages');
 const seen = new Set();
 function assert(ok, message) {
@@ -47,3 +48,104 @@ for (const item of discovery) {
   }
 }
 console.log('Editorial preflight: ' + seen.size + ' unique article/review routes; discovery metadata checked for ' + discovery.length + ' records.');
+
+const notebookCycle = new Set();
+let previousNotebook;
+for (let offset = 0; offset < 60; offset++) {
+  const date = new Date(Date.UTC(2026, 11, 9 + offset, 6, 17));
+  const { notebook, findShelf } = frontPageEdition(date);
+  const slug = notebook.review.slug;
+  assert(slug !== previousNotebook, 'Field Notebook repeated on consecutive days: ' + slug);
+  assert(!findShelf.some(([find]) => find === slug), 'Field Notebook duplicated the Software Finds shelf: ' + slug);
+  assert(fs.existsSync(path.join(root, 'reviews', slug, 'index.html')), 'Missing exported notebook review: ' + slug);
+  assert(notebook.review.evidenceStatus && notebook.checked && notebook.limit, 'Missing notebook evidence: ' + slug);
+  notebookCycle.add(slug);
+  previousNotebook = slug;
+}
+assert(notebookCycle.size === 6 && notebookCycle.has('termai'), 'Field Notebook did not retain all six finds');
+const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const block = home.match(/<section[^>]+aria-labelledby="field-notebook-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert(block && notebookCycle.has(block.match(/href="[^"]*\/reviews\/([^/"?]+)\/?"/)?.[1]), 'Missing rendered Field Notebook card/link');
+console.log('Field Notebook: 60 daily editions checked; all six finds present with no adjacent repeats or shelf duplicates.');
+
+const weeklyArchive = [];
+for (let week = -1; week < 8; week++) {
+  const first = new Date(Date.UTC(2026, 11, 11 + week * 7, 6, 17));
+  const { archive } = frontPageEdition(first);
+  assert(archive.slug !== weeklyArchive.at(-1), 'Archive repeated from one week to the next: ' + archive.slug);
+  assert(seen.has(archive.kind + '/' + archive.slug), 'Missing published archive feature: ' + archive.slug);
+  weeklyArchive.push(archive.slug);
+  for (let day = 0; day < 7; day++) {
+    const edition = frontPageEdition(new Date(first.getTime() + 86_400_000 * day));
+    assert(edition.archive.slug === archive.slug, 'Archive moved before next week');
+    assert(edition.cards.every(({ article }) => article.slug !== archive.slug), 'Archive repeated in the green cards: ' + archive.slug);
+  }
+}
+assert(new Set(weeklyArchive).size === 4 && weeklyArchive.includes('spaghetti'), 'Archive did not retain all four selections');
+const archiveStart = home.indexOf('id="from-the-archive"');
+assert(home.indexOf('id="everybody-loves-resolve"') >= 0 && home.indexOf('id="everybody-loves-resolve"') < archiveStart, 'The comic no longer leads into the Archive');
+const radar = home.match(/<section[^>]*aria-labelledby="radar-pulse-heading"[^>]*>[\s\S]*?<\/section>/)?.[0];
+assert(radar?.includes('/reviews/atlas/') && radar.includes('/radar/'), 'Radar is missing its index or archive link');
+assert(home.includes('scope.nielsleenheer.com') && home.includes('id="oddware"'), 'Missing published Oddware feature');
+assert(!home.includes('ADVERTISEMENT / EXAMPLE SPACE'), 'Unwanted sample ad is still present');
+console.log('Archive: all four selections held a full week, with no green-card duplicates; rendered homepage slots checked.');
+
+const { pressCounter, recentFrontPagePicks } = require('../content/front-page-edition.ts');
+const freshDay = new Date('2026-12-19T12:00:00Z');
+const sample = [
+  { slug: 'cover', publishedDate: '19 December 2026' },
+  { slug: 'unselected', publishedDate: '19 December 2026' },
+  { slug: 'tomorrow', publishedDate: '20 December 2026' },
+  { slug: 'expired', publishedDate: '12 December 2026' },
+  { slug: 'second', publishedDate: '13 December 2026' },
+  { slug: 'first', publishedDate: '18 December 2026' },
+];
+assert(recentFrontPagePicks(freshDay, sample, [
+  'cover', 'missing', 'tomorrow', 'expired', 'second', 'first', 'first',
+], ['cover']).map(({ slug }) => slug).join(',') === 'first,second', 'Recent picks admitted unselected, future, expired, or duplicate items');
+for (let day = 0; day < 30; day++) {
+  const edition = frontPageEdition(new Date(Date.UTC(2026, 11, 15 + day)));
+  assert(edition.top.length === 2, 'The top desk slots were not filled');
+  const slugs = [edition.cover.slug, edition.archive.slug, ...edition.top.map(({ article }) => article.slug)];
+  assert(new Set(slugs).size === slugs.length, 'The cover, top slots or archive repeat a pick');
+  assert(edition.cards.every(({ article }) => !slugs.includes(article.slug)), 'A green card repeats a promoted pick');
+}
+const topOnPage = [...home.matchAll(/data-front-pick="(recent|editors)"/g)];
+assert(topOnPage.length === 2 && topOnPage[1].index < home.indexOf('Software Finds <'), 'Both desk slots must render above Software Finds');
+console.log('Top desk: selected releases age out, with rotating fallbacks and no duplicate picks.');
+
+const pressFixture = pressCounter(new Date('2026-12-17T06:17:00Z'), [
+  { slug: 'older', publishedDate: '12 October 2026' },
+  { slug: 'newer', publishedDate: '16 December 2026' },
+], [{ status: 'TESTED' }, { status: 'SCOUTED' }, { status: 'INSPECTED' }]);
+assert(pressFixture.articleCount === 2 && pressFixture.findCount === 3 && pressFixture.handsOn === 1, 'Press Counter included the wrong hands-on finds');
+assert(pressFixture.latest.slug === 'newer' && pressFixture.placedLabel === '17 Dec', 'Press Counter confused the latest article and page date');
+const emptyPress = pressCounter(new Date('2026-12-17T06:17:00Z'), [], []);
+assert(emptyPress.handsOnPercent === 0 && emptyPress.latest === null, 'Empty Press Counter did not handle missing data');
+assert(home.match(/id="press-article-count"[^>]*>\s*<strong>([0-9]+)<\/strong>/)?.[1] === String(articles.length), 'Rendered Press Counter article total is stale');
+const renderedFinds = home.match(/id="press-find-count"[^>]*>\s*<strong>([0-9]+)<\/strong>\s+of\s+<strong>([0-9]+)<\/strong>/);
+assert(renderedFinds?.[1] === String(reviews.filter(({ status }) => status === 'TESTED').length) && renderedFinds[2] === String(reviews.length), 'Rendered Press Counter find totals are stale');
+console.log('Press Counter: build totals agree with both catalogues; date and evidence boundaries checked.');
+
+const overlookedSeen = new Set();
+let previousOverlooked;
+for (let week = 0; week < 10; week++) {
+  const friday = new Date(Date.UTC(2026, 11, 18 + week * 7, 6, 17));
+  const { overlooked } = frontPageEdition(friday);
+  assert(overlooked.slug !== previousOverlooked, 'The Overlooked repeated a weekly pick');
+  assert(seen.has('reviews/' + overlooked.slug), 'Missing exported Overlooked review: ' + overlooked.slug);
+  assert(overlooked.href === '/reviews/' + overlooked.slug + '/', 'Wrong Overlooked review URL');
+  overlookedSeen.add(overlooked.slug);
+  previousOverlooked = overlooked.slug;
+  for (let day = 0; day < 7; day++) {
+    const edition = frontPageEdition(new Date(friday.getTime() + day * 86_400_000));
+    const shelf = [edition.notebook.review.slug, ...edition.findShelf.map(([slug]) => slug)];
+    assert(edition.overlooked.slug === overlooked.slug, 'The Overlooked changed before Friday');
+    assert(!shelf.includes(overlooked.slug) && edition.archive.slug !== overlooked.slug, 'Duplicate Overlooked front-page pick');
+  }
+}
+assert(overlookedSeen.size === 5, 'The Overlooked did not rotate through all five picks');
+const overlookedBlock = home.match(/id="overlooked"[\s\S]*?<\/div>/)?.[0];
+const overlookedHref = overlookedBlock?.match(/href="[^"]*\/reviews\/([^/"]+)\/?"/)?.[1];
+assert(overlookedHref && overlookedSeen.has(overlookedHref), 'Missing rendered Overlooked link');
+console.log('The Overlooked: checked ten weekly editions, five distinct picks and the exported link.');

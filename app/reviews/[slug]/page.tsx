@@ -7,8 +7,8 @@ import { publicSiteUrl } from '@/lib/site';
 import { heartsOrigin } from '@/lib/hearts';
 import ArticleShare from '@/components/ArticleShare';
 
-function ReviewScreenshot({ shot }: { shot: NonNullable<Review['sideScreenshot']> }) {
-  return <div className="review-screenshot"><EditorialArt {...shot} kind="TOOLGLASS / SCREENSHOT" /></div>;
+function ReviewScreenshot({ shot, lead = false }: { shot: NonNullable<Review['sideScreenshot']>; lead?: boolean }) {
+  return <div className={lead ? "review-screenshot review-screenshot--lead" : "review-screenshot"}><EditorialArt {...shot} kind={shot.kind ?? "TOOLGLASS / SCREENSHOT"} /></div>;
 }
 
 function ReviewVisual({ kind }: { kind: 'spaghetti' | 'atlas' | 'termai' }) {
@@ -165,6 +165,7 @@ export default async function ReviewPage({
       <div className="article-grid">
         <article className="prose">
           {r.art && <EditorialArt {...r.art} />}
+          {r.leadScreenshot && <ReviewScreenshot shot={r.leadScreenshot} lead />}
           {r.visual && <ReviewVisual kind={r.visual} />}
           {r.sections ? (
             <>
@@ -218,6 +219,20 @@ export default async function ReviewPage({
               <p>{r.nextTest}</p>
             </>
           )}
+          {r.prints?.length ? (
+            <section className="review-prints" aria-labelledby="review-prints-title">
+              <h2 id="review-prints-title">Three prints from the plotting desk</h2>
+              <p>Original Toolglass artwork, made as digital plots. Open an SVG to see the penwork at full size.</p>
+              <div className="review-prints-grid">
+                {r.prints.map(({ title, src, alt, caption, width, height }) => (
+                  <div key={src}>
+                    <EditorialArt src={src} alt={alt} caption={caption} width={width} height={height} kind={title} />
+                    <a className="small" href={sitePath(src)}>Open {title} (SVG) ↗</a>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <h2>Sources & evidence</h2>
           <ul>
             {sources.map(({ label, url }) => (

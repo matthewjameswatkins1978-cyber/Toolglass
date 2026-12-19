@@ -487,76 +487,45 @@ footer {
   margin-top: 16px;
   text-transform: uppercase;
 }
-.oddware-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  border-top: 1px solid var(--ink);
-  gap: 0;
-}
 .oddware {
-  padding: 34px 60px 45px 0;
-  min-height: 365px;
-  position: relative;
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(140px, 1fr);
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--ink);
+  padding: 34px 0 45px;
 }
 .oddware-mark {
-  position: absolute;
-  right: 24px;
-  top: 35px;
-  display: flex;
-  flex-direction: column;
+  justify-self: center;
+  display: grid;
+  font: clamp(70px, 11vw, 142px)/0.75 var(--serif);
   color: var(--blue);
-  font: 76px/0.65 var(--serif);
-  transform: rotate(12deg);
+  transform: rotate(-9deg);
 }
-.oddware-mark span:last-child {
-  margin-left: 31px;
-  color: var(--ink);
-}
+.oddware-mark span:last-child { margin: -0.12em 0 0 0.43em; }
 .oddware h2 {
   font: 51px/1 var(--serif);
   letter-spacing: -0.04em;
-  max-width: 580px;
   margin: 28px 0 20px;
 }
-.oddware p:not(.eyebrow) {
-  max-width: 500px;
-}
-.house-ad {
-  margin: 0;
-  border-left: 1px solid var(--ink);
-  padding: 34px 0 38px 34px;
-  min-height: 365px;
+.oddware p:not(.eyebrow) { max-width: 62ch; }
+.oddware .oddware-note { margin-top: 14px; font-size: 14px; }
+.oddware-note a { text-decoration: underline; }
+.under .index-row small { display: block; margin-top: 3px; font-weight: 400; font-size: 0.83rem; }
+.under .index-row > span:last-child { white-space: nowrap; }
+.radar-archive {
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #ebe9e1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 15px 0 23px;
 }
-.ad-label,
-.ad-kicker,
-.ad-foot {
-  font: 11px var(--mono);
-  letter-spacing: 0.06em;
-}
-.ad-label {
-  color: #666b62;
-}
-.ad-kicker {
-  margin-top: 38px;
-}
-.house-ad h3 {
-  font: 40px/1.04 var(--serif);
-  letter-spacing: -0.03em;
-  max-width: 380px;
-  margin: 13px 0 14px;
-}
-.house-ad p:not(.ad-label) {
-  max-width: 390px;
-}
-.ad-foot {
-  color: #666b62;
-  margin-top: 28px;
-}
+.radar-archive a { color: var(--blue); }
+.radar-archive span { font: 12px var(--mono); }
+.archive-lead .lead-art { min-width: 0; min-height: 300px; gap: 22px; }
+.archive-lead .diagram-title { font-size: clamp(44px, 6.2vw, 90px); overflow-wrap: anywhere; }
 .lab {
   background: #191d1b;
   color: var(--paper);
@@ -1212,23 +1181,9 @@ footer > a:not(.footer-brand) {
   .notebook-feature h2 {
     font-size: 46px;
   }
-  .oddware-grid {
-    grid-template-columns: 1fr;
-  }
-  .oddware {
-    padding: 30px 0 38px;
-    min-height: 0;
-  }
-  .oddware h2 {
-    font-size: 45px;
-    max-width: 330px;
-  }
-  .house-ad {
-    border-left: 0;
-    border-top: 1px solid var(--ink);
-    padding: 30px 0 35px;
-    min-height: 320px;
-  }
+  .oddware { padding: 30px 0 38px; grid-template-columns: minmax(0, 1fr); }
+  .oddware h2 { font-size: 45px; }
+  .oddware-mark { display: none; }
   .under {
     border-left: 0;
     border-top: 1px solid var(--line);
@@ -2205,6 +2160,7 @@ footer > a:not(.footer-brand) {
   justify-content: space-between;
 }
 .three-best h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.three-best .three-best-strapline { margin: .15rem 0 0; font-size: .88rem; }
 .three-best ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2240,6 +2196,7 @@ footer > a:not(.footer-brand) {
 .review-screenshot .editorial-art { margin-bottom: 22px; }
 .review-screenshot .editorial-art img { aspect-ratio: auto; object-fit: contain; }
 .prose .review-screenshot { max-width: 20rem; }
+.prose .review-screenshot--lead { max-width: none; }
 
 .correspondence-question { border-left: 2px solid currentColor; padding-left: 1rem; }
 .correspondence-note { margin-block: 1.4rem; border: 1px solid currentColor; padding: .8rem 1rem; font-size: .92em; }
@@ -2393,4 +2350,132 @@ footer > a:not(.footer-brand) {
   font-size: .73rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* The archive story changes weekly. Its cobalt companion counts the magazine as a whole. */
+.archive-lead .press-counter { justify-content: start; gap: 14px; }
+.archive-lead .press-counter h2 {
+  font: clamp(42px, 5.6vw, 76px)/0.98 'Space Grotesk', Arial, sans-serif;
+  letter-spacing: -0.06em;
+  margin: 0 0 3px;
+}
+.press-counter .diagram-core { margin: 0; }
+.press-counter .index-receipt { margin: 4px 0 0; }
+.press-counter .index-receipt dt { margin-bottom: 3px; }
+.press-counter a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.press-counter a:hover { color: inherit; }
+.press-counter__finds { grid-column: 1 / -1; }
+.press-counter__tape { margin-top: 7px; border: 1px solid var(--paper); height: 10px; }
+.press-counter__tape span {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(to right, var(--paper) 0 4px, var(--blue) 4px 5px);
+}
+
+.review-prints-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.review-prints-grid .editorial-art { margin-bottom:8px; }
+.review-prints-grid .editorial-art img { aspect-ratio:auto; object-fit:contain; }
+@media (max-width:650px) { .review-prints-grid { grid-template-columns:1fr; gap:24px; } }
+
+.toast-patent-plate .editorial-art img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.toast-documentary {
+  margin-block-start: 3rem;
+  border-block-start: 2px solid var(--ink);
+  padding-block-start: 1.4rem;
+}
+
+.toast-documentary figure {
+  border-inline-start: 2px solid var(--ink);
+  padding-inline-start: .75rem;
+}
+
+.toast-release ul {
+  padding-inline-start: 1.1em;
+  margin-block: .55rem 0;
+}
+
+.prose .toast-release h2 {
+  font-size: 1.05rem;
+  margin-block: .35rem;
+}
+
+.satire-series-note {
+  border-block-start: 1px dotted var(--ink);
+  padding-block-start: 1rem;
+}
+
+/* A small editorial box, not a second cover. */
+.ctrl-alt-despise {
+  background: #eeeee5;
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--blue);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+  gap: clamp(1.15rem, 4vw, 3.3rem);
+  margin: clamp(1.75rem, 4vw, 3rem) auto;
+  max-width: 900px;
+  padding: clamp(1rem, 3vw, 1.85rem);
+  scroll-margin-top: 1.5rem;
+}
+.ctrl-alt-despise h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  margin-block: .4rem .45rem;
+}
+.ctrl-alt-despise__strap { font-size: .875rem; }
+.ctrl-alt-despise__keys {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-block-start: .85rem;
+}
+.ctrl-alt-despise__keys span {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 currentColor;
+  padding: .12rem .55rem;
+  font: 500 .75rem/1.5 var(--mono);
+}
+.ctrl-alt-despise__keys span:last-child { color: #8f301d; }
+.ctrl-alt-despise__copy {
+  border-inline-start: 1px dotted var(--ink);
+  padding-inline-start: clamp(1rem, 2.5vw, 1.75rem);
+  font-size: .9375rem;
+}
+.ctrl-alt-despise__copy figure { margin: 0 0 .6rem; }
+.ctrl-alt-despise__copy blockquote {
+  font: 400 clamp(1.45rem, 2.3vw, 2rem)/1.07 var(--serif);
+  margin: 0;
+}
+.ctrl-alt-despise__copy figcaption {
+  font: 400 .75rem/1.5 var(--mono);
+  margin-block-start: .35rem;
+}
+.ctrl-alt-despise__reply {
+  color: #8f301d;
+  font-weight: 700;
+  margin-block: .55rem;
+}
+.ctrl-alt-despise .read-link { display: inline-block; margin: 0; }
+@media (max-width: 670px) {
+  .ctrl-alt-despise { grid-template-columns: minmax(0, 1fr); }
+  .ctrl-alt-despise__copy {
+    border-inline-start: 0;
+    border-block-start: 1px dotted var(--ink);
+    padding: .9rem 0 0;
+  }
+}
+
+/* The top-of-page article plates must show the drawing, not a centre crop. */
+.notebook-feature[data-front-pick] { align-items: center; }
+.notebook-feature[data-front-pick] .editorial-art img {
+  aspect-ratio: auto;
+  max-height: 18rem;
+  object-fit: contain;
 }

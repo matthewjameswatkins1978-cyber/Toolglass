@@ -1,6 +1,6 @@
 import { weeklyScouts } from './weekly-scouts';
 
-type ReviewScreenshot = { src: string; alt: string; caption: string; width: number; height: number };
+type ReviewScreenshot = { src: string; alt: string; caption: string; width: number; height: number; kind?: string };
 
 export type Review = {
   slug: string;
@@ -27,6 +27,8 @@ export type Review = {
   reviewedDate?: string;
   intro?: string[];
   sections?: { heading: string; paragraphs: string[]; screenshot?: ReviewScreenshot }[];
+  leadScreenshot?: ReviewScreenshot;
+  prints?: { title: string; src: string; alt: string; caption: string; width: number; height: number }[];
   sideScreenshot?: ReviewScreenshot;
   receipt?: { label: string; value: string }[];
   visual?: 'spaghetti' | 'atlas' | 'termai';
@@ -48,6 +50,218 @@ export function reviewSources(review: Review) {
 }
 
 export const reviews: Review[] = [
+{
+  "slug": "pngpond-transparency-checker",
+  "name": "PNGPond Transparency Checker",
+  "category": "Image utilities / PNG",
+  "headline": "That checkerboard isn’t transparency",
+  "summary": "A small browser tool that counts the actual transparent pixels in a PNG.",
+  "what": "A browser-based checker for the opacity of every decoded pixel in a PNG.",
+  "replaces": "Guessing whether a checkerboard is part of a PNG or just the way an editor displays it.",
+  "notReplaces": "A background remover or a judgement about whether an image was deliberately flattened.",
+  "audience": "Anyone handed a logo or sticker that is supposedly ready to drop onto another background.",
+  "platforms": "Web browser; tested in desktop Chrome",
+  "licence": "Public web tool",
+  "version": "Public web build checked 19 December 2026; no build number shown",
+  "sources": [
+    {
+      "label": "Open PNGPond’s Transparency Checker",
+      "url": "https://pngpond.com/tools/png-transparency-checker"
+    }
+  ],
+  "catch": "The pixel counts tell you what is transparent. The checkerboard warning is a guess, and the interface says so.",
+  "paragraphs": [],
+  "nextTest": "Try a larger logo with soft shadows and check whether the reported visible bounds include the faintest pixels.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / BROWSER TEST",
+  "reviewedDate": "19 December 2026",
+  "evidenceNote": "PNGPond sent the tool to Toolglass. We tested it with our own images. No money changed hands.",
+  "leadScreenshot": {
+    "src": "/art/pngpond-toolglass-check.jpg",
+    "alt": "PNGPond displays a blue Toolglass T on a checkerboard and reports zero fully or partly transparent pixels and 16,384 opaque pixels.",
+    "caption": "The flattened Toolglass T. PNGPond counts 16,384 opaque pixels and calls the painted checkerboard a possibility, not a certainty.",
+    "width": 678,
+    "height": 587,
+    "kind": "TOOLGLASS / SCREENSHOT OF PNGPOND"
+  },
+  "intro": [
+    "We made two versions of the Toolglass T. Both looked at home on a checkerboard. In one file the squares were only behind the logo; in the other they were part of the image. Each was 128 × 128 pixels."
+  ],
+  "sections": [
+    {
+      "heading": "Two logos, two answers",
+      "paragraphs": [
+        "The checker counted 12,028 fully transparent pixels, 260 partly transparent pixels and 4,096 opaque pixels in the first file. In the second: 16,384 opaque pixels and not one transparent pixel. Both results matched an independent count of the files. It also flagged the flattened image as a possible baked-in checkerboard."
+      ]
+    },
+    {
+      "heading": "Worth a bookmark?",
+      "paragraphs": [
+        "If you only need a quick look, drop the image onto a solid colour in an editor. If you want an exact answer without opening an editor, this does the job."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We tested two 128 × 128 PNGs in desktop Chrome and checked the counts independently. We didn’t audit PNGPond’s claim that the images stay on the device."
+},
+{
+  "slug": "kurvengefahr",
+  "name": "Kurvengefahr",
+  "category": "Creative tools / pen plotting",
+  "headline": "The pen is going to draw that",
+  "summary": "A browser workshop for turning a drawing into a route a real pen can follow.",
+  "what": "A browser-based design and toolpath editor for pen plotters.",
+  "replaces": "Some of the handwork between drawing an SVG and deciding what the pen should draw, in what order.",
+  "notReplaces": "A test plot on the actual machine, with the actual pen and paper.",
+  "audience": "Pen plotter owners, generative artists and anyone who likes seeing how a drawing is made.",
+  "platforms": "Browser; hands-on in desktop Chrome",
+  "licence": "GPL-2.0-only",
+  "version": "Public web build checked 18 December 2026; build number not displayed",
+  "repo": "tibordp/kurvengefahr",
+  "catch": "Filled shapes can become hatch strokes. Check what looks like background before sending a job.",
+  "paragraphs": [],
+  "nextTest": "Run the same file on a correctly configured physical pen plotter and inspect the result on paper.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / DIGITAL TOOLPATH ONLY",
+  "reviewedDate": "18 December 2026",
+  "evidenceNote": "Independent discovery. We used the public browser editor with an original Toolglass SVG and inspected the exported file.",
+  "leadScreenshot": {
+    "src": "/art/kurvengefahr-toolglass-toolpath.jpg",
+    "alt": "Kurvengefahr shows Toolglass’s circular engraved snake overlaid by a red and black rosette, with the toolpath timeline at its end.",
+    "caption": "The finished two-pen preview. The top of the editor still says Generate G-code; nothing was sent to a plotter.",
+    "width": 1363,
+    "height": 936
+  },
+  "intro": [
+    "A pen plotter takes the paper rather literally. We opened our Mechanical Ouroboros in Kurvengefahr, fitted it to 150 mm square, and found the editor planning diagonal strokes across the ivory. To us that was the paper. To the plotter it was a filled shape.",
+    "We hid the background, enabled a second pen and added a red-and-black rosette. Scrub through the preview and it stops looking like an engraving and starts looking like a route: lift here, cross there, put the pen down again."
+  ],
+  "sections": [
+    {
+      "heading": "A pause for a human hand",
+      "paragraphs": [
+        "The Prusa-profile export contained 3,831 lines. The useful one was ‘M0 Change to Pen 2’. The picture doesn’t just happen to have two colours on screen; the instructions tell the machine where to stop so somebody can swap the pen.",
+        "The view that earned its keep wasn’t the pretty final frame. It was seeing what the pen would draw before wasting the paper."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We imported and edited the SVG, inspected the time-ordered preview and parsed the downloaded G-code. We did not connect a plotter, run the file on hardware or assess the result on paper.",
+  "sources": [
+    {
+      "label": "Open the browser editor",
+      "url": "https://kurvengefahr.org/"
+    },
+    {
+      "label": "Project source and plotter documentation",
+      "url": "https://github.com/tibordp/kurvengefahr"
+    },
+    {
+      "label": "The original Toolglass Mechanical Ouroboros",
+      "url": "https://toolglass.co.uk/articles/syntax-for-another-species/"
+    }
+  ],
+  "prints": [
+    {
+      "title": "Toolglass Registration Proof",
+      "src": "/art/kurvengefahr-toolglass-registration-proof.svg",
+      "alt": "Cobalt lines fill a square around an unmarked T, with small rust registration marks.",
+      "caption": "The real Toolglass T, left blank in a field of cobalt lines. Rust ticks show where the two pens meet.",
+      "width": 250,
+      "height": 210
+    },
+    {
+      "title": "Relay Cascade",
+      "src": "/art/kurvengefahr-relay-cascade.svg",
+      "alt": "A staircase of cobalt traces with four diagonally hatched relays and rust contact rings.",
+      "caption": "Ten cobalt traces climb past four hatched relays. Rust rings mark the contacts.",
+      "width": 250,
+      "height": 210
+    },
+    {
+      "title": "Interference Meter",
+      "src": "/art/kurvengefahr-interference-meter.svg",
+      "alt": "Two overlapping circles formed from black and cobalt curved lines, centred on a rust reticle.",
+      "caption": "Two offset fields cross over a rust reticle. The mesh appears where the ink and cobalt lines meet.",
+      "width": 250,
+      "height": 210
+    }
+  ]
+},
+{
+  "slug": "sonic-visualiser",
+  "name": "Sonic Visualiser",
+  "category": "Music / audio analysis",
+  "headline": "The notes between the notes",
+  "summary": "Put a recording under a musical microscope, then mark the details a score leaves out.",
+  "what": "A desktop application for studying and annotating recorded sound.",
+  "replaces": "Some manual timing notes and separate waveform or spectrogram viewers.",
+  "notReplaces": "A recording workstation, a reliable automatic transcription, or musical judgement.",
+  "audience": "Musicians, musicologists, archivists and curious listeners.",
+  "platforms": "Windows, macOS and Linux; upstream downloads",
+  "licence": "GPL-2.0 or later",
+  "version": "5.2.3 (15 December 2026)",
+  "repo": "sonic-visualiser/sonic-visualiser",
+  "catch": "Vamp analysis plugins are installed separately; the application does not support VST, AudioUnit or LV2 plugins.",
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "SCOUTED",
+  "evidenceStatus": "PREVIEW / NOT TESTED",
+  "reviewedDate": "17 December 2026",
+  "evidenceNote": "Independent desk discovery. Developed at Queen Mary University of London’s Centre for Digital Music, principally by Chris Cannam and collaborators.",
+  "intro": [
+    "A score tells you where the notes ought to be. A recording tells you where somebody actually put them. Between those two things lies a considerable part of music: the late entrance, the bent note, the bass player who makes the beat feel wider without changing the tempo.",
+    "Sonic Visualiser gives those details somewhere to live. You can examine a recording as a waveform or spectrogram, add annotations to particular moments and replay a troublesome passage at a different speed."
+  ],
+  "sections": [
+    {
+      "heading": "A measurement is not an interpretation",
+      "paragraphs": [
+        "The interesting part is the separation of the recording from the observations you make about it. A researcher can mark phrases by hand, or use a Vamp analysis plugin to propose beat positions or pitches. Those proposals are another layer to inspect, not a verdict on what the musician played.",
+        "The project grew out of music research at Queen Mary University of London. Its related command-line tool, Sonic Annotator, uses the same analysis plugin family for processing recordings in batches. That is a useful bridge between listening closely to one performance and investigating a collection."
+      ]
+    },
+    {
+      "heading": "Bring your own questions",
+      "paragraphs": [
+        "Version 5.2.3, released on 15 December 2026, fixes a Windows packaging problem that stopped plugins loading. Analysis plugins are separate downloads, and familiar studio plugin formats such as VST are not supported. Start with a recording you know intimately: mark the attacks of a short phrase, then compare your marks with an automatic analysis. The disagreements might be the most interesting part."
+      ]
+    }
+  ],
+  "leadScreenshot": {
+    "src": "/art/sonic-visualiser-spectrogram.png",
+    "alt": "Sonic Visualiser spectrogram with a frequency scale at left and bright yellow bursts across a dark blue plot.",
+    "caption": "An infrasonic recording in Sonic Visualiser. Brighter colours mark stronger energy at each frequency. Screenshot: Sagenat2, CC BY-SA 4.0, unmodified.",
+    "kind": "SOURCE SCREENSHOT",
+    "width": 1101,
+    "height": 569
+  },
+  "evidenceBoundary": "Official project overview, downloads and source documentation checked. The screenshot is from a credited third party. We did not install the software, run a plugin or verify analysis accuracy.",
+  "sources": [
+    {
+      "label": "Official project and research citation",
+      "url": "https://sonicvisualiser.org/"
+    },
+    {
+      "label": "Screenshot by Sagenat2 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Audio_spectrogram_sonic_visualiser.png"
+    },
+    {
+      "label": "Screenshot licence: CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "label": "Downloads and plugin limitations",
+      "url": "https://sonicvisualiser.org/download.html"
+    },
+    {
+      "label": "Version 5.2.3 release notes",
+      "url": "https://github.com/sonic-visualiser/sonic-visualiser/releases/tag/sv_v5.2.3"
+    },
+    {
+      "label": "Source and contributor credits",
+      "url": "https://github.com/sonic-visualiser/sonic-visualiser"
+    }
+  ]
+},
 {
   "slug": "iannix",
   "name": "IanniX",
