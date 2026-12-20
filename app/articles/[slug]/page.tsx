@@ -274,7 +274,7 @@ export default async function ArticlePage({
                     return <blockquote key={`${section.heading}-${index}`}>{block.text}</blockquote>;
                   }
                   if (block.type === 'figure' && block.figure) {
-                    return <div className="article-closing-plate" key={index}><EditorialArt {...block.figure} kind="THE TORTOISE" /></div>;
+                    return <div className="article-closing-plate" key={index}><EditorialArt {...block.figure} kind={block.figure.kind ?? "THE TORTOISE"} /></div>;
                   }
                   if (block.type === 'margin_note') {
                     return (
