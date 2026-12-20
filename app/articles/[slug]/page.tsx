@@ -288,7 +288,14 @@ export default async function ArticlePage({
                               <pre><code>{code}</code></pre>
                             </div>
                           ))}
-                          <p>{block.text}</p>
+                          {block.text && <p>{block.text}</p>}
+                          {block.marginFacts && (
+                            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                              {block.marginFacts.map(({ label, detail }) => (
+                                <li key={label} style={{ marginTop: '0.55em' }}><strong>{label}:</strong> {detail}</li>
+                              ))}
+                            </ul>
+                          )}
                           {block.marginSource && <a href={block.marginSource.href}>{block.marginSource.label} ↗</a>}
                         </aside>
                       </div>
