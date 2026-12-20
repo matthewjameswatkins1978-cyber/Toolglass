@@ -1,3 +1,4 @@
+import { intergalacticArt } from './intergalactic-art';
 import { makingOfToolglass } from './making-of-toolglass';
 import { conflictingInterests } from './conflicting-interests';
 import { paperbackRust } from './the-book-didnt-move';
@@ -238,6 +239,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  intergalacticArt,
   makingOfToolglass,
   conflictingInterests,
   paperbackRust,
