@@ -24,12 +24,14 @@ import { articleMargin } from '@/lib/tortoise/article-margins';
 function MagazinePullQuote({
   quote,
   attribution,
+  emphasis,
 }: {
   quote: string;
   attribution?: string;
+  emphasis?: 'large' | 'primary';
 }) {
   return (
-    <figure className="article-pullquote magazine-pullquote">
+    <figure className={'article-pullquote magazine-pullquote' + (emphasis ? ' magazine-pullquote--' + emphasis : '')}>
       <blockquote>{quote}</blockquote>
       {attribution ? <figcaption>{attribution}</figcaption> : null}
     </figure>
@@ -109,7 +111,12 @@ export default async function ArticlePage({
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
     : text;
-  const withArticleLinks = (text: string) => article.slug !== 'syntax-for-another-species'
+  const withArticleLinks = (text: string) => text.includes('[[s') ? text.split(/(\[\[s\d+\|[^\]]+\]\])/).map((part, i) => {
+    const link = /^\[\[(s\d+)\|([^\]]+)\]\]$/.exec(part);
+    if (!link) return part;
+    const source = article.sources.find((entry) => entry.id === link[1]);
+    return source ? <a key={i} href={source.href}>{link[2]}</a> : link[2];
+  }) : article.slug !== 'syntax-for-another-species'
     ? withReferences(text)
     : text.split(/(ilo’s own examples)/).map((part, i) => {
         if (part !== 'ilo’s own examples') return part;
@@ -125,7 +132,7 @@ export default async function ArticlePage({
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph}>{paragraph.includes("[[s") ? withArticleLinks(paragraph) : paragraph}</p>
       ))}
     </div>
   );
@@ -263,11 +270,15 @@ export default async function ArticlePage({
                   if (block.type === 'quote') {
                     return <blockquote key={`${section.heading}-${index}`}>{block.text}</blockquote>;
                   }
+                  if (block.type === 'figure' && block.figure) {
+                    return <div className="article-closing-plate" key={index}><EditorialArt {...block.figure} kind="THE TORTOISE" /></div>;
+                  }
                   if (block.type === 'margin_note') {
                     return (
                       <div className="correspondence-margin-anchor" key={index}>
                         <aside className="correspondence-margin-box" aria-label={block.marginLabel}>
                           <p className="eyebrow">{block.marginLabel}</p>
+                          {block.figure && <figure className="article-margin-diagram"><img src={sitePath(block.figure.src)} alt={block.figure.alt} width={block.figure.width} height={block.figure.height} loading="lazy" /><figcaption>{block.figure.caption}</figcaption></figure>}
                           {block.marginExamples?.map(({label, code}) => (
                             <div className="margin-code" key={label}>
                               <strong>{label}</strong>
@@ -286,6 +297,7 @@ export default async function ArticlePage({
                         key={`${section.heading}-${index}`}
                         quote={block.text}
                         attribution={block.attribution}
+                        emphasis={block.emphasis}
                       />
                     );
                   }
@@ -300,7 +312,7 @@ export default async function ArticlePage({
                 })
               ) : (
                 section.paragraphs.flatMap((paragraph, i) => [
-                  <p key={paragraph}>{paragraph}</p>,
+                  <p key={paragraph}>{paragraph.includes("[[s") ? withArticleLinks(paragraph) : paragraph}</p>,
                   ...(section.table && i + 1 === section.table.afterParagraphs ? [
                     <div className="article-table" key={section.table.caption}>
                       <table>
@@ -326,7 +338,7 @@ export default async function ArticlePage({
                       {machineMuseum.map((item, i) => (
                         <li key={item.title}>
                           <h4>{item.title}</h4>
-                          {item.paras.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                          {item.paras.map((paragraph) => <p key={paragraph}>{paragraph.includes("[[s") ? withArticleLinks(paragraph) : paragraph}</p>)}
                           {museumLinks[i] ? <a href={museumLinks[i]?.href}>Source ↗<span className="sr-only">: {item.title}</span></a> : null}
                         </li>
                       ))}

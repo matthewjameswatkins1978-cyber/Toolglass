@@ -14,6 +14,7 @@ const coverSlugs = [
 // already have their own shelves. A picks tie-break in the order written here.
 type Placement = { tier: 'A'; cover?: boolean; through?: string } | { tier: 'C' };
 const placement: Readonly<Record<string, Placement>> = {
+  'ai-and-the-industrialisation-of-conflicting-interests': { tier: 'A', cover: true },
   'the-book-didnt-move': { tier: 'A', cover: true },
   'the-right-to-use-the-thing-you-just-bought': { tier: 'A' },
   'when-ceefax-spoke-welsh': { tier: 'A' },
