@@ -66,7 +66,7 @@ export const reviews: Review[] = [
   "sources": [
     {
       "label": "Bitpont’s local practice server documentation",
-      "url": "https://www.bitpont.com/developers/quickstart/#test-locally-with-the-rest-and-mcp-sandbox"
+      "url": "https://www.bitpont.com/developers/quickstart/#sandbox"
     }
   ],
   "catch": "It returns an explicit error. It doesn’t reproduce a connection that simply goes quiet.",
