@@ -1,3 +1,6 @@
+import { makingOfToolglass } from './making-of-toolglass';
+import { conflictingInterests } from './conflicting-interests';
+import { paperbackRust } from './the-book-didnt-move';
 import { syntaxArticle } from './syntax-for-another-species';
 import { ceefaxWelsh } from './when-ceefax-spoke-welsh';
 import { openAiSatire } from './technically-bollocks';
@@ -235,6 +238,9 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  makingOfToolglass,
+  conflictingInterests,
+  paperbackRust,
   toastSatire,
   syntaxArticle,
   ceefaxWelsh,

@@ -51,6 +51,98 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "pdfposter",
+  "name": "pdfposter",
+  "category": "Printing / PDF utilities",
+  "headline": "A poster bigger than your printer",
+  "summary": "Enlarge a single PDF page and divide it across ordinary printer sheets.",
+  "what": "Hartmut Goebel’s command-line utility scales a PDF page and tiles it across a chosen paper size.",
+  "replaces": "Manually cropping and positioning sections of a large drawing on separate sheets.",
+  "notReplaces": "A page-layout application or a physical print proof.",
+  "audience": "Anyone making a rehearsal-room chart, community notice or large drawing on an ordinary printer.",
+  "platforms": "Python; Windows and GNU/Linux installation documented",
+  "licence": "GPL-3.0-or-later",
+  "version": "0.9.1 (3 August 2025)",
+  "sources": [
+    {
+      "label": "Project documentation",
+      "url": "https://pdfposter.readthedocs.io/en/stable/"
+    },
+    {
+      "label": "Release and licence metadata",
+      "url": "https://pypi.org/project/pdfposter/"
+    }
+  ],
+  "catch": "Check the PDF page boundary and printer scaling; a digital tile is not a guarantee of a correctly sized paper poster.",
+  "paragraphs": [],
+  "nextTest": "Tile a synthetic A4 page across four A4 sheets and check the page count, quadrant order and reference-line scale.",
+  "status": "SCOUTED",
+  "evidenceStatus": "PREVIEW / NOT TESTED",
+  "evidenceNote": "Independent source-led preview. No successful installation or runtime test.",
+  "reviewedDate": "20 December 2026",
+  "intro": [
+    "The drawing fits the noticeboard. It just doesn’t fit the printer. Hartmut Goebel’s pdfposter has a pleasingly narrow job: turn one PDF page into a poster made of ordinary sheets."
+  ],
+  "sections": [
+    {
+      "heading": "One drawing, several sheets",
+      "paragraphs": [
+        "Specify the finished size or a scale factor and the utility calculates the tiles. The interesting detail in its documentation is that the output pages share the scaled page’s data stream rather than each carrying another complete copy of the drawing.",
+        "The default input boundary is the PDF’s TrimBox. That is worth checking on artwork with bleed. And when it comes to paper, the printer’s own margins and fit-to-page settings can still spoil the dimensions."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We read the project documentation and release metadata. Installation did not succeed in our test environment; no digital output or physical print was verified."
+},
+{
+  "slug": "bitpont-practice-server",
+  "name": "Bitpont Practice Server",
+  "category": "Developer tools / payment simulation",
+  "headline": "The payment went through. The reply didn’t.",
+  "summary": "A local practice server for the moment you can’t tell whether a payment failed or only its reply went missing.",
+  "what": "A Node.js sandbox that simulates transactions and their receipts locally.",
+  "replaces": "Guesswork about how a client handles an ambiguous response.",
+  "notReplaces": "Testing with a real payment provider or network.",
+  "audience": "Developers building anything with a Pay button and a Retry button.",
+  "platforms": "Node.js 24; tested on Linux with 24.24.0",
+  "licence": "Publicly downloadable practice server",
+  "version": "Public build checked 19 December 2026",
+  "sources": [
+    {
+      "label": "Bitpont’s local practice server documentation",
+      "url": "https://www.bitpont.com/developers/quickstart/#test-locally-with-the-rest-and-mcp-sandbox"
+    }
+  ],
+  "catch": "It returns an explicit error. It doesn’t reproduce a connection that simply goes quiet.",
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "TESTED",
+  "evidenceStatus": "PREVIEW / LOCAL SIMULATION",
+  "reviewedDate": "19 December 2026",
+  "evidenceNote": "Viorel Ciprian Brisc of Bitpont sent us the sandbox. We ran it locally with simulated transactions.",
+  "leadScreenshot": {
+    "src": "/art/bitpont-practice-test.png",
+    "alt": "Toolglass test output for REST and MCP. Both lose the acknowledgement, recover the original finalised receipt and return the same transaction on retry.",
+    "caption": "Output from Toolglass’s local test, formatted for reading. Both interfaces recovered the original simulated receipt.",
+    "width": 650,
+    "height": 327,
+    "kind": "TOOLGLASS / LOCAL TEST OUTPUT"
+  },
+  "intro": [
+    "The server says it lost the reply. That doesn’t mean it lost the payment. If your first instinct is to press the button again, how do you know that’s not two payments?"
+  ],
+  "sections": [
+    {
+      "heading": "Look before you retry",
+      "paragraphs": [
+        "Bitpont’s practice server saved a simulated transaction, then reported that the acknowledgement had gone missing. We looked up the original request and found its receipt marked finalised. Resending that same submission returned the same transaction ID and left the receipt unchanged. That held in three runs each over REST and MCP.",
+        "The trick is to keep hold of the original request ID. The sandbox gives you a chance to practise looking it up before the Retry button starts looking awfully tempting."
+      ]
+    }
+  ],
+  "evidenceBoundary": "Local Node.js sandbox only. The demo signalled the lost reply with an explicit error, not a silent timeout. No real wallet, money or live Bitpont service was tested."
+},
+{
   "slug": "pngpond-transparency-checker",
   "name": "PNGPond Transparency Checker",
   "category": "Image utilities / PNG",
