@@ -123,6 +123,7 @@ assert(!selectFrontPageArticles(new Date('2026-12-20T12:00:00Z'), sample, choice
   .leads.some(({ slug }) => slug === 'extended'), 'A extension did not expire');
 const paperbackEdition = frontPageEdition(freshDay);
 assert(paperbackEdition.cover.slug === 'the-book-didnt-move', 'New hand-picked feature did not get the cover');
+assert(frontPageEdition(new Date('2026-12-20T12:00:00Z')).cover.slug === 'ai-and-the-industrialisation-of-conflicting-interests', '20 December cover feature was not selected');
 assert(paperbackEdition.cards[0]?.label === 'Publication details', 'Recent B story did not reach the main body');
 for (let day = 0; day < 30; day++) {
   const edition = frontPageEdition(new Date(Date.UTC(2026, 11, 15 + day)));

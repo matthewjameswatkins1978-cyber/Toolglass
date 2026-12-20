@@ -2479,3 +2479,11 @@ footer > a:not(.footer-brand) {
   max-height: 18rem;
   object-fit: contain;
 }
+
+/* Feature plates retain their original crop in the margin and at the close. */
+.article-margin-diagram { margin: .4rem 0 .7rem; }
+.article-margin-diagram img, .article-closing-plate img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+.article-margin-diagram figcaption { font: .72rem/1.35 var(--mono); margin-top: .25rem; }
+.article-closing-plate { max-width: 27rem; margin: 2rem 0; }
+.magazine-article .magazine-pullquote--large { font-size: clamp(31px, 4.2vw, 45px); }
+.magazine-article .magazine-pullquote--primary { font-size: clamp(33px, 4.5vw, 48px); }
