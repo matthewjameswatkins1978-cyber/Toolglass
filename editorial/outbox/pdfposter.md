@@ -14,9 +14,16 @@ That makes it a useful candidate for a community noticeboard, a rehearsal-room c
 
 **What we'd try:** Take a Toolglass-owned vector plate with a measured reference line, tile it from A4 to A2, then inspect the output page count, boundaries and scale. Print at actual size rather than fit-to-page if a physical test is later authorised. Check the seams and the printer's unprintable margins separately. Until then, even a successful digital test says nothing about the assembled paper poster.
 
-**Facts:** pdfposter 0.9.1 (released 3 August 2025), Python 3.8 or newer, GPL-3.0-or-later. Command-line utility; Windows and GNU/Linux installation documented. No installation or runtime test performed by the desk in this pass.
+**Facts:** pdfposter 0.9.1 (released 3 August 2025), Python 3.8–3.13 documented, GPL-3.0-or-later. Command-line utility; Windows and GNU/Linux installation documented. No successful installation or runtime test performed by the desk.
 
 Sources checked 19 December 2026:
 - [Project documentation](https://pdfposter.readthedocs.io/en/stable/)
 - [Usage and scaling options](https://pdfposter.readthedocs.io/en/stable/Usage.html)
 - [Release and licence metadata](https://pypi.org/project/pdfposter/)
+
+
+## Finishing evidence — 20 December 2026
+
+Primary documentation rechecked. The default input boundary is TrimBox (ArtBox optional), and the target-size mode may rotate and scale automatically. This matters for PDFs with bleed or differing page boxes. For a controlled digital fixture use a single synthetic A4 page with a 100 mm reference line and four labelled quadrants. Run `pdfposter -m A4 -p 2x2A4 fixture.pdf tiled.pdf` and inspect four A4 page boxes, reconstructed quadrant order and a nominal 200 mm reference line (allow rounding of media dimensions). Record actual output, not predicted results. A separate A2 target may differ slightly because nominal ISO dimensions are rounded. Do not infer physical margins or printer scale from the PDF.
+
+Attempted isolated installation of pinned 0.9.1 on Python 3.13; package resolver returned “No matching distribution found” in this environment. No runtime result or screenshot. Keep preview label; next action is a supported local installation or publish as source-only preview after rendered candidate checks. Afternoon candidate only; no early release.
