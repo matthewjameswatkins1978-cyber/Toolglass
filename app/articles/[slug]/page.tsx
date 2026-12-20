@@ -1,3 +1,4 @@
+import VelvetFunkExhibit from '@/components/VelvetFunkExhibit';
 import { toastSatire, toastReleaseHeading, toastReleaseNotes } from '@/content/toast-satire';
 import ToastDocumentary from '@/components/ToastDocumentary';
 import { machineMuseum, openAiSatire } from '@/content/technically-bollocks';
@@ -217,6 +218,7 @@ export default async function ArticlePage({
               </div>
             </div>
           ) : introduction}
+          {article.slug === "velvet-funk" ? <VelvetFunkExhibit /> : null}
           {isToastSatire ? (
             <div className="toast-patent-plate">
               <EditorialArt
