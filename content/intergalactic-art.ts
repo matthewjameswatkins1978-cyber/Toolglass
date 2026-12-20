@@ -64,6 +64,7 @@ export const intergalacticArt: Article = {
           "text": "",
           "figure": {
             "src": "/art/the-lights-at-intergalactic-art/through-the-green-door.svg",
+            "kind": "TOOLGLASS / ARCHITECTURAL CUTAWAY",
             "alt": "Cutaway reconstruction of three adjoining buildings: dance studio above computer room, green front door and basement rehearsal rooms in the middle building, and Christine beneath the art studio.",
             "caption": "Through the green door. Original illustration by Pip, reconstructed from Matthew Watkins’s recollections; not a measured floor plan.",
             "width": 960,
@@ -72,7 +73,7 @@ export const intergalacticArt: Article = {
         },
         {
           "type": "paragraph",
-          "text": "The drawing shows the dance studio over the computer room, the shared kitchen and living quarters in the main building, and the art studio above Christine. The green door led into reception; under it were three rehearsal studios and equipment storage."
+          "text": "The drawing shows the dance studio over the computer room, the shared kitchen and living quarters in the main building, and the art studio above Christine. The green door led into reception; under it were three rehearsal studios and equipment storage. [[s15|Open the full-size cutaway]]."
         },
         {
           "type": "paragraph",
@@ -339,6 +340,11 @@ export const intergalacticArt: Article = {
       "label": "Email the Toolglass desk",
       "href": "mailto:desk@toolglass.co.uk",
       "id": "s14"
+    },
+    {
+      "label": "Through the green door: full-size architectural cutaway",
+      "href": "/art/the-lights-at-intergalactic-art/through-the-green-door.svg",
+      "id": "s15"
     }
   ]
 };

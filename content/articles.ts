@@ -1,6 +1,6 @@
 export type ArticleBlock = {
   type: 'paragraph' | 'quote' | 'code' | 'pullquote' | 'question' | 'editor_note' | 'margin_note' | 'figure';
-  figure?: { src: string; alt: string; caption: string; width: number; height: number };
+  figure?: { src: string; alt: string; caption: string; width: number; height: number; kind?: string };
   emphasis?: 'large' | 'primary';
   text: string;
   language?: string;
