@@ -21,9 +21,9 @@
   "playerVersion": "0.1.0",
   "cartridge": {
     "path": "velvet_funk_engraving.cartridge.json",
-    "rawSha256": "sha256:5c8e97b54ad58d70bdb3bdfb35c921fd1ea60a6c939b2ce8ae6659e916bcad7e",
-    "canonicalDigest": "sha256:9b2a6a6f70805418e068d5cbb724934b971eb8930e2d9c3b7c4c5397643ede11",
-    "bytes": 6829
+    "rawSha256": "sha256:67be792f33cb2a79243aa1e77244632a2efa285a7c81ea3018497f7f002e86b4",
+    "canonicalDigest": "sha256:65f249ef60de05780123b309edce828d8d7a3e4a08d810c7b351acd849b44286",
+    "bytes": 8182
   },
   "preparedMedia": [
     {
@@ -38,7 +38,7 @@
       "sampleRate": 48000,
       "decodedBytes": 4231836,
       "derivation": {
-        "cartridgeDigest": "sha256:9b2a6a6f70805418e068d5cbb724934b971eb8930e2d9c3b7c4c5397643ede11",
+        "cartridgeDigest": "sha256:65f249ef60de05780123b309edce828d8d7a3e4a08d810c7b351acd849b44286",
         "seed": 77,
         "manifestVersion": "SIMON-BABY-INTEGRATE-004",
         "settingsHash": "velvet_funk_98bpm_48khz_seed77"
@@ -47,12 +47,12 @@
     {
       "id": "velvet-funk-cues",
       "path": "velvet_funk.cues.json",
-      "sha256": "sha256:f202b07b4538a0feea017f06690c0aa53001706d136944db204b6a864e36e762",
-      "bytes": 29254,
+      "sha256": "sha256:cbbcd1c68854dd9266381790460b0bdc26f04f6e9d4e328b3d4a5e30557457bd",
+      "bytes": 32356,
       "mimeType": "application/json",
       "kind": "data",
       "derivation": {
-        "cartridgeDigest": "sha256:9b2a6a6f70805418e068d5cbb724934b971eb8930e2d9c3b7c4c5397643ede11",
+        "cartridgeDigest": "sha256:65f249ef60de05780123b309edce828d8d7a3e4a08d810c7b351acd849b44286",
         "seed": 77,
         "manifestVersion": "SIMON-BABY-INTEGRATE-004",
         "settingsHash": "velvet_funk_318_cues"

@@ -3,6 +3,11 @@
 import { useEffect } from 'react';
 import { sitePath } from '@/lib/utils';
 
+export interface GreyhoundDownloadItem {
+  readonly label: string;
+  readonly path: string;
+}
+
 export interface GreyhoundExhibitProps {
   readonly id: string;
   readonly title: string;
@@ -15,6 +20,7 @@ export interface GreyhoundExhibitProps {
   readonly posterAlt: string;
   readonly fallbackSummary: string;
   readonly fallbackMediaPath?: string;
+  readonly downloads?: readonly GreyhoundDownloadItem[];
   readonly playerVersion?: string;
 }
 
@@ -30,14 +36,13 @@ export default function GreyhoundExhibit({
   posterAlt,
   fallbackSummary,
   fallbackMediaPath,
+  downloads,
   playerVersion = '0.1.0',
 }: GreyhoundExhibitProps) {
+  // Greyhound 0.1 exclusively operates in opaque Profile B (same-origin pinned fetch -> sandbox="allow-scripts" srcdoc + Blob worker).
   const loaderSrc = sitePath(`/greyhound/${playerVersion}/greyhound-loader.js`);
   const hostSrc = sitePath(`/greyhound/${playerVersion}/greyhound-host.js`);
-  const customFrameOrigin = process.env.NEXT_PUBLIC_GREYHOUND_FRAME_ORIGIN;
-  const frameSrc = customFrameOrigin
-    ? `${customFrameOrigin.replace(/\/+$/, '')}/greyhound/${playerVersion}/frame/index.html`
-    : sitePath(`/greyhound/${playerVersion}/frame/index.html`);
+  const frameSrc = sitePath(`/greyhound/${playerVersion}/frame/index.html`);
   const resolvedDescriptor = sitePath(descriptorPath);
   const resolvedPoster = sitePath(posterPath);
   const resolvedFallbackMedia = fallbackMediaPath ? sitePath(fallbackMediaPath) : undefined;
@@ -110,13 +115,39 @@ export default function GreyhoundExhibit({
               Load &amp; Play Exhibit
             </button>
             {resolvedFallbackMedia ? (
-              <a href={resolvedFallbackMedia} style={{ fontSize: '0.85rem', textDecoration: 'underline' }}>
+              <a
+                className="gh-fallback-link"
+                href={resolvedFallbackMedia}
+                style={{ fontSize: '0.85rem', textDecoration: 'underline' }}
+              >
                 Static audio fallback (WAV)
               </a>
             ) : null}
           </div>
         </figure>
       </div>
+      {downloads && downloads.length > 0 ? (
+        <div
+          aria-label={`${title} downloadable exhibits`}
+          style={{
+            marginTop: '0.85rem',
+            paddingTop: '0.65rem',
+            borderTop: '1px solid var(--border, #e5e0d6)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '0.85rem',
+            alignItems: 'center',
+            fontSize: '0.84rem',
+          }}
+        >
+          <span style={{ opacity: 0.75 }}>Artifacts &amp; fallbacks:</span>
+          {downloads.map((item) => (
+            <a key={item.path} href={sitePath(item.path)} style={{ textDecoration: 'underline' }}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      ) : null}
       <noscript>
         <p style={{ marginTop: '0.75rem', fontSize: '0.875rem' }}>
           JavaScript is disabled. {fallbackSummary}
