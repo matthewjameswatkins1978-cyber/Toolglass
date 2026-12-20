@@ -103,8 +103,34 @@ export const intergalacticArt: Article = {
         },
         {
           "type": "margin_note",
-          "marginLabel": "WHAT THE REVIEW CAN TELL US",
-          "text": "The January 1984 review names an Intel 8085, analogue sequencers and 256 switching devices. It does not confirm a second processor or say how a microphone might have picked up the beat. The switches are not a count of bulbs."
+          "marginLabel": "What survives of the machine",
+          "text": "",
+          "marginFacts": [
+            {
+              "label": "Processor",
+              "detail": "Intel 8085, according to the 1984 review."
+            },
+            {
+              "label": "Display",
+              "detail": "Cells incorporating red, green and blue hand-tinted lamps."
+            },
+            {
+              "label": "Switching",
+              "detail": "256 thyristors; lamp and cell counts not established."
+            },
+            {
+              "label": "Pattern generation",
+              "detail": "Analogue sequencers, patchable routing and digital control."
+            },
+            {
+              "label": "Musical synchronisation",
+              "detail": "Described by the reviewer; automatic microphone-driven response remains unverified."
+            },
+            {
+              "label": "Whereabouts",
+              "detail": "Presently unknown."
+            }
+          ]
         },
         {
           "type": "paragraph",
@@ -125,14 +151,6 @@ export const intergalacticArt: Article = {
         {
           "type": "paragraph",
           "text": "It would be tempting to declare Christine the first of something, but we don't know enough to make that claim. Electronic music and the art of manipulating light had been meeting for decades; a modern computer can make displays that would have been unimaginably complicated to produce with the technology available to Toby and Ro. The interest lies in the thing they actually made, the circumstances in which they made it, and the fact that it was an instrument designed for performance rather than a mere illustration of what a computer could do."
-        },
-        {
-          "type": "paragraph",
-          "text": "*Box-out: What survives of the machine*"
-        },
-        {
-          "type": "paragraph",
-          "text": "- Processor: Intel 8085, according to the 1984 review. - Display: cells incorporating red, green and blue hand-tinted lamps. - Switching: 256 thyristors; lamp and cell counts not established. - Pattern generation: analogue sequencers, patchable routing and digital control. - Musical synchronisation: described by the reviewer; automatic microphone-driven response remains unverified. - Whereabouts: presently unknown."
         }
       ]
     },
