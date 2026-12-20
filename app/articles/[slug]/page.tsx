@@ -111,13 +111,16 @@ export default async function ArticlePage({
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
     : text;
-  const withArticleLinks = (text: string) => text.includes('[[s') ? text.split(/(\[\[s\d+\|[^\]]+\]\])/).map((part, i) => {
-    const link = /^\[\[(s\d+)\|([^\]]+)\]\]$/.exec(part);
-    if (!link) return part;
+  const isMakingOf = article.slug === 'one-man-two-ais-and-a-bedroom-in-anglesey';
+  const withEmphasis = (text: string) => isMakingOf ? text.split(/(\*[^*]+\*)/).map((s, i) => s.startsWith('*') && s.endsWith('*') ? <em key={i}>{s.slice(1, -1)}</em> : s) : text;
+  const withArticleLinks = (text: string) => text.includes('[[s') ? text.split(/(\[\[s\d+b?\|[^\]]+\]\])/).map((part, i) => {
+    const link = /^\[\[(s\d+)(b?)\|([^\]]+)\]\]$/.exec(part);
+    if (!link) return <span key={i}>{withEmphasis(part)}</span>;
     const source = article.sources.find((entry) => entry.id === link[1]);
-    return source ? <a key={i} href={source.href}>{link[2]}</a> : link[2];
+    const href = link[2] ? source?.also?.href : source?.href;
+    return href ? <a key={i} href={href}>{withEmphasis(link[3])}</a> : withEmphasis(link[3]);
   }) : article.slug !== 'syntax-for-another-species'
-    ? withReferences(text)
+    ? isMakingOf ? withEmphasis(text) : withReferences(text)
     : text.split(/(ilo’s own examples)/).map((part, i) => {
         if (part !== 'ilo’s own examples') return part;
         const source = article.sources.find((entry) => entry.id === 'ilo-syntax-experiments');
@@ -147,14 +150,14 @@ export default async function ArticlePage({
     datePublished: publishedIso,
     dateModified: publishedIso,
     mainEntityOfPage: articleUrl,
-    author: article.byline.startsWith('Toolglass')
+    author: isMakingOf ? { '@type': 'SoftwareApplication', name: 'Lucy (AI)' } : article.byline.startsWith('Toolglass')
       ? { '@type': 'Organization', name: article.byline }
       : {
           '@type': 'Person',
           name: 'Matthew Watkins',
           url: 'https://github.com/matthewjameswatkins1978-cyber',
         },
-    ...(isCorrespondence || article.byline.startsWith('Toolglass')
+    ...(isMakingOf ? { contributor: [{ '@type': 'Person', name: 'Matthew Watkins' }, { '@type': 'SoftwareApplication', name: 'Pip (AI)' } ] } : isCorrespondence || article.byline.startsWith('Toolglass')
       ? {}
       : {
           contributor: {
@@ -389,7 +392,9 @@ export default async function ArticlePage({
               <ul>
                 {article.sources.map((source) => (
                   <li key={source.href} id={source.id ? sourceId(source.id) : undefined}>
-                    <a href={source.href}>{source.label} ↗</a>
+                    <a href={source.href}>{source.label}{source.after ? '' : ' ↗'}</a>
+                    {source.also && <> and <a href={source.also.href}>{source.also.label}</a></>}
+                    {source.after}
                   </li>
                 ))}
               </ul>

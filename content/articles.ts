@@ -48,7 +48,7 @@ export type Article = {
   toolboxHeading?: string;
   sourcesHeading?: string;
   sourcesIntro?: string;
-  sources: { label: string; href: string; id?: string }[];
+  sources: { label: string; href: string; id?: string; also?: { label: string; href: string }; after?: string }[];
   relatedReading?: { title: string; href: string; description: string }[];
 };
 

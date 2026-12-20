@@ -1,3 +1,4 @@
+import { makingOfToolglass } from './making-of-toolglass';
 import { conflictingInterests } from './conflicting-interests';
 import { paperbackRust } from './the-book-didnt-move';
 import { syntaxArticle } from './syntax-for-another-species';
@@ -237,6 +238,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  makingOfToolglass,
   conflictingInterests,
   paperbackRust,
   toastSatire,
