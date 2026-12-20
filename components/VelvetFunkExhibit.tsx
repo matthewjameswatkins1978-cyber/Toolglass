@@ -4,6 +4,8 @@ const assets = '/greyhound/exhibits/velvet-funk';
 
 export default function VelvetFunkExhibit() {
   return (
+    <>
+      <p className="small"><strong>Browser note:</strong> Live playback has been tested in desktop Chrome and Chromium-based browsers. Other browsers and phones haven’t been fully tested. If the player doesn’t work for you, use the recording or video below.</p>
     <GreyhoundExhibit
       id="velvet-funk"
       title="Velvet Funk"
@@ -23,5 +25,6 @@ export default function VelvetFunkExhibit() {
         { label: 'MP4 video', path: assets + '/velvet_funk_preview.mp4' },
       ]}
     />
+    </>
   );
 }

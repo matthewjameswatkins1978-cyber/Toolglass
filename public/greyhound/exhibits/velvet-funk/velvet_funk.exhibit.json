@@ -87,8 +87,8 @@
   ],
   "presentation": {
     "mode": "svg",
-    "width": 640,
-    "height": 480,
+    "width": 240,
+    "height": 240,
     "maxFps": 60,
     "maxDurationSec": 22.0408125,
     "reducedMotion": "manual-step"
