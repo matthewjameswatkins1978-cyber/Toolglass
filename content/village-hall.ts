@@ -38,7 +38,7 @@ export const villageHall: Article = {
       blocks: [
         { type: 'paragraph', text: 'The fibre carries light, not electrical power. Unlike an old corded telephone on a copper line, the equipment at the building end needs electricity of its own. A cut in the supply can leave the underground fibre perfectly intact while the box it plugs into goes dark. You don’t need a faster line. You need the box to stay on.' },
         { type: 'pullquote', text: 'The fibre can be working and the room can still be offline.', emphasis: 'large' },
-        { type: 'margin_note', marginLabel: 'WHAT THE BATTERY CAN’T DO', text: 'A battery in the hall only helps the equipment it powers. The connection also needs a working network upstream. B4RN documents separate backup at its network cabinets; that does not establish how long any particular hall will remain online.' },
+        { type: 'margin_note', marginLabel: 'WHAT THE BATTERY CAN’T DO', text: 'A battery in the hall only helps the equipment it powers. The connection also needs a working network upstream. That is separate from keeping the equipment inside the hall running.' },
         { type: 'paragraph', text: 'Think of the connection as a chain. The box that turns the light from the fibre into a network connection has to be on. So does the equipment providing Wi-Fi. If there is separate networking gear between them, the battery has to cover that too. Backing up the wrong box gives you a reassuring light on the wall and not much else.' },
         { type: 'paragraph', text: 'B4RN confirms that the new installations have battery backup. It doesn’t say in the announcement which devices are backed up at each hall, how long they can run, or whether anyone has timed an outage. The headline is about designing for the lights going out, not evidence that a particular hall has already ridden through a power cut.' },
       ],
@@ -57,6 +57,6 @@ export const villageHall: Article = {
     { label: 'B4RN: Community Wi-Fi rollout reaches ten village halls (15 December 2026)', href: 'https://b4rn.org.uk/about-b4rn/news-events/b4rn-community-wi-fi-rollout-reaches-ten-village-halls' },
     { label: 'B4RN: How we connect you', href: 'https://b4rn.org.uk/how-we-build/how-we-connect' },
     { label: 'B4RN: How a fibre connection reaches a property', href: 'https://b4rn.org.uk/support/technical-support' },
-    { label: 'B4RN: Keeping a connection running during a power cut (PDF)', href: 'https://b4rn.org.uk/assets/documents/emergency-power-solutions.pdf' },
+    { label: 'B4RN: Power cuts, routers and digital phone service', href: 'https://support.b4rn.org.uk/support/solutions/articles/201000068373-power' },
   ],
 };
