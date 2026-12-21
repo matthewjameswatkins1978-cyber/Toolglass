@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<defs>
+<pattern id="gr" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#284780" stroke-opacity=".16" fill="none"/></pattern>
+<g id="score" stroke="currentColor" fill="none" stroke-width="2">
+<path d="M0 0h366v270H0z" fill="#faf3e1"/><path d="M36 47h294m-294 8h294m-294 8h294m-294 8h294m-294 8h294m-294 54h294m-294 8h294m-294 8h294m-294 8h294m-294 8h294m-294 39h294m-294 8h294m-294 8h294m-294 8h294m-294 8h294" opacity=".63"/>
+<path d="M138 47v32m115-32v32M142 133v32m109-32v32M170 204v32M302 204v32" stroke-width="3"/>
+<path d="M69 68V37m39 21V28m67 32V30m39 44V45m72 11V29m23 34V36M65 149v-30m51 34v-32m66 20v-31m44 35v-32m65 39v-30M79 222v-33m50 28v-31m65 41v-29m39 20v-37m43 47v-37" stroke-width="3"/>
+<path d="M69 68l-9 3m48-13-9 3m76-1-9 3m48 11-9 3m81-21-9 3m32 4-9 3M65 149l-9 3m60 1-9 3m75-15-9 3m53 1-9 3m74 4-9 3M79 222l-9 3m59-8-9 3m74 7-9 3m48-12-9 3m52 7-9 3" stroke-width="7" stroke-linecap="round"/>
+</g>
+</defs>
+<path fill="#f8f0dd" d="M0 0h960v600H0z"/><path fill="url(#gr)" d="M22 23h916v554H22z"/>
+<path fill="none" stroke="#284780" d="M22 23h916v554H22z M40 41h880v518H40z"/>
+<use href="#score" x="142" y="130" color="#2c4f8e" transform="rotate(-11 315 257)"/>
+<use href="#score" x="453" y="173" color="#252724"/>
+<path d="M718 377v32" stroke="#aa3b30" stroke-width="4"/>
+<circle cx="718" cy="392" r="27" fill="none" stroke="#aa3b30" stroke-width="2" stroke-dasharray="4 6"/>
+<path d="M729 424l31 47" fill="none" stroke="#aa3b30" stroke-width="2"/>
+<text x="487" y="515" font-family="Georgia,serif" fill="#252724" font-size="29" letter-spacing="2">SPOT THE NEW BAR LINE</text>
+</svg>
