@@ -1,3 +1,4 @@
+import { villageHall } from './village-hall';
 import { velvetFunk } from './velvet-funk';
 import { intergalacticArt } from './intergalactic-art';
 import { makingOfToolglass } from './making-of-toolglass';
@@ -240,6 +241,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  villageHall,
   velvetFunk,
   intergalacticArt,
   makingOfToolglass,

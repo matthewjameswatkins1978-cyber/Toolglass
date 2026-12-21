@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">
+<defs>
+<pattern id="roof" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><rect width="11" height="11" fill="#f3ebda"/><path d="M0 0V11 M5 0v11" stroke="#2b2b29" stroke-opacity=".34" stroke-width="1"/></pattern>
+<pattern id="earth" width="46" height="28" patternUnits="userSpaceOnUse"><path d="m3 8 11-3m12 13 8-2m-18 9 13-3" stroke="#4a4640" stroke-width="1" opacity=".44"/></pattern>
+<pattern id="brick" width="28" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h28M0 8h28M4 0v8m13 0v8" stroke="#4a4640" stroke-width="1" opacity=".30"/></pattern>
+<pattern id="fade" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 6h8" stroke="#244386" stroke-width="1" opacity=".13"/></pattern>
+</defs>
+<rect width="960" height="680" fill="#faf5e8"/>
+<rect x="27" y="26" width="906" height="627" fill="none" stroke="#373630" stroke-opacity=".45"/>
+<path d="M44 43h872v593H44z" fill="none" stroke="#837b67" stroke-width="1"/>
+<g fill="none" stroke="#2d2d29" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 441c130 19 269-14 437 0s223-14 361 2v153H80z" fill="url(#earth)" stroke="none"/>
+<path d="M86 454c89 9 133 2 183-1m477 0c41-4 87-3 134 5M85 469c121 13 152 0 209 3m396 7c48-9 115-9 189 0" stroke-width="1" opacity=".5"/>
+<path d="M271 278l154-139 148 139 185-66-135-131-198 58z" fill="url(#roof)" stroke-width="3"/>
+<path d="M420 152l147 136 199-71m-190 68V432l181-49V221M273 293v141h303m-304-141 150-138 153 134" stroke-width="3"/>
+<path d="M719 224v163m-14-149v151m-116-94v131m-13 6 179-47v11l-180 50-305-1v-12" fill="url(#brick)" stroke-width="2"/>
+<path d="M280 312h70v116h-70zm218 0h67v115h-67zM283 322h64m156 0h60m-281 91h65m155 0h61" fill="url(#brick)" stroke-width="1.5"/>
+<path d="M599 328l42-14v45l-42 13zM653 309l43-14v46l-43 14zM612 323v45m13-49v44m41-58v45m13-49v44" fill="#ded8c4" stroke-width="1.5"/>
+<path d="M352 425V294h143v131zm8-126h126m-124 111h123m-117-5h116M366 395h54m-50-7h46m-37 7v10m31-10v10" stroke-width="2"/>
+<path d="M415 204h16v25h-16zm-7 34h30m-36 7h42m-47 6h52" stroke-width="1.5"/>
+<path d="M156 378h61v68h-61zm7 7h47v21h-47zm8 66h30" fill="url(#brick)" stroke-width="2"/>
+<path d="M463 373h21v28h-21zm4 6h13m-13 6h13" fill="#faf5e8" stroke-width="1.5"/>
+</g>
+<g fill="none" stroke="#244386" stroke-linecap="round">
+<path d="M100 533h78v-85m0 85h255V420h38v-16" stroke="#faf5e8" stroke-width="13"/>
+<path d="M100 533h78v-85m0 85h255V420h38v-16" stroke-width="4"/>
+<path d="M447 355q28-31 56 0m-66-11q38-44 76 0m-86-11q48-57 96 0m-65 32q17-19 34 0" stroke-width="2" opacity=".78"/>
+<circle cx="100" cy="533" r="5" fill="#faf5e8" stroke-width="2"/><circle cx="433" cy="533" r="5" fill="#faf5e8" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#a24a33" stroke-width="3" stroke-linejoin="round"><path d="M473 400v50h123v-15"/><rect x="587" y="410" width="43" height="25" rx="2" fill="#faf5e8"/><path d="M593 409v-4h8v4m15 0v-4h8v4m-28 14h8m-4-4v8m14-4h8"/></g>
+<g font-family="Georgia,serif" font-size="24" fill="#373630"><text x="96" y="92" letter-spacing="4">THE VILLAGE HALL</text><text x="99" y="582" fill="#244386">Fibre carries the signal</text><text x="578" y="582" fill="#a24a33">Battery backs up the kit</text></g>
+<path d="M97 103h215m-214 492h760" stroke="#837b67" fill="none"/>
+</svg>
