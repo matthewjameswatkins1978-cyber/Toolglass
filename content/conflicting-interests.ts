@@ -84,6 +84,10 @@ export const conflictingInterests: Article = {
         },
         {
           "type": "paragraph",
+          "text": "Long before generative AI, the web had a thriving trade in what we now call slop. Churnalism and clickbait managed perfectly well without a large language model. We all know the sort of page: a promising headline, three sentences of actual information and an obstacle course of advertisements. The reader wanted a story; the publisher wanted a click. Generative AI can make the production of such material quicker and cheaper, but it did not invent the business model. If the click is the measure of success, a better machine for producing copy can simply become a more efficient means of pursuing the wrong objective."
+        },
+        {
+          "type": "paragraph",
           "text": "A conventional salesman has a certain amount of information and a finite capacity for experimentation. The software equivalent can, in conjunction with its surrounding infrastructure, perform statistical experiments across very large populations. Moreover, it can learn that the same intervention affects two customers quite differently."
         },
         {
