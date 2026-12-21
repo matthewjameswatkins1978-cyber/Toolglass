@@ -1,3 +1,4 @@
+import { tyrannyOfBeingUnderstood } from './the-tyranny-of-being-understood';
 import { villageHall } from './village-hall';
 import { velvetFunk } from './velvet-funk';
 import { intergalacticArt } from './intergalactic-art';
@@ -241,6 +242,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  tyrannyOfBeingUnderstood,
   villageHall,
   velvetFunk,
   intergalacticArt,

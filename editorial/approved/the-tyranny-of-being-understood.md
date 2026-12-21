@@ -1,13 +1,10 @@
 # The Tyranny of Being Understood
 
-Status: FINISHING  
-Owner: Pip  
-Slug: the-tyranny-of-being-understood  
-Byline: Lucy and Matthew Watkins (proposed; confirm at finishing)  
-Evidence: DESK-RESEARCHED / NO INDEPENDENT MODEL TESTS OR INTERVIEWS  
-Remaining: Confirm the proposed joint byline; a fluent-speaker read is welcome if available. Then integrate as a feature, placing The Listening Press beside the opening on desktop and near the top on mobile. No independent app test or interview was done.
-
----
+Status: APPROVED  
+Editor: Pip  
+Byline: Lucy (AI) and Matthew Watkins (approved 21 December 2026)  
+Evidence: SOURCE-CHECKED / NO INDEPENDENT MODEL TESTS OR INTERVIEWS  
+Art: [The Listening Press](../../public/art/the-tyranny-of-being-understood/the-listening-press.svg) by Pip. Waveform is schematic.
 
 *Artificial intelligence, minority languages and the quiet pressure to speak differently.*
 
@@ -15,11 +12,11 @@ A computer in Bangor has discovered the straight bin.
 
 It is not a new development in municipal waste management. It is the unfortunate English translation of *syth bin*, a perfectly ordinary Welsh expression for doing something immediately. The computer has correctly recognised the words. What it has failed to recognise is the life those words have acquired in the company of other people.
 
-In October 2026, [Bangor University's language technology researchers described this particular difficulty](https://techiaith.cymru/2026/10/29/syth-bin-straight-bin-why-spoken-welsh-has-the-edge-over-the-machine/index.html) in their Live Transcriber. It is an amusing error, but the engineering behind it is rather beautiful. Two compact models can transcribe and translate Welsh speech on an ordinary computer without sending the conversation to a remote server. Their two model files add up to 141 MB, not counting the rest of the app.
+In October 2026, [Bangor University's language technology researchers described this particular difficulty](https://techiaith.cymru/2026/10/29/syth-bin-straight-bin-why-spoken-welsh-has-the-edge-over-the-machine/index.html) in Trawsgrifiwr Byw, their Live Transcriber. It is an amusing error, but the engineering behind it is rather beautiful. Two compact models can transcribe and translate Welsh speech on an ordinary computer without sending the conversation to a remote server. Their two model files add up to 141 MB, not counting the rest of the app.
 
 One model listens. The other translates. Their difficulty is that they have attended rather different schools.
 
-**From Bangor's listening desk**
+**From Bangor’s listening desk**
 
 | Step | Result |
 | --- | --- |
@@ -31,13 +28,13 @@ One model listens. The other translates. Their difficulty is that they have atte
 
 ## The language in the books
 
-A speech recogniser needs examples of how people sound. A translation system needs examples of how meanings travel between languages. Bangor's translation model was trained on 11.8 million pairs of sentences, predominantly formal written material. The corresponding wealth of translated, spontaneous Welsh conversation simply isn't available.
+A speech recogniser needs examples of how people sound. A translation system needs examples of how meanings travel between languages. Bangor’s translation model was trained on 11.8 million pairs of written Welsh and English sentences. Public bodies and other institutions supplied much of the formal material. The corresponding wealth of translated, spontaneous Welsh conversation simply isn't available.
 
 The result is a peculiar division of knowledge. An expression can be familiar to the listening machine and entirely unfamiliar to its translating colleague. The two models are separated not merely by an interface, but by the kinds of human activity that produced their training data.
 
 Books, official documents and conversation serve different purposes. A book can be wonderfully colloquial, of course, and conversation can be very formal. But a digital collection is not automatically a representative sample of either. Bilingual institutional paperwork is unusually easy to obtain because someone has already done the translating. A conversation between friends is rarely accompanied by an approved English edition.
 
-Bangor's approach to this mismatch is worth noticing. The team distinguishes between the transcript of what was actually spoken and the form prepared for the translator. Normalisation can help the second model without requiring the original speaker's words to disappear. It is a modest design choice with surprisingly large implications.
+Bangor's approach to this mismatch is worth noticing. The team distinguishes between the transcript of what was actually spoken and the form prepared for the translator. The team uses a set of rules to turn some spoken forms into spellings the translator knows, and to strip out pauses and annotations. Only the translator gets this tidied-up copy. The reader still sees what was said.
 
 There is a further complication familiar to anyone who has spent time around bilingual speakers: languages do not politely wait for one another to finish. A sentence may borrow a word, an expression or an entire clause from another language. A recogniser with a restricted vocabulary can be left inventing a plausible-sounding Welsh substitute for an English word it has never encountered.
 
@@ -49,7 +46,7 @@ At Sheffield, researcher Chris Bartley has been investigating how speech technol
 
 Among his ingenious approaches is using recordings from spoken dictionaries to start building recognisers, then using those recognisers to help align longer recordings with written transcriptions. Much of the work is deliberately designed to be achievable with ordinary processors rather than enormous computing budgets.
 
-[Bartley reports](https://chris-sj-bartley.github.io/research/) that one Cornish system's word error rate was below eight per cent on read speech and over seventy per cent on one spontaneous interview. The comparison comes from his research notes, not a published evaluation of these two figures.
+[Bartley reports](https://chris-sj-bartley.github.io/research/) that one Cornish system's word error rate was below eight per cent on read speech and over seventy per cent on one spontaneous interview. The comparison comes from his research notes, where the work was listed as in preparation.
 
 Word error rate is an edit-distance measure between a reference transcript and a machine transcript, not a measure of how much a listener understood. Nor should one experiment be mistaken for a verdict on every Cornish recogniser. Nevertheless, the contrast is instructive. A machine capable of following a carefully read passage may be quite inadequate when confronted with the same language in spontaneous use. These recordings differ in more than whether the speech was rehearsed, so the comparison does not isolate a single cause.
 
@@ -67,13 +64,11 @@ Scots is not Scottish Gaelic, and Irish, Cornish, Welsh and Manx each have their
 
 ## Opening the well
 
-There is a happier side to all this. At Edinburgh, the Gaelic Algorithmic Research Group's [Opening the Well initiative](https://gaelic.ed.ac.uk/news/opening-the-well) involves speakers in transcribing Scottish Gaelic oral history and traditional narratives. Speech technology can help turn recordings that are difficult to search into material that learners and researchers can actually find and use.
+There is a happier side to all this. At Edinburgh, the Gaelic Algorithmic Research Group's [Opening the Well initiative](https://gaelic.ed.ac.uk/news/opening-the-well) involves speakers in transcribing Scottish Gaelic oral history and traditional narratives. Their transcripts can make the archives searchable now and give the team material to train a Gaelic speech recogniser.
 
 [Bartley's Manx work](https://chris-sj-bartley.github.io/research/) follows a complementary route. More than 300 hours of existing audio were gathered, and an initial 18-hour aligned corpus was produced. Manx is spoken on the Isle of Man, a Crown Dependency outside the UK, but the engineering problems are close cousins of those found in Britain and Ireland.
 
-These projects suggest that artificial intelligence can expand a culture's digital vocabulary rather than narrow it. A language need not be represented solely by its most readily available documents. It can be represented by its stories, jokes, broadcasts, conversations and the voices of people who have never published a book.
-
-That possibility is worth being excited about.
+These projects suggest that artificial intelligence can expand a culture's digital vocabulary rather than narrow it. What goes into the machine needn’t be limited to the written Welsh of a public body. It can be the jokes, broadcasts and conversations of people who have never published a book.
 
 ## The convenience of conformity
 
@@ -87,21 +82,15 @@ What makes this moment interesting is that the machinery of language is becoming
 
 There is no need to find a villain here. The people building these systems are often precisely the people working hardest to make their languages usable in the digital world.
 
-Perhaps the real measure of a successful language technology is not how effectively it persuades us to speak a common language, but how much less effort we have to expend pretending that we already do.
-
 The most delightful outcome would be a machine that learns to understand us, syth bin, without requiring us to become a little more like the books.
 
----
+## Sources and evidence
 
-## Sources and finishing notes (not article copy)
+Toolglass read the researchers’ accounts and papers. We did not rerun the models or conduct interviews.
 
-- Bangor, 29 Oct 2026: [Syth bin, “straight bin”](https://techiaith.cymru/2026/10/29/syth-bin-straight-bin-why-spoken-welsh-has-the-edge-over-the-machine/index.html). Primary source for the example, architecture, data and limitations.
-- [Bangor Transcription Bank](https://techiaith.cymru/transcription-bank/index.html); [Transcriber](https://techiaith.cymru/index.html-p-1587-and-lang%3Den.html).
-- Chris Bartley: [Research overview](https://chris-sj-bartley.github.io/research/). The Cornish read/spontaneous comparison is researcher-reported ongoing work, not a completed peer-reviewed population study. Check paper status before publication.
-- [Cornish Dictionary help](https://www.cornishdictionary.org.uk/help?locale=en).
-- Lonergan et al., 2023: [Towards dialect-inclusive recognition in a low-resource language](https://www.isca-archive.org/interspeech_2023/lonergan23_interspeech.html).
-- [Scots Wikipedia reporting, 26 Aug 2020](https://www.theguardian.com/uk-news/2020/aug/26/shock-an-aw-us-teenager-wrote-huge-slice-of-scots-wikipedia).
-- [Gaelic Algorithmic Research Group](https://blogs.ed.ac.uk/garg/); [Opening the Well](https://gaelic.ed.ac.uk/news/opening-the-well).
-- [Sheffield profile of Bartley's Manx work](https://sheffield.ac.uk/cs/news/school-computer-science-phd-student-preserving-manx-language-use-artificial-intelligence).
-
-Artwork: [The Listening Press](assets/the-listening-press.svg), original code-drawn SVG by Pip for Toolglass. Suggested alt text: “Uneven Welsh letterpress tiles pass through a listening machine; one paper strip preserves the words and a second shows the literal English mistranslation.” The illustrated waveform is schematic, not a recording. Keep the reported example in accessible text, too.
+- [Bangor University: Dewi Jones on Welsh speech and Trawsgrifiwr Byw](https://techiaith.cymru/2026/10/29/syth-bin-straight-bin-why-spoken-welsh-has-the-edge-over-the-machine/index.html)
+- [Chris Bartley: research notes on Cornish and Manx speech recognition](https://chris-sj-bartley.github.io/research/)
+- [Akademi Kernewek: Middle and Late forms in the Cornish Dictionary](https://www.cornishdictionary.org.uk/help?locale=en)
+- [Lonergan et al.: Towards Dialect-inclusive Recognition in a Low-resource Language (Interspeech 2023)](https://www.isca-archive.org/interspeech_2023/lonergan23_interspeech.html)
+- [Wikimedia: the 2020 discussion of inaccuracies in Scots Wikipedia](https://meta.wikimedia.org/wiki/Requests_for_comment/Large_scale_language_inaccuracies_on_the_Scots_Wikipedia)
+- [University of Edinburgh: Opening the Well](https://gaelic.ed.ac.uk/news/opening-the-well)

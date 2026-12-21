@@ -2487,3 +2487,5 @@ footer > a:not(.footer-brand) {
 .article-closing-plate { max-width: 27rem; margin: 2rem 0; }
 .magazine-article .magazine-pullquote--large { font-size: clamp(31px, 4.2vw, 45px); }
 .magazine-article .magazine-pullquote--primary { font-size: clamp(33px, 4.5vw, 48px); }
+
+.welsh-speech-feature.article-with-side-art > aside .editorial-art img { aspect-ratio: 960 / 530; }
