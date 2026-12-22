@@ -51,6 +51,50 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "pdfposter",
+  "name": "pdfposter",
+  "category": "Printing / PDF utilities",
+  "headline": "A poster bigger than your printer",
+  "summary": "Enlarge a single PDF page and divide it across ordinary printer sheets.",
+  "what": "Hartmut Goebel’s command-line utility scales a PDF page and tiles it across a chosen paper size.",
+  "replaces": "Manually cropping and positioning sections of a large drawing on separate sheets.",
+  "notReplaces": "A page-layout application or a physical print proof.",
+  "audience": "Anyone making a rehearsal-room chart, community notice or large drawing on an ordinary printer.",
+  "platforms": "Python; Windows and GNU/Linux installation documented",
+  "licence": "GPL-3.0-or-later",
+  "version": "0.9.1 (3 August 2025)",
+  "sources": [
+    {
+      "label": "Project documentation",
+      "url": "https://pdfposter.readthedocs.io/en/stable/"
+    },
+    {
+      "label": "Release and licence metadata",
+      "url": "https://pypi.org/project/pdfposter/"
+    }
+  ],
+  "catch": "Check the PDF page boundary and printer scaling; a digital tile is not a guarantee of a correctly sized paper poster.",
+  "paragraphs": [],
+  "nextTest": "Tile a synthetic A4 page across four A4 sheets and check the page count, quadrant order and reference-line scale.",
+  "status": "SCOUTED",
+  "evidenceStatus": "PREVIEW / NOT TESTED",
+  "evidenceNote": "Independent source-led preview. No successful installation or runtime test.",
+  "reviewedDate": "20 December 2026",
+  "intro": [
+    "The drawing fits the noticeboard. It just doesn’t fit the printer. Hartmut Goebel’s pdfposter has a pleasingly narrow job: turn one PDF page into a poster made of ordinary sheets."
+  ],
+  "sections": [
+    {
+      "heading": "One drawing, several sheets",
+      "paragraphs": [
+        "Specify the finished size or a scale factor and the utility calculates the tiles. The interesting detail in its documentation is that the output pages share the scaled page’s data stream rather than each carrying another complete copy of the drawing.",
+        "The default input boundary is the PDF’s TrimBox. That is worth checking on artwork with bleed. And when it comes to paper, the printer’s own margins and fit-to-page settings can still spoil the dimensions."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We read the project documentation and release metadata. Installation did not succeed in our test environment; no digital output or physical print was verified."
+},
+{
   "slug": "bitpont-practice-server",
   "name": "Bitpont Practice Server",
   "category": "Developer tools / payment simulation",
