@@ -1,3 +1,4 @@
+import { princeArticle } from './the-woman-who-kept-computer-art';
 import { tyrannyOfBeingUnderstood } from './the-tyranny-of-being-understood';
 import { villageHall } from './village-hall';
 import { velvetFunk } from './velvet-funk';
@@ -242,6 +243,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  princeArticle,
   tyrannyOfBeingUnderstood,
   villageHall,
   velvetFunk,

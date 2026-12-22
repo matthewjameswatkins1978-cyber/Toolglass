@@ -35,6 +35,8 @@ a publishing commitment. Existing rows retain their historical labels.
 | Change One Line and See What Moves | change-one-line-and-see-what-moves | Detour | SOURCE-CHECKED / ORIGINAL BROWSER DEMO | yes | Pip | INTEGRATED | /articles/change-one-line-and-see-what-moves/ | 15 December 2026 |
 | The Tyranny of Being Understood | the-tyranny-of-being-understood | Feature | SOURCE-CHECKED / NO INDEPENDENT MODEL TESTS OR INTERVIEWS | yes | Pip | APPROVED | /articles/the-tyranny-of-being-understood/ | — |
 
+| The Woman Who Kept Computer Art | the-woman-who-kept-computer-art | Person Profile | SOURCE-CHECKED / NO INTERVIEW | yes | Pip | APPROVED | /articles/the-woman-who-kept-computer-art/ | — |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.
