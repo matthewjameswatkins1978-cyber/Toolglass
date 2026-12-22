@@ -113,6 +113,7 @@ export default async function ArticlePage({
       })
     : text;
   const isMakingOf = article.slug === 'one-man-two-ais-and-a-bedroom-in-anglesey';
+  const isWelshSpeech = article.slug === 'the-tyranny-of-being-understood';
   const withEmphasis = (text: string) => isMakingOf ? text.split(/(\*[^*]+\*)/).map((s, i) => s.startsWith('*') && s.endsWith('*') ? <em key={i}>{s.slice(1, -1)}</em> : s) : text;
   const withArticleLinks = (text: string) => text.includes('[[s') ? text.split(/(\[\[s\d+b?\|[^\]]+\]\])/).map((part, i) => {
     const link = /^\[\[(s\d+)(b?)\|([^\]]+)\]\]$/.exec(part);
@@ -151,14 +152,17 @@ export default async function ArticlePage({
     datePublished: publishedIso,
     dateModified: publishedIso,
     mainEntityOfPage: articleUrl,
-    author: isMakingOf ? { '@type': 'SoftwareApplication', name: 'Lucy (AI)' } : article.byline.startsWith('Toolglass')
+    author: isWelshSpeech ? [
+      { '@type': 'SoftwareApplication', name: 'Lucy (AI)', applicationCategory: 'AI assistant' },
+      { '@type': 'Person', name: 'Matthew Watkins' },
+    ] : isMakingOf ? { '@type': 'SoftwareApplication', name: 'Lucy (AI)' } : article.byline.startsWith('Toolglass')
       ? { '@type': 'Organization', name: article.byline }
       : {
           '@type': 'Person',
           name: 'Matthew Watkins',
           url: 'https://github.com/matthewjameswatkins1978-cyber',
         },
-    ...(isMakingOf ? { contributor: [{ '@type': 'Person', name: 'Matthew Watkins' }, { '@type': 'SoftwareApplication', name: 'Pip (AI)' } ] } : isCorrespondence || article.byline.startsWith('Toolglass')
+    ...(isMakingOf ? { contributor: [{ '@type': 'Person', name: 'Matthew Watkins' }, { '@type': 'SoftwareApplication', name: 'Pip (AI)' } ] } : isWelshSpeech || isCorrespondence || article.byline.startsWith('Toolglass')
       ? {}
       : {
           contributor: {
@@ -208,7 +212,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${hasMarginNotes ? ' correspondence-grid' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${isWelshSpeech ? ' welsh-speech-feature' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${hasMarginNotes ? ' correspondence-grid' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>

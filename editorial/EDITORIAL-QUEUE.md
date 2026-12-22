@@ -33,6 +33,7 @@ a publishing commitment. Existing rows retain their historical labels.
 | ossuary | ossuary | Software Preview | PREVIEW / NOT TESTED | yes | Pip | INTEGRATED | /reviews/ossuary/ | 12 December 2026 |
 
 | Change One Line and See What Moves | change-one-line-and-see-what-moves | Detour | SOURCE-CHECKED / ORIGINAL BROWSER DEMO | yes | Pip | INTEGRATED | /articles/change-one-line-and-see-what-moves/ | 15 December 2026 |
+| The Tyranny of Being Understood | the-tyranny-of-being-understood | Feature | SOURCE-CHECKED / NO INDEPENDENT MODEL TESTS OR INTERVIEWS | yes | Pip | APPROVED | /articles/the-tyranny-of-being-understood/ | — |
 
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
