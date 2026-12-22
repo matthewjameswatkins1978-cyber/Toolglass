@@ -1,0 +1,53 @@
+{
+  "schema": "simon.cartridge.v1",
+  "metadata": {
+    "title": "Velvet Funk",
+    "author": "Simon Project (Baby Collection)",
+    "license": "MIT",
+    "description": "Living musical engraving for Velvet Funk (98 BPM, 9 bars, seed 77).",
+    "version": "0.1.0",
+    "tags": [
+      "greyhound",
+      "velvet-funk",
+      "cross-media"
+    ]
+  },
+  "source": "// Greyhound 0.1 Featured Exhibit: Velvet Funk Living Musical Engraving\n// Driven by checked Simon computation synchronized to Velvet Funk's 98 BPM score cues,\n// structural sections, rhythmic impulses, RMS energy, and WAV spectral centroid.\n\ntype VelvetFrame = {\n  t_sec: num,\n  beat: num,\n  section: text,\n  bass_pitch: num,\n  bass_vel: num,\n  kick: num,\n  snare: num,\n  hihat: num,\n  lead_pitch: num,\n  lead_vel: num,\n  chord_energy: num,\n  rms_energy: num,\n  spectral_brightness: num,\n  density: num,\n  palette: text\n}\n\ntype VelvetCtx = {\n  t_sec: num,\n  beat: num,\n  section: text,\n  bass_pitch: num,\n  bass_vel: num,\n  kick: num,\n  snare: num,\n  hihat: num,\n  lead_pitch: num,\n  lead_vel: num,\n  chord_energy: num,\n  rms_energy: num,\n  spectral_brightness: num,\n  density: num,\n  c_bass: text,\n  c_kick: text,\n  c_snare: text,\n  c_hat: text,\n  c_lead: text,\n  sides: num,\n  hat_count: num,\n  lead_pts: num,\n  corona_rays: num\n}\n\nfn palette_bass(p: text) -> text {\n  if p == \"cobalt-ink\" { \"#4e8df5\" } else { if p == \"vermilion\" { \"#e25d43\" } else { \"#d49b38\" } }\n}\n\nfn palette_kick(p: text) -> text {\n  if p == \"cobalt-ink\" { \"#7ab3ff\" } else { if p == \"vermilion\" { \"#f28f52\" } else { \"#f4b942\" } }\n}\n\nfn palette_snare(p: text) -> text {\n  if p == \"cobalt-ink\" { \"#c5dcff\" } else { if p == \"vermilion\" { \"#ffd1b3\" } else { \"#ede2c8\" } }\n}\n\nfn palette_hat(p: text) -> text {\n  if p == \"cobalt-ink\" { \"#3b679e\" } else { if p == \"vermilion\" { \"#994538\" } else { \"#8c7448\" } }\n}\n\nfn palette_lead(p: text) -> text {\n  if p == \"cobalt-ink\" { \"#6ee7d8\" } else { if p == \"vermilion\" { \"#ffcf56\" } else { \"#e86a4a\" } }\n}\n\nfn section_sides(sec: text, bass_pitch: num) -> num {\n  let pitch_mod = math.mod(abs(bass_pitch), 3)\n  if sec == \"B\" { 5 + pitch_mod } else { if sec == \"C\" { 7 + pitch_mod } else { if sec == \"fill\" { 9 } else { 6 + pitch_mod } } }\n}\n\nfn bass_ring_seg(idx: num, ctx: VelvetCtx) -> list<action> {\n  let two_pi = 2 * math.pi()\n  let rot = ctx.beat * 0.14 + ctx.bass_pitch * 0.05\n  let r_base = if ctx.section == \"B\" { 42 } else { 52 }\n  let r = r_base + ctx.bass_vel * 14 + ctx.chord_energy * 7 + ctx.rms_energy * 9\n  let a0 = (idx / ctx.sides) * two_pi + rot\n  let a1 = ((idx + 1) / ctx.sides) * two_pi + rot\n  let x1 = cos(a0) * r\n  let y1 = sin(a0) * r\n  let x2 = cos(a1) * r\n  let y2 = sin(a1) * r\n  let w = 1.3 + ctx.bass_vel * 2.0 + ctx.rms_energy * 0.9\n  [gfx.segment(x1, y1, x2, y2, ctx.c_bass, w)]\n}\n\nfn kick_spoke_seg(idx: num, ctx: VelvetCtx) -> list<action> {\n  if ctx.kick < 0.05 { [] } else {\n    let two_pi = 2 * math.pi()\n    let a = (idx / ctx.sides) * two_pi + ctx.beat * 0.14 + ctx.bass_pitch * 0.05\n    let r_in = 14 + ctx.kick * 10\n    let r_out = 36 + ctx.kick * 26 + ctx.rms_energy * 8\n    [gfx.segment(cos(a) * r_in, sin(a) * r_in, cos(a) * r_out, sin(a) * r_out, ctx.c_kick, 1.2 + ctx.kick * 2.2)]\n  }\n}\n\nfn snare_hatch_seg(idx: num, ctx: VelvetCtx) -> list<action> {\n  if ctx.snare < 0.06 { [] } else {\n    let spread = if ctx.section == \"fill\" { 82 } else { 62 }\n    let offset = (idx - 3) * 14\n    let span_len = (18 + ctx.snare * 34) * (if ctx.section == \"fill\" { 1.25 } else { 1.0 })\n    let x1 = offset - span_len * 0.5\n    let y1 = -spread * 0.45 + offset * 0.25\n    let x2 = offset + span_len * 0.5\n    let y2 = spread * 0.45 + offset * 0.25\n    [gfx.segment(x1, y1, x2, y2, ctx.c_snare, 0.9 + ctx.snare * 1.6)]\n  }\n}\n\nfn hat_tick_seg(idx: num, ctx: VelvetCtx) -> list<action> {\n  let two_pi = 2 * math.pi()\n  let a = (idx / ctx.hat_count) * two_pi - ctx.beat * (0.06 + ctx.spectral_brightness * 0.05)\n  let r0 = 86 + ctx.rms_energy * 4\n  let tick_len = 3.5 + ctx.hihat * 10 + ctx.spectral_brightness * 6\n  let r1 = r0 + tick_len\n  let w = 0.7 + ctx.hihat * 1.1 + ctx.spectral_brightness * 0.5\n  [gfx.segment(cos(a) * r0, sin(a) * r0, cos(a) * r1, sin(a) * r1, ctx.c_hat, w)]\n}\n\nfn spectral_corona_seg(idx: num, ctx: VelvetCtx) -> list<action> {\n  let two_pi = 2 * math.pi()\n  let a0 = (idx / ctx.corona_rays) * two_pi + ctx.beat * 0.22\n  let flare = 6 + ctx.spectral_brightness * 22 + ctx.rms_energy * 8\n  let r_inner = 22 + ctx.rms_energy * 6\n  let r_outer = r_inner + flare\n  let skew = (ctx.spectral_brightness - 0.3) * 0.18\n  let x1 = cos(a0) * r_inner\n  let y1 = sin(a0) * r_inner\n  let x2 = cos(a0 + skew) * r_outer\n  let y2 = sin(a0 + skew) * r_outer\n  let w = 0.65 + ctx.spectral_brightness * 1.35\n  [gfx.segment(x1, y1, x2, y2, ctx.c_snare, w)]\n}\n\nfn lead_wave_seg(idx: num, ctx: VelvetCtx) -> list<action> {\n  let u0 = (idx / ctx.lead_pts) * 2 - 1\n  let u1 = ((idx + 1) / ctx.lead_pts) * 2 - 1\n  let amp = 7 + ctx.lead_vel * 22 + ctx.spectral_brightness * 6\n  let freq = 2.2 + (ctx.lead_pitch + 12) * 0.08 + ctx.spectral_brightness * 0.9\n  let y_shift = -ctx.lead_pitch * 0.9\n  let x1 = u0 * 78\n  let x2 = u1 * 78\n  let y1 = y_shift + sin(u0 * freq + ctx.beat * 0.9) * amp\n  let y2 = y_shift + sin(u1 * freq + ctx.beat * 0.9) * amp\n  let w = 1.2 + ctx.lead_vel * 2.1\n  [gfx.segment(x1, y1, x2, y2, ctx.c_lead, w)]\n}\n\non render(e: VelvetFrame) -> list<action> {\n  let sides = section_sides(e.section, e.bass_pitch)\n  let hat_count = 12 + e.density * 8\n  let lead_pts = 10 + e.density * 6\n  let snare_count = if e.section == \"fill\" { 7 } else { 3 + e.density }\n  let corona_rays = 6 + e.density * 4\n  let ctx = {\n    t_sec: e.t_sec,\n    beat: e.beat,\n    section: e.section,\n    bass_pitch: e.bass_pitch,\n    bass_vel: e.bass_vel,\n    kick: e.kick,\n    snare: e.snare,\n    hihat: e.hihat,\n    lead_pitch: e.lead_pitch,\n    lead_vel: e.lead_vel,\n    chord_energy: e.chord_energy,\n    rms_energy: e.rms_energy,\n    spectral_brightness: e.spectral_brightness,\n    density: e.density,\n    c_bass: palette_bass(e.palette),\n    c_kick: palette_kick(e.palette),\n    c_snare: palette_snare(e.palette),\n    c_hat: palette_hat(e.palette),\n    c_lead: palette_lead(e.palette),\n    sides: sides,\n    hat_count: hat_count,\n    lead_pts: lead_pts,\n    corona_rays: corona_rays\n  }\n  let bass_segs = range(0, sides) |> map_ctx(ctx, bass_ring_seg) |> flatten()\n  let kick_segs = range(0, sides) |> map_ctx(ctx, kick_spoke_seg) |> flatten()\n  let snare_segs = range(0, snare_count) |> map_ctx(ctx, snare_hatch_seg) |> flatten()\n  let hat_segs = range(0, hat_count) |> map_ctx(ctx, hat_tick_seg) |> flatten()\n  let corona_segs = range(0, corona_rays) |> map_ctx(ctx, spectral_corona_seg) |> flatten()\n  let lead_segs = range(0, lead_pts) |> map_ctx(ctx, lead_wave_seg) |> flatten()\n  let kf_bass = anim.keyframe(0, 1, cos(e.beat * 0.7) * (24 + e.bass_vel * 20), sin(e.beat * 0.7) * (24 + e.bass_vel * 20), 0.9 + e.kick * 0.8 + e.rms_energy * 0.3, 0, ctx.c_kick)\n  let kf_lead = anim.keyframe(0, 1, sin(e.beat * 1.1) * 42, -e.lead_pitch * 0.9, 0.7 + e.lead_vel * 0.9 + e.spectral_brightness * 0.4, 0, ctx.c_lead)\n  concat(concat(concat(bass_segs, kick_segs), concat(snare_segs, hat_segs)), concat(corona_segs, concat(lead_segs, [kf_bass, kf_lead])))\n}\n",
+  "modules": [],
+  "libraries": [
+    "std.text",
+    "std.math",
+    "std.time",
+    "std.rand",
+    "std.gfx",
+    "std.music",
+    "std.pattern",
+    "std.scene"
+  ],
+  "capabilities": {
+    "required": [
+      "gfx.segment",
+      "anim.keyframe"
+    ]
+  },
+  "presentation": {
+    "entryEvent": "render",
+    "canvas": {
+      "width": 640,
+      "height": 480,
+      "background": "#111318"
+    },
+    "role": "exhibit"
+  },
+  "resources": {
+    "maxFuel": 120000,
+    "maxAllocations": 60000,
+    "maxActions": 320,
+    "maxStateBytes": 16384,
+    "maxActionPayloadBytes": 32768,
+    "maxCallDepth": 64
+  },
+  "seed": 77,
+  "initialState": null,
+  "assets": {}
+}

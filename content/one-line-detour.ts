@@ -12,7 +12,7 @@ export const oneLineDetour: Article = {
   "thesis": "A drawing is easier to understand when you can change one instruction and see exactly what it did.",
   "intro": [
     "Slide a round window across a sheet of striped paper and the stripes seem to move. They haven’t budged. You’ve just changed which part of the sheet you can see.",
-    "That’s a useful thing to learn about SVG, the format that describes pictures as shapes and instructions. But it’s considerably more fun to move the window than to read the definition of a clipping path."
+    "Try sliding the window in the demo below. In SVG, the circle is a clipping path: it decides which bits of the drawing you see. It doesn’t tell the stripes where to go."
   ],
   "sections": [
     {
@@ -26,7 +26,7 @@ export const oneLineDetour: Article = {
       "heading": "Put one number in charge of a window",
       "paragraphs": [
         "Our little version uses a different drawing and runs in a browser, without Emacs. In the demo linked below, changing cx moves the centre of the circle sideways. The diagonal lines stay fixed. Watch which line disappears at one edge and which one comes in at the other.",
-        "That is the whole toy. Ochs’s own examples go further: he reuses groups of shapes and marks the control points of a curve. Start with his short clips if you want to follow those experiments without installing anything."
+        "Slide the circle until a stripe slips out of sight. Slide it back. The stripe is right where you left it."
       ]
     }
   ],

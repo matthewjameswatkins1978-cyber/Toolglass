@@ -1,23 +1,21 @@
-import { intelligenceArticle } from '@/content/intelligence-feature';
 import { reviews } from '@/content/reviews';
-import { articles } from '@/content/articles-all';
 import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
 import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
+import CtrlAltDespise from '@/components/CtrlAltDespise';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
 import { escalationComic as comic } from '@/content/resolve-comic';
 import { frontPageEdition } from '@/content/front-page-edition';
 
 const atlas = reviews.find((review) => review.slug === 'atlas')!;
-const coverProfile = articles.find((article) => article.slug === 'mark-tarver-and-the-art-of-thinking-otherwise')!;
 
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
 export default function Home() {
-  const { cover: coverLead, cards, findShelf, notebook, archive, overlooked, press } = frontPageEdition();
+  const { cover: coverLead, top, cards, findShelf, notebook, archive, overlooked, press } = frontPageEdition();
   return (
     <>
       <div className="issue-line">
@@ -50,26 +48,22 @@ export default function Home() {
         </div>
         {coverLead.heroImage && <EditorialArt {...coverLead.heroImage} priority />}
       </section>
-      <section className="notebook-feature" aria-labelledby="architecture-feature">
-        <div>
-          <p className="eyebrow">THE ARCHITECTURE OF INTELLIGENCE / 01</p>
-          <h2 id="architecture-feature">{intelligenceArticle.title}</h2>
-          <p>{intelligenceArticle.summary}</p>
-          <a className="read-link" href={sitePath(`/articles/${intelligenceArticle.slug}/`)}>Read the feature ↗</a>
-        </div>
-        {intelligenceArticle.heroImage && <EditorialArt {...intelligenceArticle.heroImage} />}
-      </section>
-      <section className="notebook-feature">
-        <div>
-          <p className="eyebrow">{coverProfile.kicker}</p>
-          <h2>{coverProfile.title}</h2>
-          <p>{coverProfile.summary}</p>
-          <a className="read-link" href={sitePath(`/articles/${coverProfile.slug}`)}>
-            Read the profile ↗
-          </a>
-        </div>
-        {coverProfile.heroImage && <EditorialArt {...coverProfile.heroImage} />}
-      </section>
+      {top.map(({ article, fresh }) => (
+        <section
+          key={article.slug}
+          className="notebook-feature"
+          aria-labelledby={`front-feature-${article.slug}`}
+          data-front-pick={fresh ? 'recent' : 'editors'}
+        >
+          <div>
+            <p className="eyebrow">{fresh ? 'NEW ON TOOLGLASS' : 'FROM THE EDITORS'} / {article.kicker}</p>
+            <h2 id={`front-feature-${article.slug}`}>{article.title}</h2>
+            <p>{article.summary}</p>
+            <a className="read-link" href={sitePath(`/articles/${article.slug}/`)}>Read the piece ↗</a>
+          </div>
+          {article.heroImage && <EditorialArt {...article.heroImage} />}
+        </section>
+      ))}
       <section className="section">
         <div className="section-title">
           <h2>
@@ -97,7 +91,10 @@ export default function Home() {
       </section>
       <section className="three-best" id="three-of-the-best" aria-labelledby="three-best-heading">
         <header>
-          <h2 id="three-best-heading">Three of the Best</h2>
+          <div>
+            <h2 id="three-best-heading">Three of the Best</h2>
+            <p className="three-best-strapline">Three websites worth a wander.</p>
+          </div>
           <time className="eyebrow" dateTime={threeOfTheBest.date}>{threeOfTheBest.label}</time>
         </header>
         <ul>
@@ -174,6 +171,7 @@ export default function Home() {
           </dl>
         </aside>
       </section>
+      <CtrlAltDespise />
       <section className="radar-pulse" aria-labelledby="radar-pulse-heading">
         <div className="section-title"><h2 id="radar-pulse-heading">Latest from Radar <i>/ fresh signals</i></h2><a href={sitePath('/radar')}>Open the observatory ↗</a></div>
         <div className="radar-pulse-grid">{radarEntries.slice(0, 3).map((entry) => <a href={sitePath(`/radar/${entry.slug}`)} key={entry.slug}><span className="eyebrow">{entry.status} / {entry.category}</span><h3>{entry.headline}</h3><p>{entry.standfirst}</p><span className="story-arrow">↗</span></a>)}</div>
@@ -278,7 +276,15 @@ export default function Home() {
             You don’t have to be an expert or a professional writer. Curiosity is
             a perfectly adequate qualification.
           </p>
+          <p>
+            Contributions are unpaid for now. If we publish your piece or cover
+            something you’ve made, we’ll credit you and link to your website.
+          </p>
           <p>We’re selective about what we publish, but we’re always interested in hearing from you.</p>
+          <p>
+            <a href={sitePath('/submit/#disagree-with-us')}>Disagree with us?</a>{' '}
+            We’re looking for a sceptical voice for a regular, unpaid column.
+          </p>
           <p>
             <a href={sitePath('/submit')}>How to send us something</a>
             {' · '}

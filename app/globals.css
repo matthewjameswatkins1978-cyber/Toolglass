@@ -2160,6 +2160,7 @@ footer > a:not(.footer-brand) {
   justify-content: space-between;
 }
 .three-best h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.three-best .three-best-strapline { margin: .15rem 0 0; font-size: .88rem; }
 .three-best ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2375,6 +2376,119 @@ footer > a:not(.footer-brand) {
 .review-prints-grid .editorial-art { margin-bottom:8px; }
 .review-prints-grid .editorial-art img { aspect-ratio:auto; object-fit:contain; }
 @media (max-width:650px) { .review-prints-grid { grid-template-columns:1fr; gap:24px; } }
+
+.toast-patent-plate .editorial-art img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.toast-documentary {
+  margin-block-start: 3rem;
+  border-block-start: 2px solid var(--ink);
+  padding-block-start: 1.4rem;
+}
+
+.toast-documentary figure {
+  border-inline-start: 2px solid var(--ink);
+  padding-inline-start: .75rem;
+}
+
+.toast-release ul {
+  padding-inline-start: 1.1em;
+  margin-block: .55rem 0;
+}
+
+.prose .toast-release h2 {
+  font-size: 1.05rem;
+  margin-block: .35rem;
+}
+
+.satire-series-note {
+  border-block-start: 1px dotted var(--ink);
+  padding-block-start: 1rem;
+}
+
+/* A small editorial box, not a second cover. */
+.ctrl-alt-despise {
+  background: #eeeee5;
+  border: 1px solid var(--line);
+  border-block-start: 4px solid var(--blue);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr);
+  gap: clamp(1.15rem, 4vw, 3.3rem);
+  margin: clamp(1.75rem, 4vw, 3rem) auto;
+  max-width: 900px;
+  padding: clamp(1rem, 3vw, 1.85rem);
+  scroll-margin-top: 1.5rem;
+}
+.ctrl-alt-despise h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  margin-block: .4rem .45rem;
+}
+.ctrl-alt-despise__strap { font-size: .875rem; }
+.ctrl-alt-despise__keys {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-block-start: .85rem;
+}
+.ctrl-alt-despise__keys span {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 currentColor;
+  padding: .12rem .55rem;
+  font: 500 .75rem/1.5 var(--mono);
+}
+.ctrl-alt-despise__keys span:last-child { color: #8f301d; }
+.ctrl-alt-despise__copy {
+  border-inline-start: 1px dotted var(--ink);
+  padding-inline-start: clamp(1rem, 2.5vw, 1.75rem);
+  font-size: .9375rem;
+}
+.ctrl-alt-despise__copy figure { margin: 0 0 .6rem; }
+.ctrl-alt-despise__copy blockquote {
+  font: 400 clamp(1.45rem, 2.3vw, 2rem)/1.07 var(--serif);
+  margin: 0;
+}
+.ctrl-alt-despise__copy figcaption {
+  font: 400 .75rem/1.5 var(--mono);
+  margin-block-start: .35rem;
+}
+.ctrl-alt-despise__reply {
+  color: #8f301d;
+  font-weight: 700;
+  margin-block: .55rem;
+}
+.ctrl-alt-despise .read-link { display: inline-block; margin: 0; }
+@media (max-width: 670px) {
+  .ctrl-alt-despise { grid-template-columns: minmax(0, 1fr); }
+  .ctrl-alt-despise__copy {
+    border-inline-start: 0;
+    border-block-start: 1px dotted var(--ink);
+    padding: .9rem 0 0;
+  }
+}
+
+/* The top-of-page article plates must show the drawing, not a centre crop. */
+.notebook-feature[data-front-pick] { align-items: center; }
+.notebook-feature[data-front-pick] .editorial-art img {
+  aspect-ratio: auto;
+  max-height: 18rem;
+  object-fit: contain;
+}
+
+/* Feature plates retain their original crop in the margin and at the close. */
+.article-margin-diagram { margin: .4rem 0 .7rem; }
+.article-margin-diagram img, .article-closing-plate img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+.article-margin-diagram figcaption { font: .72rem/1.35 var(--mono); margin-top: .25rem; }
+.article-closing-plate { max-width: 27rem; margin: 2rem 0; }
+.magazine-article .magazine-pullquote--large { font-size: clamp(31px, 4.2vw, 45px); }
+.magazine-article .magazine-pullquote--primary { font-size: clamp(33px, 4.5vw, 48px); }
+
+.welsh-speech-feature.article-with-side-art > aside .editorial-art img { aspect-ratio: 960 / 530; }
 
 @media (max-width: 660px) {
   .resolve-comic--escalation .resolve-comic__panel--one { --panel-left: 5; --panel-width: 449; }

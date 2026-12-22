@@ -12,8 +12,8 @@ export const syntaxArticle: Article = {
   "thesis": "",
   "intro": [
     "Graydon Hoare has built a programming language with the help of AI and will not vouch for everything it says on the tin. Most of Millipede was written by a language model, he explains. The README was written by a human. In it, he admits that much of the proof work is over his head. You don’t often get that kind of candour above the installation instructions.",
-    "The experiment turns an already peculiar arrangement back on itself. We ask one machine to tell another machine what to do, in a language invented to make the job less tiresome for a human. Now we’re asking machines to help design languages for that first machine to write. The human, inconveniently, is still the one who has to decide whether the result is any good.",
-    "Call these languages AI-first in a particular sense. You can use Python to train a neural network; that doesn’t make it a language designed for a neural network to write. This lot are tinkering with who writes the software, not necessarily with what the software does."
+    "Take a small job: read a stock list and add up the quantities. The model hands you a program and a test. You still have to decide whether it counted everything. The job is imaginary; the different promises these languages make about it are not.",
+    "That’s what AI-first means here. You can use Python to train a neural network; that doesn’t make it a language designed for a neural network to write."
   ],
   "heroImage": {
     "src": "/art/syntax-for-another-species/mechanical-ouroboros.svg",
@@ -28,7 +28,7 @@ export const syntaxArticle: Article = {
   "notes": [],
   "sections": [
     {
-      "heading": "Spend less",
+      "heading": "The bill for a small job",
       "paragraphs": [],
       "blocks": [
         {
@@ -56,12 +56,12 @@ export const syntaxArticle: Article = {
         },
         {
           "type": "paragraph",
-          "text": "Mog is small by a different route. It’s made to run inside a host application, which decides what outside services the script can call. It also refuses to settle an argument about arithmetic on your behalf. Write a + b * c and you have to add parentheses to say what you meant. That’s more punctuation, but one less convention to remember."
+          "text": "Mog is small by a different route. It’s made to run inside a host application, which decides what outside services the script can call. It also refuses to settle an argument about arithmetic on your behalf. Write a + b * c and you have to add parentheses to say what you meant. That’s more punctuation, but one less convention to remember. For the stock list, the host decides whether the script can read a file at all. Tidy arithmetic won’t settle that."
         }
       ]
     },
     {
-      "heading": "Demand more",
+      "heading": "The missing last line",
       "paragraphs": [],
       "blocks": [
         {
@@ -71,7 +71,7 @@ export const syntaxArticle: Article = {
         {
           "type": "margin_note",
           "marginLabel": "ONE JOB, THREE KINDS OF CHECK",
-          "text": "Take a function that is supposed to read a stock list and return the total. An effect tells you it can read a file. A test can tell you that 2 and 3 came back as 5. A contract can say it must never return a negative number. All three might pass while the function quietly forgets the last item. The checks are useful because you know which question each one answers."
+          "text": "An effect describes what a function may do. A test checks particular inputs. A contract states an obligation. A contract that only promises a non-negative total says nothing about whether the last quantity made it into the sum."
         },
         {
           "type": "paragraph",
@@ -80,16 +80,19 @@ export const syntaxArticle: Article = {
         {
           "type": "paragraph",
           "text": "NanoLang puts executable examples next to the functions they test and calls them shadows. Its compiler normally warns if one is missing. The project also has machine-checked proofs for a defined model of its language core, not for every program or backend. A test shows what happened for the cases it ran. A proof establishes the property it actually states. Neither tells you whether you asked for the right thing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Suppose the program silently drops the last row. A test with 2 and 3 should get 5, but a fixture ending in zero can let the bug through. The effect declaration still tells us the program can read a file, and a non-negative answer still satisfies the contract. A useful test would make dropping the row matter; a useful contract would say the result is the sum of all the quantities."
         }
       ]
     },
     {
-      "heading": "We have met before",
+      "heading": "Who can vouch for it?",
       "paragraphs": [
-        "Lisp put the operation first. Eiffel made contracts part of a language. Lua was designed to be embedded and extended by its host. What may be changing is the price of applying these old ideas. If an agent can supply a useful test or a meaningful contract cheaply, we might use more of them. If it writes a contract that lets anything through, we’ve paid for paperwork.",
-        "The attraction isn’t that a machine has found a more beautiful way to write a loop. It’s that a new author changes which corners are worth sanding down. Humans put up with strange syntax if the tools are good. A model might be more bothered by a silent assumption than an ugly operator. That’s a possibility, not a finding.",
-        "There’s another cost: fluency. A model may already know Python exceptionally well. A neat new language can send it back to the manual every time it wants to open a file. And if the real improvement comes from a good compiler error, we should ask whether we needed a new language to get it.",
-        "So that’s the job for Part II: Speaking in Code. We’ll give a few of these languages and Python the same small jobs, then ask for a change to the working result. We’ll measure the work from brief to passing tests, not just the length of the final file. If a more restrictive language helps a small model do the job of a costly one, that’s worth knowing. If the best thing we find is a better error message, we’ll take that too."
+        "Lisp put the operation first. Eiffel made contracts part of the language. Lua was designed to live inside a host. The new question is what happens when a model can write a contract as quickly as it writes the program. An unfamiliar language may send it back to the manual every time it opens a file. A compiler that tells it exactly what it got wrong might do more good than a shorter syntax.",
+        "In Part II, Speaking in Code, we’ll give Python and some of these languages the same small jobs, then change the brief. We’ll count the work of getting to a result that passes tests, not just the tokens in the file we keep. We haven’t run that comparison yet.",
+        "Hoare did something useful in that README: he told us where his confidence ran out. We’d like a language that makes it easier to do the same. If the stock list has ten rows, show us where you counted the tenth."
       ]
     }
   ],

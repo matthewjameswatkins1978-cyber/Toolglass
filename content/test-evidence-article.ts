@@ -40,10 +40,10 @@ export const testEvidenceArticle: Article = {
       ],
     },
     {
-      heading: 'Ask for the claim, not the badge',
+      heading: 'What the lights were for',
       paragraphs: [
-        'I’d rather read three lines in an agent’s handoff than a glowing paragraph about validation: what I changed; what behaviour I exercised; what I still don’t know.',
-        'That applies to a little magazine too. A build can package an article without proving the share image opens on the public site. For that, fetch the image from the URL a reader will actually use. The build result doesn’t become less valuable when you name its limits. It becomes easier to trust.',
+        'The useful handoff is short: the replacement installed, it hashed the test input correctly, and it couldn’t generate a key under Node. That last detail tells the reviewer where to look. “Validated” wouldn’t.',
+        'On Gardiner’s bench, the first two lights were right to be green. Neither was wired to the key.',
       ],
     },
   ],

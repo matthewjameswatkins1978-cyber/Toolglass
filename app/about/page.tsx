@@ -31,6 +31,11 @@ export default function About() {
             Software Finds. A find can stand on its own without a score, a
             recommendation or a promise that we will test it later.
           </p>
+          <h2 id="how-we-make-it">How we make Toolglass</h2>
+          <p>
+            <a href={sitePath('/articles/one-man-two-ais-and-a-bedroom-in-anglesey/')}>One man, two AIs and a bedroom in Anglesey</a>
+            {' '}is the story of this magazine: who makes it, what we get wrong, and what we ask of the reader.
+          </p>
           <h2 id="evidence">Evidence is part of the article.</h2>
           <p>
             The label tells you what work has actually happened. It is not a

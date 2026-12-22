@@ -51,6 +51,107 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "bitpont-practice-server",
+  "name": "Bitpont Practice Server",
+  "category": "Developer tools / payment simulation",
+  "headline": "The payment went through. The reply didn’t.",
+  "summary": "A local practice server for the moment you can’t tell whether a payment failed or only its reply went missing.",
+  "what": "A Node.js sandbox that simulates transactions and their receipts locally.",
+  "replaces": "Guesswork about how a client handles an ambiguous response.",
+  "notReplaces": "Testing with a real payment provider or network.",
+  "audience": "Developers building anything with a Pay button and a Retry button.",
+  "platforms": "Node.js 24; tested on Linux with 24.24.0",
+  "licence": "Publicly downloadable practice server",
+  "version": "Public build checked 19 December 2026",
+  "sources": [
+    {
+      "label": "Bitpont’s local practice server documentation",
+      "url": "https://www.bitpont.com/developers/quickstart/#sandbox"
+    }
+  ],
+  "catch": "It returns an explicit error. It doesn’t reproduce a connection that simply goes quiet.",
+  "paragraphs": [],
+  "nextTest": "",
+  "status": "TESTED",
+  "evidenceStatus": "PREVIEW / LOCAL SIMULATION",
+  "reviewedDate": "19 December 2026",
+  "evidenceNote": "Viorel Ciprian Brisc of Bitpont sent us the sandbox. We ran it locally with simulated transactions.",
+  "leadScreenshot": {
+    "src": "/art/bitpont-practice-test.png",
+    "alt": "Toolglass test output for REST and MCP. Both lose the acknowledgement, recover the original finalised receipt and return the same transaction on retry.",
+    "caption": "Output from Toolglass’s local test, formatted for reading. Both interfaces recovered the original simulated receipt.",
+    "width": 650,
+    "height": 327,
+    "kind": "TOOLGLASS / LOCAL TEST OUTPUT"
+  },
+  "intro": [
+    "The server says it lost the reply. That doesn’t mean it lost the payment. If your first instinct is to press the button again, how do you know that’s not two payments?"
+  ],
+  "sections": [
+    {
+      "heading": "Look before you retry",
+      "paragraphs": [
+        "Bitpont’s practice server saved a simulated transaction, then reported that the acknowledgement had gone missing. We looked up the original request and found its receipt marked finalised. Resending that same submission returned the same transaction ID and left the receipt unchanged. That held in three runs each over REST and MCP.",
+        "The trick is to keep hold of the original request ID. The sandbox gives you a chance to practise looking it up before the Retry button starts looking awfully tempting."
+      ]
+    }
+  ],
+  "evidenceBoundary": "Local Node.js sandbox only. The demo signalled the lost reply with an explicit error, not a silent timeout. No real wallet, money or live Bitpont service was tested."
+},
+{
+  "slug": "pngpond-transparency-checker",
+  "name": "PNGPond Transparency Checker",
+  "category": "Image utilities / PNG",
+  "headline": "That checkerboard isn’t transparency",
+  "summary": "A small browser tool that counts the actual transparent pixels in a PNG.",
+  "what": "A browser-based checker for the opacity of every decoded pixel in a PNG.",
+  "replaces": "Guessing whether a checkerboard is part of a PNG or just the way an editor displays it.",
+  "notReplaces": "A background remover or a judgement about whether an image was deliberately flattened.",
+  "audience": "Anyone handed a logo or sticker that is supposedly ready to drop onto another background.",
+  "platforms": "Web browser; tested in desktop Chrome",
+  "licence": "Public web tool",
+  "version": "Public web build checked 19 December 2026; no build number shown",
+  "sources": [
+    {
+      "label": "Open PNGPond’s Transparency Checker",
+      "url": "https://pngpond.com/tools/png-transparency-checker"
+    }
+  ],
+  "catch": "The pixel counts tell you what is transparent. The checkerboard warning is a guess, and the interface says so.",
+  "paragraphs": [],
+  "nextTest": "Try a larger logo with soft shadows and check whether the reported visible bounds include the faintest pixels.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / BROWSER TEST",
+  "reviewedDate": "19 December 2026",
+  "evidenceNote": "PNGPond sent the tool to Toolglass. We tested it with our own images. No money changed hands.",
+  "leadScreenshot": {
+    "src": "/art/pngpond-toolglass-check.jpg",
+    "alt": "PNGPond displays a blue Toolglass T on a checkerboard and reports zero fully or partly transparent pixels and 16,384 opaque pixels.",
+    "caption": "The flattened Toolglass T. PNGPond counts 16,384 opaque pixels and calls the painted checkerboard a possibility, not a certainty.",
+    "width": 678,
+    "height": 587,
+    "kind": "TOOLGLASS / SCREENSHOT OF PNGPOND"
+  },
+  "intro": [
+    "We made two versions of the Toolglass T. Both looked at home on a checkerboard. In one file the squares were only behind the logo; in the other they were part of the image. Each was 128 × 128 pixels."
+  ],
+  "sections": [
+    {
+      "heading": "Two logos, two answers",
+      "paragraphs": [
+        "The checker counted 12,028 fully transparent pixels, 260 partly transparent pixels and 4,096 opaque pixels in the first file. In the second: 16,384 opaque pixels and not one transparent pixel. Both results matched an independent count of the files. It also flagged the flattened image as a possible baked-in checkerboard."
+      ]
+    },
+    {
+      "heading": "Worth a bookmark?",
+      "paragraphs": [
+        "If you only need a quick look, drop the image onto a solid colour in an editor. If you want an exact answer without opening an editor, this does the job."
+      ]
+    }
+  ],
+  "evidenceBoundary": "We tested two 128 × 128 PNGs in desktop Chrome and checked the counts independently. We didn’t audit PNGPond’s claim that the images stay on the device."
+},
+{
   "slug": "kurvengefahr",
   "name": "Kurvengefahr",
   "category": "Creative tools / pen plotting",
@@ -184,16 +285,16 @@ export const reviews: Review[] = [
   "evidenceBoundary": "Official project overview, downloads and source documentation checked. The screenshot is from a credited third party. We did not install the software, run a plugin or verify analysis accuracy.",
   "sources": [
     {
+      "label": "Official project and research citation",
+      "url": "https://sonicvisualiser.org/"
+    },
+    {
       "label": "Screenshot by Sagenat2 (Wikimedia Commons)",
       "url": "https://commons.wikimedia.org/wiki/File:Audio_spectrogram_sonic_visualiser.png"
     },
     {
       "label": "Screenshot licence: CC BY-SA 4.0",
       "url": "https://creativecommons.org/licenses/by-sa/4.0/"
-    },
-    {
-      "label": "Official project and research citation",
-      "url": "https://sonicvisualiser.org/"
     },
     {
       "label": "Downloads and plugin limitations",

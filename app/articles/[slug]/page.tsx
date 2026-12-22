@@ -1,3 +1,6 @@
+import VelvetFunkExhibit from '@/components/VelvetFunkExhibit';
+import { toastSatire, toastReleaseHeading, toastReleaseNotes } from '@/content/toast-satire';
+import ToastDocumentary from '@/components/ToastDocumentary';
 import { machineMuseum, openAiSatire } from '@/content/technically-bollocks';
 import { tarverCorrespondence } from '@/content/tarver-correspondence';
 import IntelligenceFeature from '@/components/IntelligenceFeature';
@@ -22,12 +25,14 @@ import { articleMargin } from '@/lib/tortoise/article-margins';
 function MagazinePullQuote({
   quote,
   attribution,
+  emphasis,
 }: {
   quote: string;
   attribution?: string;
+  emphasis?: 'large' | 'primary';
 }) {
   return (
-    <figure className="article-pullquote magazine-pullquote">
+    <figure className={'article-pullquote magazine-pullquote' + (emphasis ? ' magazine-pullquote--' + emphasis : '')}>
       <blockquote>{quote}</blockquote>
       {attribution ? <figcaption>{attribution}</figcaption> : null}
     </figure>
@@ -88,6 +93,7 @@ export default async function ArticlePage({
   ).toISOString();
 
   const isOpeningSatire = article.slug === openAiSatire.slug;
+  const isToastSatire = article.slug === toastSatire.slug;
   const museumLinks = [
     article.sources.find(({href}) => href.includes('march-20-chatgpt-outage')),
     article.sources.find(({href}) => href.includes('new-ai-classifier')),
@@ -106,14 +112,23 @@ export default async function ArticlePage({
         return source ? <sup key={i}><a href={'#' + sourceId(id)} aria-label={source.label}>{id === 'clay' ? 'CMI' : id}</a></sup> : part;
       })
     : text;
-  const withArticleLinks = (text: string) => article.slug !== 'syntax-for-another-species'
-    ? withReferences(text)
+  const isMakingOf = article.slug === 'one-man-two-ais-and-a-bedroom-in-anglesey';
+  const isWelshSpeech = article.slug === 'the-tyranny-of-being-understood';
+  const withEmphasis = (text: string) => isMakingOf ? text.split(/(\*[^*]+\*)/).map((s, i) => s.startsWith('*') && s.endsWith('*') ? <em key={i}>{s.slice(1, -1)}</em> : s) : text;
+  const withArticleLinks = (text: string) => text.includes('[[s') ? text.split(/(\[\[s\d+b?\|[^\]]+\]\])/).map((part, i) => {
+    const link = /^\[\[(s\d+)(b?)\|([^\]]+)\]\]$/.exec(part);
+    if (!link) return <span key={i}>{withEmphasis(part)}</span>;
+    const source = article.sources.find((entry) => entry.id === link[1]);
+    const href = link[2] ? source?.also?.href : source?.href;
+    return href ? <a key={i} href={href}>{withEmphasis(link[3])}</a> : withEmphasis(link[3]);
+  }) : article.slug !== 'syntax-for-another-species'
+    ? isMakingOf ? withEmphasis(text) : withReferences(text)
     : text.split(/(ilo’s own examples)/).map((part, i) => {
         if (part !== 'ilo’s own examples') return part;
         const source = article.sources.find((entry) => entry.id === 'ilo-syntax-experiments');
         return source ? <a key={i} href={source.href}><strong>{part}</strong></a> : part;
       });
-  const hasMarginNotes = isOpeningSatire || article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
+  const hasMarginNotes = isOpeningSatire || isToastSatire || article.sections.some((section) => section.blocks?.some((block) => block.type === "margin_note"));
   const sideArt = article.heroImage?.placement === 'aside' ? article.heroImage : undefined;
   const portrait = profilePortraits.get(article.slug);
   const margin = isIntelligenceFeature ? null : articleMargin(article);
@@ -122,7 +137,7 @@ export default async function ArticlePage({
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph}>{paragraph.includes("[[s") ? withArticleLinks(paragraph) : paragraph}</p>
       ))}
     </div>
   );
@@ -137,14 +152,17 @@ export default async function ArticlePage({
     datePublished: publishedIso,
     dateModified: publishedIso,
     mainEntityOfPage: articleUrl,
-    author: article.byline.startsWith('Toolglass')
+    author: isWelshSpeech ? [
+      { '@type': 'SoftwareApplication', name: 'Lucy (AI)', applicationCategory: 'AI assistant' },
+      { '@type': 'Person', name: 'Matthew Watkins' },
+    ] : isMakingOf ? { '@type': 'SoftwareApplication', name: 'Lucy (AI)' } : article.byline.startsWith('Toolglass')
       ? { '@type': 'Organization', name: article.byline }
       : {
           '@type': 'Person',
           name: 'Matthew Watkins',
           url: 'https://github.com/matthewjameswatkins1978-cyber',
         },
-    ...(isCorrespondence || article.byline.startsWith('Toolglass')
+    ...(isMakingOf ? { contributor: [{ '@type': 'Person', name: 'Matthew Watkins' }, { '@type': 'SoftwareApplication', name: 'Pip (AI)' } ] } : isWelshSpeech || isCorrespondence || article.byline.startsWith('Toolglass')
       ? {}
       : {
           contributor: {
@@ -174,7 +192,7 @@ export default async function ArticlePage({
           ) : article.kicker}
         </p>
         <h1>{article.title}</h1>
-        <p className="dek">{article.subtitle}</p>
+        <p className="dek">{isToastSatire ? <em>{article.subtitle}</em> : article.subtitle}</p>
         <p className="small">
           {article.byline} / {article.publishedDate} / {article.readingTime}
         </p>
@@ -194,7 +212,7 @@ export default async function ArticlePage({
         </section>
       ) : null}
 
-      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${hasMarginNotes ? ' correspondence-grid' : ''}`}>
+      <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${isWelshSpeech ? ' welsh-speech-feature' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${hasMarginNotes ? ' correspondence-grid' : ''}`}>
         <article className="prose magazine-article">
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
@@ -204,6 +222,19 @@ export default async function ArticlePage({
               </div>
             </div>
           ) : introduction}
+          {article.slug === "velvet-funk" ? <VelvetFunkExhibit /> : null}
+          {isToastSatire ? (
+            <div className="toast-patent-plate">
+              <EditorialArt
+                src="/art/technically-bollocks/toast-002/bread-apparatus.svg"
+                alt="Patent engraving of a bowler-hatted gentleman presenting a geared toaster with a weather display, beside a small ordinary toaster."
+                caption="The ordinary toaster, at right, has no weather forecast."
+                kind="ORIGINAL TORTOISE ILLUSTRATION / PIP"
+                width={1200}
+                height={640}
+              />
+            </div>
+          ) : null}
           {article.thesis ? (
             <aside className="article-thesis" aria-label="Article thesis">
               <p className="eyebrow">THE THESIS</p>
@@ -217,7 +248,15 @@ export default async function ArticlePage({
                 section.heading.startsWith('Act ') ? 'magazine-act' : undefined
               }
             >
-              <h2>{section.heading}</h2>
+              {isToastSatire && section.heading === toastReleaseHeading ? (
+                <div className="correspondence-margin-anchor">
+                  <aside className="correspondence-margin-box toast-release" aria-labelledby="toast-release-title">
+                    <p className="eyebrow">FICTIONAL RELEASE NOTES</p>
+                    <h2 id="toast-release-title">{toastReleaseHeading}</h2>
+                    <ul>{toastReleaseNotes.map((note) => <li key={note}>{note}</li>)}</ul>
+                  </aside>
+                </div>
+              ) : <h2>{section.heading}</h2>}
               {section.sound ? (
                 <figure className="article-sound">
                   <figcaption><strong>{section.sound.caption}</strong> <span>{section.sound.description}</span></figcaption>
@@ -240,18 +279,29 @@ export default async function ArticlePage({
                   if (block.type === 'quote') {
                     return <blockquote key={`${section.heading}-${index}`}>{block.text}</blockquote>;
                   }
+                  if (block.type === 'figure' && block.figure) {
+                    return <div className="article-closing-plate" key={index}><EditorialArt {...block.figure} kind={block.figure.kind ?? "THE TORTOISE"} /></div>;
+                  }
                   if (block.type === 'margin_note') {
                     return (
                       <div className="correspondence-margin-anchor" key={index}>
                         <aside className="correspondence-margin-box" aria-label={block.marginLabel}>
                           <p className="eyebrow">{block.marginLabel}</p>
+                          {block.figure && <figure className="article-margin-diagram"><img src={sitePath(block.figure.src)} alt={block.figure.alt} width={block.figure.width} height={block.figure.height} loading="lazy" /><figcaption>{block.figure.caption}</figcaption></figure>}
                           {block.marginExamples?.map(({label, code}) => (
                             <div className="margin-code" key={label}>
                               <strong>{label}</strong>
                               <pre><code>{code}</code></pre>
                             </div>
                           ))}
-                          <p>{block.text}</p>
+                          {block.text && <p>{block.text}</p>}
+                          {block.marginFacts && (
+                            <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                              {block.marginFacts.map(({ label, detail }) => (
+                                <li key={label} style={{ marginTop: '0.55em' }}><strong>{label}:</strong> {detail}</li>
+                              ))}
+                            </ul>
+                          )}
                           {block.marginSource && <a href={block.marginSource.href}>{block.marginSource.label} ↗</a>}
                         </aside>
                       </div>
@@ -263,6 +313,7 @@ export default async function ArticlePage({
                         key={`${section.heading}-${index}`}
                         quote={block.text}
                         attribution={block.attribution}
+                        emphasis={block.emphasis}
                       />
                     );
                   }
@@ -277,7 +328,7 @@ export default async function ArticlePage({
                 })
               ) : (
                 section.paragraphs.flatMap((paragraph, i) => [
-                  <p key={paragraph}>{paragraph}</p>,
+                  <p key={paragraph}>{paragraph.includes("[[s") ? withArticleLinks(paragraph) : paragraph}</p>,
                   ...(section.table && i + 1 === section.table.afterParagraphs ? [
                     <div className="article-table" key={section.table.caption}>
                       <table>
@@ -303,7 +354,7 @@ export default async function ArticlePage({
                       {machineMuseum.map((item, i) => (
                         <li key={item.title}>
                           <h4>{item.title}</h4>
-                          {item.paras.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                          {item.paras.map((paragraph) => <p key={paragraph}>{paragraph.includes("[[s") ? withArticleLinks(paragraph) : paragraph}</p>)}
                           {museumLinks[i] ? <a href={museumLinks[i]?.href}>Source ↗<span className="sr-only">: {item.title}</span></a> : null}
                         </li>
                       ))}
@@ -342,7 +393,8 @@ export default async function ArticlePage({
               <p>We reproduce the screenshot without further comment, having reluctantly concluded that reality is now outperforming our satire.</p>
             </section>
           ) : null}
-          {!isIntelligenceFeature && article.sources.length > 0 ? (
+          {isToastSatire ? <ToastDocumentary /> : null}
+          {!isIntelligenceFeature && !isToastSatire && article.sources.length > 0 ? (
             <>
               {isOpeningSatire ? <details className="satire-receipts"><summary>The receipts</summary><p>{article.sourcesIntro}</p><ul>{article.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label} ↗</a></li>)}</ul></details> : <>
               <h2>{article.sourcesHeading ?? 'Research & sources'}</h2>
@@ -353,7 +405,9 @@ export default async function ArticlePage({
               <ul>
                 {article.sources.map((source) => (
                   <li key={source.href} id={source.id ? sourceId(source.id) : undefined}>
-                    <a href={source.href}>{source.label} ↗</a>
+                    <a href={source.href}>{source.label}{source.after ? '' : ' ↗'}</a>
+                    {source.also && <> and <a href={source.also.href}>{source.also.label}</a></>}
+                    {source.after}
                   </li>
                 ))}
               </ul>
@@ -399,6 +453,7 @@ export default async function ArticlePage({
         <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
           {sideArt ? <EditorialArt {...sideArt} priority /> : null}
           {isOpeningSatire ? <p><a href={sitePath('/art/technically-bollocks/machine-of-progress.turtle.js')} download>Get the Tortoise drawing programme ↗</a></p> : null}
+          {isToastSatire ? <p><a href={sitePath('/art/technically-bollocks/toast-002/bread-apparatus.turtle.js')} download>Get the toaster drawing programme ↗</a></p> : null}
           {isCorrespondence ? (
             <a className="correspondence-profile" href={sitePath('/articles/mark-tarver-and-the-art-of-thinking-otherwise/')}>
               <img src={sitePath('/art/toolglass-mark-tarver.svg')} alt="" width="140" height="140" loading="lazy" />

@@ -1,0 +1,54 @@
+{
+  "version": "0.1.0",
+  "builtAt": "2026-12-20T10:20:20.541Z",
+  "artifacts": {
+    "greyhound-loader.js": {
+      "path": "greyhound-loader.js",
+      "minifiedBytes": 769,
+      "gzipBytes": 458,
+      "brotliBytes": 381,
+      "sha256": "sha256:40916118dfc9b54af8d691a45d38d025329b9cab828879e2c114eafb884bdac1"
+    },
+    "greyhound-frame.js": {
+      "path": "greyhound-frame.js",
+      "minifiedBytes": 52450,
+      "gzipBytes": 16799,
+      "brotliBytes": 15061,
+      "sha256": "sha256:1a10c1a0be737e8e1edceb53cd652e0b009f625916fb8ef22673c2d5ae38a0b2"
+    },
+    "greyhound-worker.js": {
+      "path": "greyhound-worker.js",
+      "minifiedBytes": 252376,
+      "gzipBytes": 67311,
+      "brotliBytes": 57216,
+      "sha256": "sha256:dca2409eb55bff93f47bb3c91be97064e8d40be3453738380f5ad4fefb209568"
+    },
+    "greyhound-host.js": {
+      "path": "greyhound-host.js",
+      "minifiedBytes": 27408,
+      "gzipBytes": 10128,
+      "brotliBytes": 8684,
+      "sha256": "sha256:ce321835ea2ba8827c393282e6567d5e3a4b533f2bfb3c0583d73c93f0197c6b"
+    }
+  },
+  "totals": {
+    "loaderGzipBytes": 458,
+    "activeBasicGzipBytes": 94238
+  },
+  "exhibits": {
+    "harmonic_orbit": {
+      "rawSha256": "sha256:7eabd639a244c3bd526ce4cf83f524937a8431d4950d08c78b19047f4a35b9e9",
+      "canonicalDigest": "sha256:2834d274f4359a73f175727c0a5116545cdfbf8a774f42482e8a1a492587839a",
+      "bytes": 3185
+    },
+    "velvet_funk": {
+      "rawSha256": "sha256:67be792f33cb2a79243aa1e77244632a2efa285a7c81ea3018497f7f002e86b4",
+      "canonicalDigest": "sha256:65f249ef60de05780123b309edce828d8d7a3e4a08d810c7b351acd849b44286",
+      "bytes": 8182,
+      "wavSha256": "sha256:6c093c3fe506cd3e1c3f2bf5f20ea1968deceee957a80b9a9c8a038af31cf0b0",
+      "wavBytes": 2115962,
+      "cuesSha256": "sha256:cbbcd1c68854dd9266381790460b0bdc26f04f6e9d4e328b3d4a5e30557457bd",
+      "cuesCount": 318
+    }
+  }
+}

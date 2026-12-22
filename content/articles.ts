@@ -1,9 +1,12 @@
 export type ArticleBlock = {
-  type: 'paragraph' | 'quote' | 'code' | 'pullquote' | 'question' | 'editor_note' | 'margin_note';
+  type: 'paragraph' | 'quote' | 'code' | 'pullquote' | 'question' | 'editor_note' | 'margin_note' | 'figure';
+  figure?: { src: string; alt: string; caption: string; width: number; height: number; kind?: string };
+  emphasis?: 'large' | 'primary';
   text: string;
   language?: string;
   attribution?: string;
   marginLabel?: string;
+  marginFacts?: { label: string; detail: string }[];
   marginExamples?: { label: string; code: string }[];
   marginSource?: { label: string; href: string };
 };
@@ -46,7 +49,7 @@ export type Article = {
   toolboxHeading?: string;
   sourcesHeading?: string;
   sourcesIntro?: string;
-  sources: { label: string; href: string; id?: string }[];
+  sources: { label: string; href: string; id?: string; also?: { label: string; href: string }; after?: string }[];
   relatedReading?: { title: string; href: string; description: string }[];
 };
 

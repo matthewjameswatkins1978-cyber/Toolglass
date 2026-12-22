@@ -1,0 +1,23 @@
+{
+  "slug": "oxford-image-compare",
+  "name": "Image Compare",
+  "headline": "Spot the difference in Puccini’s score",
+  "standfirst": "Oxford’s browser tool lines up two scans before you look for changes. Try it on two printings of La Bohème.",
+  "status": "DESK REVIEW",
+  "publishedAt": "2026-12-21T18:00:00Z",
+  "discoveredAt": "2026-12-21T10:40:00Z",
+  "category": "Image tools",
+  "tags": ["image-comparison", "archives", "music"],
+  "homepage": "https://www.robots.ox.ac.uk/~vgg/software/image-compare/app/latest/",
+  "platforms": ["Browser"],
+  "tested": false,
+  "evidence": "Source-led: Oxford’s documentation and public example. Toolglass has not tested the alignment on its own scans.",
+  "body": [
+    {"heading": "Same plate, different notes", "paragraphs": ["Two Ricordi printings of La Bohème came off the same engraving plate. The publisher had made changes to it in between. Oxford’s Visual Geometry Group uses the two scans to show off Image Compare: open the Music sheet editions sample and look at the number of bars on the bottom line."]},
+    {"heading": "First, line up the pages", "paragraphs": ["A page sitting a little crooked on the scanner can make everything look different. Image Compare lets you align one image to another before toggling between them. The clever part isn’t the flicker; it’s giving the two pictures a fair chance to match before you start looking for what doesn’t."]}
+  ],
+  "verdict": "Worth opening if you’ve ever checked two near-identical scans by flipping tabs and hoping you didn’t blink.",
+  "sourceUrls": ["https://www.robots.ox.ac.uk/~vgg/software/image-compare/", "https://www.robots.ox.ac.uk/~vgg/software/image-compare/app/latest/"],
+  "image": {"src": "/radar/oxford-image-compare/card.svg", "alt": "Two overlapping outlines of printed music. A red bar line divides the lower stave of the front page.", "caption": "Toolglass illustration. Not the Ricordi score or a software screenshot.", "kind": "RADAR PLATE"},
+  "automation": {"generated": false}
+}
