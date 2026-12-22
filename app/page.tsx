@@ -7,7 +7,7 @@ import MachineGlyph from '@/components/MachineGlyph';
 import CtrlAltDespise from '@/components/CtrlAltDespise';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
-import { resolveComic as comic } from '@/content/resolve-comic';
+import { escalationComic as comic } from '@/content/resolve-comic';
 import { frontPageEdition } from '@/content/front-page-edition';
 
 const atlas = reviews.find((review) => review.slug === 'atlas')!;
@@ -125,7 +125,7 @@ export default function Home() {
         </section>
       ))}
       <section className="resolve-comic" id="everybody-loves-resolve" aria-labelledby="resolve-comic-title">
-        <p className="eyebrow">The Toolglass comic / No. 001</p>
+        <p className="eyebrow">The Toolglass comic / No. 002</p>
         <h2 id="resolve-comic-title">{comic.series}</h2>
         <a className="resolve-comic__preview" href={sitePath(comic.path)}>
           <img src={sitePath(comic.image)} width={comic.width} height={comic.height} loading="lazy" alt="" />
