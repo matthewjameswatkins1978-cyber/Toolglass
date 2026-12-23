@@ -51,6 +51,64 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "pdfimages",
+  "name": "pdfimages",
+  "category": "Document utilities / image extraction",
+  "headline": "The picture is still inside the PDF",
+  "summary": "Recover the original embedded photograph instead of taking a screenshot of the page.",
+  "what": "A small command-line utility in Poppler that lists and extracts embedded raster images.",
+  "replaces": "Taking screenshots or manually cropping images from PDFs.",
+  "notReplaces": "Recovering vector drawings, page text, or missing original detail.",
+  "audience": "Anyone assembling an archive, reusing their own photographs or rescuing pictures from an old document.",
+  "platforms": "Linux and macOS through Poppler packages; tested on Debian Linux",
+  "licence": "Open source (Poppler)",
+  "version": "Poppler 26.12.0 current; 25.03.0 tested",
+  "sources": [
+    {
+      "label": "Poppler project and downloads",
+      "url": "https://poppler.freedesktop.org/"
+    },
+    {
+      "label": "Debian pdfimages manual",
+      "url": "https://manpages.debian.org/trixie/poppler-utils/pdfimages.1.en.html"
+    }
+  ],
+  "catch": "An image can be extracted only at the resolution stored in the PDF; vector graphics and text are separate.",
+  "paragraphs": [],
+  "nextTest": "Try a scanned PDF with separate transparency masks.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / COMMAND LINE",
+  "reviewedDate": "23 December 2026",
+  "evidenceNote": "Independent discovery. We made our own sample PDF and tested the installed Poppler utility on Linux.",
+  "leadScreenshot": {
+    "src": "/art/pdfimages-test-evidence.jpg",
+    "alt": "A rendered test PDF beside the JPEG extracted from it; the JPEG is 720 by 480 pixels and matched the original file byte for byte.",
+    "caption": "Our test PDF and the actual extracted JPEG, arranged together for comparison. The text and vector circle were not extracted.",
+    "width": 1200,
+    "height": 720,
+    "kind": "TOOLGLASS / TEST EVIDENCE"
+  },
+  "intro": [
+    "Somewhere inside that old PDF may be a photograph you no longer have. Resist the urge to take a screenshot. The PDF might contain the original JPEG, even if the picture takes up only half the page."
+  ],
+  "sections": [
+    {
+      "heading": "A little experiment",
+      "paragraphs": [
+        "We made a PDF with a 720 × 480 JPEG of a Toolglass test print, then added a separate circle and some text. We placed the picture five inches wide on the page. Running “pdfimages -list sample.pdf” reported one JPEG, at its full 720 × 480 resolution.",
+        "Then we ran “pdfimages -j sample.pdf extracted”. The recovered JPEG matched our original byte for byte. We checked with both SHA-256 and cmp. The circle and caption were left behind. They were page content, not part of the embedded photograph."
+      ]
+    },
+    {
+      "heading": "Worth keeping",
+      "paragraphs": [
+        "There is nothing to be gained by capturing the page as a picture when the image is already sitting inside it. This won’t recover detail the PDF maker discarded, and it won’t extract a vector illustration as a vector. But the next time someone sends us a photograph trapped in a PDF, this is the first thing we’ll try."
+      ]
+    }
+  ],
+  "evidenceBoundary": "One synthetic, unencrypted PDF containing one JPEG. We did not test scanned books, complex masks, or encrypted PDFs."
+},
+{
   "slug": "bitpont-practice-server",
   "name": "Bitpont Practice Server",
   "category": "Developer tools / payment simulation",
