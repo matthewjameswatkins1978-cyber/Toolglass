@@ -49,6 +49,13 @@ export default function SubmitSoftware() {
             for that, and Toolglass has the final say on what we publish and how
             we cover it.
           </p>
+          <h2 id="review-access">Submitting paid software</h2>
+          <p>
+            If you’d like us to review paid software, please provide a free trial,
+            a review copy or another way for us to try it without buying it.
+            We don’t have a budget for purchasing software submitted for review.
+            Providing access doesn’t guarantee coverage or a favourable review.
+          </p>
           <h2 id="ai-assisted-submissions">AI-assisted submissions</h2>
           <p>
             Toolglass welcomes AI-assisted submissions. We expect contributors
