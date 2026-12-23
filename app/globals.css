@@ -2496,3 +2496,15 @@ footer > a:not(.footer-brand) {
   .resolve-comic--escalation .resolve-comic__panel--three { --panel-left: 852; --panel-width: 405; }
   .resolve-comic--escalation .resolve-comic__panel--four { --panel-left: 1267; --panel-width: 505; }
 }
+
+/* Three days only; a small record sleeve, not a second masthead. */
+.christmas-jazz {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 16px; padding: 8px 12px; margin: 0 0 18px;
+  border: 1px solid #185739; color: #185739; font: 12px/1.5 var(--mono);
+}
+.christmas-jazz-star { color: #8c2629; font-size: 16px; }
+.christmas-jazz button { font: inherit; font-weight: 600; color: #8c2629; cursor: pointer; border: 1px solid currentColor; padding: 7px 10px; background: transparent; }
+.christmas-jazz button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.christmas-jazz [role="status"] { width: 100%; }
+.christmas-jazz [role="status"] a { text-decoration: underline; }

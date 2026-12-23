@@ -5,6 +5,7 @@ import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import CtrlAltDespise from '@/components/CtrlAltDespise';
+import ChristmasJazz from '@/components/ChristmasJazz';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
 import { escalationComic as comic } from '@/content/resolve-comic';
@@ -22,6 +23,7 @@ export default function Home() {
         <span>INDEPENDENT COMPUTING MAGAZINE</span>
         <span>Curiosity first. Things appear when they are ready.</span>
       </div>
+      <ChristmasJazz />
       <div className="cover-plate">
         <EditorialArt
           src="/art/toolglass-folklore-001.webp"
