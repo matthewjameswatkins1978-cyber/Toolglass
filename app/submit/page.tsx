@@ -49,6 +49,16 @@ export default function SubmitSoftware() {
             for that, and Toolglass has the final say on what we publish and how
             we cover it.
           </p>
+          <h2 id="ai-assisted-submissions">AI-assisted submissions</h2>
+          <p>
+            Toolglass welcomes AI-assisted submissions. We expect contributors
+            to take responsibility for their work, demonstrate knowledge of
+            their subject and offer something of genuine interest to our
+            readers. A polished pitch is not a substitute for substance.
+          </p>
+          <p>
+            <strong>AI assistance is welcome. Intellectual absenteeism is not.</strong>
+          </p>
           <h2>Pitch an article</h2>
           <p>
             An overlooked piece of engineering, a strange subject worth taking
