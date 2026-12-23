@@ -37,6 +37,8 @@ a publishing commitment. Existing rows retain their historical labels.
 
 | The Woman Who Kept Computer Art | the-woman-who-kept-computer-art | Person Profile | SOURCE-CHECKED / NO INTERVIEW | yes | Pip | APPROVED | /articles/the-woman-who-kept-computer-art/ | — |
 
+| What Went Wrong When 6 Became Six? | what-went-wrong-when-6-became-six | Reader Feature | SOURCE-CHECKED / EXACT AUTHOR SCRIPT REPRODUCED | yes | Pip | APPROVED | /articles/what-went-wrong-when-6-became-six/ | — |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.

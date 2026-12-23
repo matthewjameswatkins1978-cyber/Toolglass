@@ -1,3 +1,4 @@
+import { thomasArticle } from './what-went-wrong-when-6-became-six';
 import { princeArticle } from './the-woman-who-kept-computer-art';
 import { tyrannyOfBeingUnderstood } from './the-tyranny-of-being-understood';
 import { villageHall } from './village-hall';
@@ -243,6 +244,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  thomasArticle,
   princeArticle,
   tyrannyOfBeingUnderstood,
   villageHall,
