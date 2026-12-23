@@ -67,3 +67,21 @@ export default function ChristmasJazz() {
     </aside>
   );
 }
+
+// A separate, quiet credit at the foot of the front page; no second player.
+export function ChristmasJazzCredit() {
+  const [season, setSeason] = useState(false);
+  useEffect(() => {
+    const update = () => setSeason(festiveNow());
+    update();
+    const timer = window.setInterval(update, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  if (!season) return null;
+  return (
+    <aside className="christmas-maker-mark" data-christmas-jazz-credit="" aria-label="Christmas music credit">
+      <span className="christmas-maker-star" aria-hidden="true">✳</span>
+      <p>Our arrangement of <em>Jingle Bells</em>, made with <a href={sitePath('/articles/velvet-funk/')}><strong>SIMON</strong></a>, our own multimedia toolkit. <span>More coming soon.</span></p>
+    </aside>
+  );
+}

@@ -5,7 +5,7 @@ import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
 import MachineGlyph from '@/components/MachineGlyph';
 import CtrlAltDespise from '@/components/CtrlAltDespise';
-import ChristmasJazz from '@/components/ChristmasJazz';
+import ChristmasJazz, { ChristmasJazzCredit } from '@/components/ChristmasJazz';
 import { radarEntries } from '@/content/radar';
 import { threeOfTheBest } from '@/content/three-of-the-best';
 import { escalationComic as comic } from '@/content/resolve-comic';
@@ -297,6 +297,7 @@ export default function Home() {
           Get in touch by email <span aria-hidden="true">↗</span>
         </a>
       </section>
+      <ChristmasJazzCredit />
     </>
   );
 }
