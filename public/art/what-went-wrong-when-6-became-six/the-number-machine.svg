@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+ <title id="title">The Number Machine</title><desc id="desc">Two paper order cards with identical quantities expressed as a numeral and a word travel through a sorting machine to different destinations.</desc>
+ <defs>
+  <pattern id="h" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#253143" stroke-width="1" opacity=".27"/></pattern>
+  <pattern id="h2" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L7 7" stroke="#253143" stroke-width="1" opacity=".20"/></pattern>
+ </defs>
+ <rect width="720" height="720" fill="#f4eddf"/>
+ <rect x="18" y="18" width="684" height="684" fill="none" stroke="#253143" stroke-width="2.5"/>
+ <g stroke="#253143" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+  <path d="M48 113H672 M48 612H672" fill="none" stroke-width="1.5"/>
+  <g fill="#dccdb3">
+   <path d="M230 202L478 180 478 526 230 550Z"/>
+   <path d="M230 202L208 181 457 159 478 180Z" fill="url(#h)"/>
+   <path d="M208 181V526L230 550V202Z" fill="url(#h2)"/>
+   <rect x="245" y="217" width="218" height="314" rx="5" fill="#f4eddf"/>
+   <path d="M245 373H463" stroke-width="3"/>
+   <rect x="257" y="257" width="194" height="55" fill="#253143"/>
+   <rect x="257" y="418" width="194" height="55" fill="#253143"/>
+   <path d="M45 283L207 269 232 309 67 324Z M45 446L207 432 232 472 67 487Z"/>
+   <path d="M478 289L649 271 677 311 500 328Z M478 450L649 432 677 472 500 489Z"/>
+  </g>
+  <g fill="#f4eddf" stroke-width="3">
+   <path d="M68 211H183L197 226V301H68Z" transform="rotate(-4 132 256)"/>
+   <path d="M183 211V226H197" fill="none" transform="rotate(-4 132 256)"/>
+   <path d="M68 374H183L197 389V464H68Z" transform="rotate(-4 132 419)"/>
+   <path d="M183 374V389H197" fill="none" transform="rotate(-4 132 419)"/>
+   <path d="M511 212H652L666 227V302H511Z" transform="rotate(-4 588 255)"/>
+   <path d="M652 212V227H666" fill="none" transform="rotate(-4 588 255)"/>
+   <path d="M511 374H652L666 389V464H511Z" transform="rotate(-4 588 419)"/>
+   <path d="M652 374V389H666" fill="none" transform="rotate(-4 588 419)"/>
+  </g>
+  <g fill="none" stroke-width="2">
+   <path d="M263 501H444 M270 513H437"/>
+   <circle cx="256" cy="232" r="4"/><circle cx="446" cy="232" r="4"/><circle cx="256" cy="519" r="4"/><circle cx="446" cy="519" r="4"/>
+   <path d="M200 298l17 -9 -18 -6 M200 461l17 -9 -18 -6 M493 290l15 -8 -17 -5 M493 451l15 -8 -17 -5" stroke-width="3"/>
+   <path d="M82 287H179 M82 450H179 M523 287H647 M523 449H647" stroke-width="1.2" stroke-dasharray="3 4"/>
+  </g>
+ </g>
+ <g font-family="Georgia,serif" fill="#253143" text-anchor="middle">
+  <text x="360" y="86" font-size="36" font-weight="bold" letter-spacing="1">THE NUMBER MACHINE</text>
+  <text x="132" y="278" font-size="64" font-weight="bold" fill="#234b91">6</text>
+  <text x="132" y="440" font-size="58" font-weight="bold" fill="#234b91">six</text>
+  <text x="589" y="274" font-size="36" font-weight="bold" fill="#234b91">PRICE</text>
+  <text x="589" y="436" font-size="42" font-weight="bold" fill="#a24631">ASK</text>
+  <text x="354" y="292" font-size="30" fill="#f4eddf" letter-spacing="1">DIGIT</text>
+  <text x="354" y="453" font-size="28" fill="#f4eddf" letter-spacing="1">NO DIGIT</text>
+  <text x="360" y="660" font-size="31" font-style="italic">Same quantity. Different decision.</text>
+ </g>
+</svg>
