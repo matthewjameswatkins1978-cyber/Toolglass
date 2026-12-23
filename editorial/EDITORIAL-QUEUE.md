@@ -39,6 +39,8 @@ a publishing commitment. Existing rows retain their historical labels.
 
 | What Went Wrong When 6 Became Six? | what-went-wrong-when-6-became-six | Reader Feature | SOURCE-CHECKED / EXACT AUTHOR SCRIPT REPRODUCED | yes | Pip | APPROVED | /articles/what-went-wrong-when-6-became-six/ | — |
 
+| The Language That Refuses to Stand in a Queue | the-language-that-refuses-to-stand-in-a-queue | Polyglotting / Feature | RECORDED BEND CHECKER OUTPUT / PYTHON COMPARISON REPRODUCED | yes | Pip | APPROVED | /articles/the-language-that-refuses-to-stand-in-a-queue/ | — |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.
