@@ -1,3 +1,4 @@
+import { bendTrials } from './the-language-that-refuses-to-stand-in-a-queue';
 import { thomasArticle } from './what-went-wrong-when-6-became-six';
 import { princeArticle } from './the-woman-who-kept-computer-art';
 import { tyrannyOfBeingUnderstood } from './the-tyranny-of-being-understood';
@@ -244,6 +245,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  bendTrials,
   thomasArticle,
   princeArticle,
   tyrannyOfBeingUnderstood,
