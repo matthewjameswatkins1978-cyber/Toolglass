@@ -2508,3 +2508,12 @@ footer > a:not(.footer-brand) {
 .christmas-jazz button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .christmas-jazz [role="status"] { width: 100%; }
 .christmas-jazz [role="status"] a { text-decoration: underline; }
+
+.christmas-maker-mark {
+  display: flex; align-items: center; gap: 12px; margin: 6px 0 20px;
+  padding: 13px 0; border-top: 1px solid #185739; border-bottom: 1px solid #185739;
+  color: #185739; font: 13px/1.6 var(--mono);
+}
+.christmas-maker-star { font-size: 26px; line-height: 1; color: #8c2629; }
+.christmas-maker-mark strong { text-decoration: underline; text-underline-offset: 3px; }
+.christmas-maker-mark p span { color: #8c2629; font-weight: 500; }
