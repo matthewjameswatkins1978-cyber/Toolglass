@@ -59,11 +59,11 @@ export default function ChristmasJazz() {
       <button type="button" onClick={toggle} aria-label={playing ? 'Stop Christmas jazz' : 'Play Christmas jazz'}>
         {playing ? '■ Stop music' : '▶ Play music'}
       </button>
-      <audio ref={audio} preload="none" src={sitePath('/sound/christmas/jingle-bells-2026.mp3')}
+      <audio ref={audio} preload="none" src={sitePath('/sound/christmas/jingle-bells-2026.mp3?v=2')}
         onPlay={() => { remember(); setPlaying(true); }}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)} onError={() => setUnavailable(true)} />
-      {unavailable && <span role="status">Playback unavailable. <a href={sitePath('/sound/christmas/jingle-bells-2026.mp3')}>Open recording</a>.</span>}
+      {unavailable && <span role="status">Playback unavailable. <a href={sitePath('/sound/christmas/jingle-bells-2026.mp3?v=2')}>Open recording</a>.</span>}
     </aside>
   );
 }

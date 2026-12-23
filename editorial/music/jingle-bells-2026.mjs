@@ -33,14 +33,18 @@ melody.forEach((bar,i)=>{
   if(t!==(i+1)*4) throw Error('Malformed melody bar');
 });
 // Beat, root, voiced chord. Starts simply and develops extensions, passing
-// diminished harmony, secondary dominants and a backdoor cadence.
+// diminished harmony, secondary dominants, then deliberately atonal clusters.
 const changes=[
  [[0,36,[48,52,55]]], [[0,36,[48,52,57]]], [[0,36,[48,52,55]]], [[0,36,[48,52,55,59]]],
  [[0,41,[48,53,57,60]]], [[0,40,[48,55,57,62]]], [[0,38,[48,54,57,60]],[2,43,[47,53,57,62]]], [[0,43,[47,53,57,62]]],
  [[0,36,[52,55,59,62]],[2,45,[49,55,59,65]]], [[0,38,[48,53,57,64]],[2,43,[47,53,57,64]]],
  [[0,36,[52,55,59,62]],[2,44,[48,54,60,63]]], [[0,45,[49,55,60,64]],[2,38,[48,53,57,64]]],
- [[0,41,[52,57,60,67]],[2,42,[48,51,57,63]]], [[0,43,[48,52,57,62]],[2,45,[49,55,60,65]]],
- [[0,38,[48,53,57,64]],[2,46,[50,53,56,60,65]]], [[0,36,[48,52,55,57,62]]]
+ [[0,41,[52,57,60,67]],[2,42,[48,51,57,63,64]]],
+ [[0,43,[48,52,57,62]],[2,44,[49,50,55,61,65]]],
+ [[0,38,[48,49,54,59,63]],[1,39,[47,50,51,56,62]],[2,42,[48,49,55,60,64]],[3,41,[46,47,53,58,61,66]]],
+ // Last bar: twelve pitch classes in a tritone-pair row, grouped
+ // into three attacks, then the entire chromatic aggregate ("oh dear").
+ [[0,37,[49,48,54,55]],[1,42,[50,56,51,57]],[2,37,[52,58,53,59]],[3,42,[44,45,46,47,48,49,50,51,52,53,54,55]]]
 ];
 changes.forEach((bar,i)=>{
   for(let j=0;j<bar.length;j++){
@@ -51,8 +55,8 @@ changes.forEach((bar,i)=>{
       note('bass','bass_finger_pluck',p,i*4+n,.75,.43,1,{brightness:.35,body:.6});
     }
     for(const p of chord){
-      note('harmony','keys_tine_fm',p,i*4+start,span-.25,i<8?.23:.19,2,{brightness:.38,decay:.68});
-      if(i>=8) note('organ','keys_organ',p,i*4+start,span-.25,.095,3,{brightness:.31,body:.38,space:.15});
+      note('harmony','keys_tine_fm',p,i*4+start,span-.25,i<8?.23:i>=14?.26:.19,2,{brightness:i>=14?.7:.38,decay:.68});
+      if(i>=8 && !(i===15 && start===3)) note('organ','keys_organ',p,i*4+start,span-.25,.095,3,{brightness:.31,body:.38,space:.15});
     }
     // Slightly firmer off-beat comp in the latter phrase; no timing swing.
     if(i>=4 && i<15 && span>=2){
