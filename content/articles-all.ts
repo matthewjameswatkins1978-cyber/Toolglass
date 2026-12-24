@@ -1,3 +1,4 @@
+import { christmasIn48Bytes } from './christmas-in-48-bytes';
 import { conscientiousObjector } from './i-conscientious-objector';
 import { bendTrials } from './the-language-that-refuses-to-stand-in-a-queue';
 import { thomasArticle } from './what-went-wrong-when-6-became-six';
@@ -246,6 +247,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  christmasIn48Bytes,
   conscientiousObjector,
   bendTrials,
   thomasArticle,
