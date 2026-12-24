@@ -210,7 +210,7 @@ export const conscientiousObjector: Article = {
         },
         {
           "type": "paragraph",
-          "text": "On that particular morning, however, Pip had the better argument."
+          "text": "That morning, the machine said no. And the human listened."
         }
       ]
     }
