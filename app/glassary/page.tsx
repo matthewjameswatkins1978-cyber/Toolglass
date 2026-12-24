@@ -105,6 +105,14 @@ export default function GlassaryPage() {
         </dl>
       </section>
 
+      <section className="glassary-section-kicker" aria-labelledby="glassary-experiment">
+        <p className="eyebrow">THE GLASSARY / LITTLE EXPERIMENTS</p>
+        <h2 id="glassary-experiment">The Extra Byte Hiding in Café</h2>
+        <p>Two words that look alike can occupy different amounts of storage. Try a small experiment in UTF-8 and Unicode normalization.<br/>
+          <a className="read-link" href={sitePath('/articles/the-extra-byte-hiding-in-cafe/')}>Read the experiment ↗</a>
+        </p>
+      </section>
+
       <GlassaryIndex />
 
       <section className="glassary-families" aria-labelledby="families-heading">
