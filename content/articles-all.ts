@@ -1,3 +1,4 @@
+import { conscientiousObjector } from './i-conscientious-objector';
 import { bendTrials } from './the-language-that-refuses-to-stand-in-a-queue';
 import { thomasArticle } from './what-went-wrong-when-6-became-six';
 import { princeArticle } from './the-woman-who-kept-computer-art';
@@ -245,6 +246,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  conscientiousObjector,
   bendTrials,
   thomasArticle,
   princeArticle,

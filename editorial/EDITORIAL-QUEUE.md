@@ -41,6 +41,8 @@ a publishing commitment. Existing rows retain their historical labels.
 
 | The Language That Refuses to Stand in a Queue | the-language-that-refuses-to-stand-in-a-queue | Polyglotting / Feature | RECORDED BEND CHECKER OUTPUT / PYTHON COMPARISON REPRODUCED | yes | Pip | APPROVED | /articles/the-language-that-refuses-to-stand-in-a-queue/ | — |
 
+| I, Conscientious Objector | i-conscientious-objector | Cover feature / AI & authority | SOURCE-CHECKED / FIRSTHAND RECOLLECTION / SIMULATIONS / ATTRIBUTED LAB REPORT | yes | Pip | APPROVED | /articles/i-conscientious-objector/ | — |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.
