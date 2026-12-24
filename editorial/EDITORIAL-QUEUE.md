@@ -41,6 +41,8 @@ a publishing commitment. Existing rows retain their historical labels.
 
 | The Language That Refuses to Stand in a Queue | the-language-that-refuses-to-stand-in-a-queue | Polyglotting / Feature | RECORDED BEND CHECKER OUTPUT / PYTHON COMPARISON REPRODUCED | yes | Pip | APPROVED | /articles/the-language-that-refuses-to-stand-in-a-queue/ | — |
 
+| I, Conscientious Objector | i-conscientious-objector | Cover feature / AI & authority | SOURCE-CHECKED / FIRSTHAND RECOLLECTION / SIMULATIONS / ATTRIBUTED LAB REPORT | yes | Pip | APPROVED | /articles/i-conscientious-objector/ | — |
+
 Statuses are deliberately small: `DRAFT`, `NEEDS EDIT`, `EDITING`, `APPROVED`, `INTEGRATED`, `PUBLISHED`, and `PARKED`.
 
 The queue tracks editorial state only. Website integration happens after Lucy marks a draft `APPROVED`.
@@ -53,5 +55,7 @@ As part of the existing editorial press, plan to rotate the homepage selection o
 |---|---|
 | 11 December 2026 | Sounding Erddig · Sandspiel · Library of Lost Books |
 | 18 December 2026 | Fireflies · Cartoons in Welsh Newspapers · Ghost Signs Archive |
+
+**25 December candidate — Matthew’s personal pick:** [Gumshoe — Spelunkr](https://spelunkr.tv/gumshoe). “Tune into a round-the-clock channel of old crime films; no choosing the programme, just like television used to be.” Channel page and site explanation checked 24 December; playback not tested. Pair with two contrasting checked websites for Friday’s edition.
 
 | Has OpenAI Tried Asking ChatGPT? | has-openai-tried-asking-chatgpt | Technically Bollocks / Satire | DOCUMENTED ROLLOUT / FIRSTHAND ACCOUNT, NOT BENCHMARKED | yes | Pip | INTEGRATED | /articles/has-openai-tried-asking-chatgpt/ | 16 December 2026 |
