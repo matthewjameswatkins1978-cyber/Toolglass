@@ -56,6 +56,6 @@ As part of the existing editorial press, plan to rotate the homepage selection o
 | 11 December 2026 | Sounding Erddig · Sandspiel · Library of Lost Books |
 | 18 December 2026 | Fireflies · Cartoons in Welsh Newspapers · Ghost Signs Archive |
 
-**25 December candidate — Matthew’s personal pick:** [Gumshoe — Spelunkr](https://spelunkr.tv/gumshoe). “Tune into a round-the-clock channel of old crime films; no choosing the programme, just like television used to be.” Channel page and site explanation checked 24 December; playback not tested. Pair with two contrasting checked websites for Friday’s edition.
+**25 December candidate — Matthew’s personal pick:** [Spelunkr](https://spelunkr.tv/). “Switch on a virtual television station of forgotten films, cartoons and old broadcasts, and discover whatever happens to be on.” Main site and About explanation checked 24 December; playback not tested. Pair with two contrasting checked websites for Friday’s edition.
 
 | Has OpenAI Tried Asking ChatGPT? | has-openai-tried-asking-chatgpt | Technically Bollocks / Satire | DOCUMENTED ROLLOUT / FIRSTHAND ACCOUNT, NOT BENCHMARKED | yes | Pip | INTEGRATED | /articles/has-openai-tried-asking-chatgpt/ | 16 December 2026 |
