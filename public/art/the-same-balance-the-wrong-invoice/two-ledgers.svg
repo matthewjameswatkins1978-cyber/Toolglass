@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img"><title>The two ledgers</title><desc>Two rows: first accepts A, holds B; second accepts B, holds A. Both final balances are 30.</desc><rect width="1200" height="840" fill="#f5efdf"/><rect x="22" y="22" width="1156" height="796" stroke="#282a2c" fill="none" stroke-width="3"/>
+<text x="62" y="79" font-family="monospace" font-size="30" fill="#244a8c" text-anchor="start">TOOLGLASS / READER TEST</text>
+<text x="1138" y="79" font-family="monospace" font-size="30" fill="#244a8c" text-anchor="end">FIG. 01</text>
+<path d="M62 98 H1138" stroke="#244a8c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="62" y="159" font-family="monospace" font-size="30" fill="#244a8c" text-anchor="start">A → B</text>
+<rect x="62" y="178" width="154" height="182" rx="4" fill="#f5efdf" stroke="#282a2c" stroke-width="3"/>
+<text x="139" y="233" font-family="monospace" font-size="27" fill="#282a2c" text-anchor="middle">START</text>
+<text x="139" y="308" font-family="monospace" font-size="64" fill="#244a8c" text-anchor="middle">80</text>
+<path d="M224 269 h15 l-6 -7 m6 7 l-6 7" stroke="#282a2c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M519 269 h15 l-6 -7 m6 7 l-6 7" stroke="#282a2c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M805 269 h15 l-6 -7 m6 7 l-6 7" stroke="#282a2c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="252" y="178" width="265" height="182" rx="4" fill="#f5efdf" stroke="#244a8c" stroke-width="4"/>
+<text x="272" y="232" font-family="monospace" font-size="50" fill="#244a8c" text-anchor="start">A</text>
+<text x="497" y="230" font-family="monospace" font-size="43" fill="#282a2c" text-anchor="end">50</text>
+<path d="M271 248 H496" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="384" y="297" font-family="monospace" font-size="36" fill="#244a8c" text-anchor="middle">ACCEPT</text>
+<path d="M277 321 H492" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="384" y="345" font-family="monospace" font-size="23" fill="#282a2c" text-anchor="middle">REMAIN 30</text>
+<rect x="538" y="178" width="265" height="182" rx="4" fill="#f5efdf" stroke="#a84432" stroke-width="4"/>
+<text x="558" y="232" font-family="monospace" font-size="50" fill="#a84432" text-anchor="start">B</text>
+<text x="783" y="230" font-family="monospace" font-size="43" fill="#282a2c" text-anchor="end">50</text>
+<path d="M557 248 H782" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="670" y="297" font-family="monospace" font-size="36" fill="#a84432" text-anchor="middle">HOLD</text>
+<path d="M563 321 H778" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="670" y="345" font-family="monospace" font-size="23" fill="#282a2c" text-anchor="middle">REMAIN 30</text>
+<rect x="824" y="178" width="314" height="182" rx="4" fill="#244a8c" stroke="#244a8c" stroke-width="3"/>
+<text x="981" y="233" font-family="monospace" font-size="32" fill="#f5efdf" text-anchor="middle">FINAL</text>
+<text x="981" y="312" font-family="monospace" font-size="78" fill="#f5efdf" text-anchor="middle">30</text>
+<path d="M62 405 H1138" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="62" y="464" font-family="monospace" font-size="30" fill="#244a8c" text-anchor="start">B → A</text>
+<rect x="62" y="483" width="154" height="182" rx="4" fill="#f5efdf" stroke="#282a2c" stroke-width="3"/>
+<text x="139" y="538" font-family="monospace" font-size="27" fill="#282a2c" text-anchor="middle">START</text>
+<text x="139" y="613" font-family="monospace" font-size="64" fill="#244a8c" text-anchor="middle">80</text>
+<path d="M224 574 h15 l-6 -7 m6 7 l-6 7" stroke="#282a2c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M519 574 h15 l-6 -7 m6 7 l-6 7" stroke="#282a2c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M805 574 h15 l-6 -7 m6 7 l-6 7" stroke="#282a2c" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="252" y="483" width="265" height="182" rx="4" fill="#f5efdf" stroke="#244a8c" stroke-width="4"/>
+<text x="272" y="537" font-family="monospace" font-size="50" fill="#244a8c" text-anchor="start">B</text>
+<text x="497" y="535" font-family="monospace" font-size="43" fill="#282a2c" text-anchor="end">50</text>
+<path d="M271 553 H496" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="384" y="602" font-family="monospace" font-size="36" fill="#244a8c" text-anchor="middle">ACCEPT</text>
+<path d="M277 626 H492" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="384" y="650" font-family="monospace" font-size="23" fill="#282a2c" text-anchor="middle">REMAIN 30</text>
+<rect x="538" y="483" width="265" height="182" rx="4" fill="#f5efdf" stroke="#a84432" stroke-width="4"/>
+<text x="558" y="537" font-family="monospace" font-size="50" fill="#a84432" text-anchor="start">A</text>
+<text x="783" y="535" font-family="monospace" font-size="43" fill="#282a2c" text-anchor="end">50</text>
+<path d="M557 553 H782" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="670" y="602" font-family="monospace" font-size="36" fill="#a84432" text-anchor="middle">HOLD</text>
+<path d="M563 626 H778" stroke="#b3ab98" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="670" y="650" font-family="monospace" font-size="23" fill="#282a2c" text-anchor="middle">REMAIN 30</text>
+<rect x="824" y="483" width="314" height="182" rx="4" fill="#244a8c" stroke="#244a8c" stroke-width="3"/>
+<text x="981" y="538" font-family="monospace" font-size="32" fill="#f5efdf" text-anchor="middle">FINAL</text>
+<text x="981" y="617" font-family="monospace" font-size="78" fill="#f5efdf" text-anchor="middle">30</text>
+<path d="M62 703 H1138" stroke="#244a8c" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+<text x="62" y="763" font-family="monospace" font-size="39" fill="#244a8c" text-anchor="start">SAME NUMBER. DIFFERENT DECISION.</text>
+<text x="1138" y="791" font-family="monospace" font-size="21" fill="#282a2c" text-anchor="end">PIP / 2026</text>
+</svg>
