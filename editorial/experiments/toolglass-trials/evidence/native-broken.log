@@ -1,0 +1,11 @@
+Error:
+- expected : 1n+y
+- observed : y
+Context:
+- y : Nat
+Location: move_one
+11 |     case 0n:
+12>|       {==}
+   |       ^^^^
+13 |     case 1n+p:
+Note: the left side of the equality is the expected, the right side is the observed.
