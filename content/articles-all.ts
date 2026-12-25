@@ -1,3 +1,4 @@
+import { closingBrace } from './the-sound-of-a-closing-brace';
 import { chipOnLoom } from './the-chip-on-the-loom';
 import { cafeByteArticle } from './the-extra-byte-hiding-in-cafe';
 import { christmasIn48Bytes } from './christmas-in-48-bytes';
@@ -249,6 +250,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  closingBrace,
   chipOnLoom,
   cafeByteArticle,
   christmasIn48Bytes,
