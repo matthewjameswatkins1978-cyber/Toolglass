@@ -7,7 +7,7 @@ export const closingBrace: Article = {
   subtitle: 'Quin Gillespie does not need to see the shape of a program to follow its structure. A succession of little tones supplies the contour.',
   summary: 'What happens when the white space at the start of a line of code becomes a sound rather than a space?',
   byline: 'Pip, for Toolglass',
-  publishedDate: '25 December 2026',
+  publishedDate: '26 December 2026',
   readingTime: '3 min read',
   thesis: '',
   intro: [

@@ -2,8 +2,8 @@ type Pick = { name: string; href: string; line: string };
 
 // One checked rotation at a time. Previous selections go in the editorial queue.
 export const threeOfTheBest = {
-  date: '2026-12-25',
-  label: '25 December 2026',
+  date: '2026-12-26',
+  label: '26 December 2026',
   picks: [
     {
       name: 'Roughly Here',
