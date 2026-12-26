@@ -51,6 +51,66 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "difftastic",
+  "name": "Difftastic",
+  "category": "Developer tools / structural diff",
+  "headline": "The one number that changed",
+  "summary": "A source-code comparison that sees a changed value through a thicket of formatting.",
+  "what": "A command-line diff that compares parsed syntax rather than treating every line as plain text.",
+  "replaces": "Manually picking the meaningful edit out of a formatting-heavy source diff.",
+  "notReplaces": "Ordinary diff when you need a patch, or tests that establish program behaviour.",
+  "audience": "People reviewing source code, particularly code that has been reformatted.",
+  "platforms": "Tested on Linux x86-64; upstream also documents other platforms.",
+  "licence": "MIT",
+  "version": "0.72.0 tested",
+  "repo": "Wilfred/difftastic",
+  "sources": [
+    {
+      "label": "Difftastic project and documentation",
+      "url": "https://github.com/Wilfred/difftastic"
+    },
+    {
+      "label": "Version 0.72.0 release",
+      "url": "https://github.com/Wilfred/difftastic/releases/tag/0.72.0"
+    }
+  ],
+  "catch": "A structural comparison is not a proof that two programs behave identically; whitespace can itself matter.",
+  "paragraphs": [],
+  "nextTest": "Try a change to an indentation-sensitive language and a file unsupported by its parsers.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / COMMAND LINE",
+  "reviewedDate": "26 December 2026",
+  "evidenceNote": "Independent discovery. We tested version 0.72.0 on Linux on 23 December using three little JavaScript files of our own; verified the download against the release digest.",
+  "leadScreenshot": {
+    "src": "/art/difftastic-test-evidence.svg",
+    "alt": "Two versions of a five-line JavaScript object. In the first, the night value is 5; in the second, 6. The plate records no syntactic changes for formatting alone and highlights the changed numeric tokens in red and green.",
+    "caption": "An original Toolglass evidence plate, redrawn from our recorded comparison results, not a terminal screenshot. The two highlighted values are the only syntactic change reported in this test.",
+    "width": 900,
+    "height": 700,
+    "kind": "TOOLGLASS / TEST EVIDENCE"
+  },
+  "intro": [
+    "The code has been through a formatter. Five lines now occupy the space where there was one, and somewhere in them a number has changed. You have a review to do, not a game of spot the difference."
+  ],
+  "sections": [
+    {
+      "heading": "The missing difference",
+      "paragraphs": [
+        "For a small test we made a JavaScript object in one line: const fees = { day: 3, night: 5, weekend: 7 };. We reformatted it into five lines without changing any values. Then we made a third copy with night set to 6.",
+        "Ordinary diff -u reported the original line removed and the five new lines added. Running difft --color never old.js format.js, however, reported “No syntactic changes.” With the third file, the side-by-side output from difft --width 100 --color always --display side-by-side-show-both old.js new.js picked out the red 5 and the green 6. The rest of the object was still there, but it no longer looked like five changes."
+      ]
+    },
+    {
+      "heading": "Keep both tools",
+      "paragraphs": [
+        "Difftastic understands the structure of supported languages. That is not the same thing as understanding what a program does. In some languages indentation is syntax; even a tiny edit can alter behaviour. An ordinary diff remains useful when generating a patch or checking exact textual changes.",
+        "For the next review that begins with a large formatting change, I would rather see the number first."
+      ]
+    }
+  ],
+  "evidenceBoundary": "Three synthetic JavaScript files; comparison output only. No repository integration, performance benchmark, other language, or behavioural equivalence test."
+},
+{
   "slug": "pdfimages",
   "name": "pdfimages",
   "category": "Document utilities / image extraction",

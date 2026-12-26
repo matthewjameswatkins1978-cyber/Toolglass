@@ -15,6 +15,7 @@ const coverSlugs = [
 type Placement = { tier: 'A'; cover?: boolean; through?: string } | { tier: 'C' };
 const placement: Readonly<Record<string, Placement>> = {
   'the-extra-byte-hiding-in-cafe': { tier: 'C' },
+  'the-ghost-in-the-drum-machine': { tier: 'A', cover: true },
   'i-conscientious-objector': { tier: 'A', cover: true },
   'ai-and-the-industrialisation-of-conflicting-interests': { tier: 'A', cover: true },
   'the-book-didnt-move': { tier: 'A', cover: true },
