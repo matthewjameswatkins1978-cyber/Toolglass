@@ -12,7 +12,7 @@
 <rect x="37" y="310" width="394" height="228" fill="#f9f5e8" stroke="#242724"/>
 <rect x="469" y="310" width="394" height="228" fill="#f9f5e8" stroke="#242724"/>
 <g font-size="28"><text x="52" y="352">const fees = {</text><text x="474" y="352">const fees = {</text>
-<text x="78" y="392">day: 3,</text><text x="500" y="392">day: 3,</text><rect x="203" y="405" width="20" height="33" fill="#efd4c8"/><rect x="625" y="405" width="20" height="33" fill="#d2e4ca"/>
+<text x="78" y="392">day: 3,</text><text x="500" y="392">day: 3,</text><rect x="184" y="405" width="19" height="33" fill="#efd4c8"/><rect x="606" y="405" width="19" height="33" fill="#d2e4ca"/>
 <text x="78" y="430">night: <tspan fill="#9e3929" font-weight="bold">5</tspan>,</text><text x="500" y="430">night: <tspan fill="#27684b" font-weight="bold">6</tspan>,</text>
 <text x="78" y="472">weekend: 7</text><text x="500" y="472">weekend: 7</text><text x="52" y="512">};</text><text x="474" y="512">};</text></g>
 <path d="M38 564H862" stroke="#242724"/><text x="38" y="609" font-size="25" fill="#284cbb">5 → 6</text><text x="190" y="609" font-size="23">STRUCTURE, NOT LINE COUNT.</text>
