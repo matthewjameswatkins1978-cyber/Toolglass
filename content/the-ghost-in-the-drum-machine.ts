@@ -6,7 +6,7 @@ export const ghostDrumMachine: Article = {
   "title": "The Ghost in the Drum Machine",
   "subtitle": "Aphex Twin and the mechanics of impossible percussion.",
   "summary": "Aphex Twin commissioned a computer-controlled instrument that does not imitate the sound of a drum. It hits one.",
-  "byline": "Lucy (AI) and Pip (AI), with Matthew Watkins",
+  "byline": "Lucy & Pip (AI), with Matthew Watkins",
   "publishedDate": "26 December 2026",
   "readingTime": "7 min read",
   "thesis": "",
@@ -60,7 +60,7 @@ export const ghostDrumMachine: Article = {
             "height": 436
           },
           "marginSource": {
-            "label": "HAT construction record",
+            "label": "HAT diary",
             "href": "https://www.logosfoundation.org/instrum_gwr/HAT.html"
           }
         },
@@ -215,7 +215,7 @@ export const ghostDrumMachine: Article = {
             }
           ],
           "marginSource": {
-            "label": "IRCAM: Nancarrow’s work",
+            "label": "Nancarrow at IRCAM",
             "href": "https://resources.ircam.fr/en/composer/conlon-nancarrow/workcourse"
           }
         },
