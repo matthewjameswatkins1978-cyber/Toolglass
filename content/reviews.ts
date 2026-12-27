@@ -51,6 +51,54 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "opticalz",
+  "name": "Opticalz",
+  "category": "Personal productivity / daily briefing",
+  "headline": "The inbox that talks back",
+  "summary": "A fictional daily briefing reveals the difference between knowing something arrived and knowing what to do about it.",
+  "what": "A personal assistant that brings a daily briefing, inbox and calendar together.",
+  "replaces": "Opening several applications to establish the outline of the day.",
+  "notReplaces": "Reading the message that actually contains the deadline, or confirming the reliability of real integrations.",
+  "audience": "People who want a short orientation before turning to their inbox and calendar.",
+  "platforms": "Public browser demo; scheduled calls require an iPhone app the maker said was not yet publicly available on 22 December.",
+  "licence": "Commercial; public demo free, maker quoted £10/month for personal workspace on 22 December 2026.",
+  "version": "Public fictional browser demo, inspected 22 and 27 December 2026",
+  "sources": [
+    {"label":"Opticalz official website","url":"https://www.opticalz.co.uk/"},
+    {"label":"Fictional public dashboard","url":"https://www.opticalz.co.uk/#demo"}
+  ],
+  "catch": "The text summary names the message but does not bring the requested deadline forward from the inbox and calendar.",
+  "paragraphs": [],
+  "nextTest": "Check whether an actual briefing can surface the time-sensitive action when using a consented test mailbox.",
+  "status": "INSPECTED",
+  "evidenceStatus": "PREVIEW / DEMO",
+  "reviewedDate": "27 December 2026",
+  "evidenceNote": "The maker invited Toolglass to examine its free public demo, populated only with fictional details. We examined the displayed briefing, inbox and calendar without creating an account.",
+  "leadScreenshot": {
+    "src": "/art/opticalz/fictional-dashboard.jpg",
+    "alt": "Opticalz fictional demo for Alex Morgan: the daily briefing, priorities and calendar show the Atlas design review at 19:30, and the inbox shows Maya's launch proposal and one unread message after opening it.",
+    "caption": "Opticalz public fictional dashboard after opening the sample message, 27 December 2026. Screenshot from our browser; cropped to the dashboard, credited to Opticalz.",
+    "width": 1348,
+    "height": 1168,
+    "kind": "OPTICALZ / PUBLIC DEMO"
+  },
+  "intro": [
+    "There is a distinction between knowing that somebody has written to you and knowing what they want. Opticalz, a personal assistant for a daily inbox, puts that distinction rather neatly on display."
+  ],
+  "sections": [
+    {"heading":"The briefing and the deadline","paragraphs":[
+      "Its free browser demo gives you a fictional working day. Alex has meetings, priorities and two unread messages. When we revisited it on 27 December, the briefing placed the next meeting at six in the evening and named the senders and subjects of the new mail. That is useful orientation, especially if the alternative is opening several applications.",
+      "One subject is Atlas launch proposal. Open it, however, and Maya asks for the timeline to be reviewed and feedback returned before the design review. The calendar places that meeting at half past seven in this run. The briefing lists priorities and email headlines; the message and calendar together reveal what to do and by when. Opening it also changed the demo's unread count from two to one."
+    ]},
+    {"heading":"What we haven't heard","paragraphs":[
+      "We could read the briefing in the browser. On 22 December, pressing Play prompted us to choose an English voice, but the chooser offered none in our environment. We cannot comment on its delivery. The developer said scheduled calls require an iPhone app not yet publicly available at the time; we did not test a call.",
+      "The demo is free and needs no account. We did not connect email, calendar or task accounts, subscribe or test live integrations.",
+      "I'd like a briefing to tell me which bit of the day needs my attention, rather than merely recite the contents of my inbox. Opticalz has the beginnings of that idea. The next question is whether it can reliably put the deadline in the sentence that matters."
+    ]}
+  ],
+  "evidenceBoundary":"Fictional browser demo only; no claim of tested AI accuracy, live integration, audio quality, call delivery or privacy behaviour."
+},
+{
   "slug": "difftastic",
   "name": "Difftastic",
   "category": "Developer tools / structural diff",

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<title>Three states of the same button</title><desc>Three experiments compare status visibility and duplicate simulated receipts.</desc>
+<defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#292d2c" opacity=".16"/></pattern><pattern id="h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#294b83" stroke-width=".8" opacity=".36"/></pattern></defs>
+<rect width="800" height="800" fill="#f6f0df"/><rect x="25" y="25" width="750" height="750" fill="none" stroke="#292d2c" stroke-width="2"/>
+<g font-family="monospace" fill="#292d2c">
+<text x="59" y="79" font-size="24" letter-spacing="2">THREE STATES OF SAVE</text>
+<path d="M58 102H742" stroke="#292d2c"/>
+<g transform="translate(58 128)">
+<rect width="684" height="184" fill="url(#dots)" stroke="#292d2c" stroke-width="1.4"/>
+<text x="20" y="35" font-size="22">01 / HIDDEN SUCCESS</text>
+<rect x="20" y="55" width="260" height="90" fill="#f6f0df" stroke="#292d2c" stroke-width="1.5"/>
+<rect x="38" y="70" width="124" height="51" rx="3" fill="#292d2c"/><text x="61" y="103" font-size="24" fill="#f6f0df">SAVE</text>
+<rect x="182" y="70" width="79" height="51" stroke="#9b4e37" stroke-dasharray="6 5" fill="none"/><path d="M186 74L255 117M255 74L186 117" stroke="#9b4e37"/>
+<path d="M300 100H355" stroke="#292d2c" stroke-width="2"/><path d="M348 93L356 100 348 107" stroke="#292d2c" fill="none"/>
+<rect x="380" y="55" width="68" height="91" fill="#f6f0df" stroke="#9b4e37" stroke-width="2"/><rect x="398" y="67" width="68" height="91" fill="#f6f0df" stroke="#9b4e37" stroke-width="2"/><path d="M410 89H455M410 105H455M410 121H455" stroke="#9b4e37"/>
+<text x="490" y="100" font-size="34" fill="#9b4e37">2</text><text x="528" y="100" font-size="20">receipts</text><text x="20" y="170" font-size="18">The message exists. Nobody can see it.</text>
+</g>
+<g transform="translate(58 325)">
+<rect width="684" height="184" fill="url(#dots)" stroke="#292d2c" stroke-width="1.4"/>
+<text x="20" y="35" font-size="22">02 / VISIBLE SUCCESS</text>
+<rect x="20" y="55" width="260" height="90" fill="#f6f0df" stroke="#292d2c" stroke-width="1.5"/>
+<rect x="38" y="70" width="124" height="51" rx="3" fill="#292d2c"/><text x="61" y="103" font-size="24" fill="#f6f0df">SAVE</text><text x="178" y="102" font-size="21" fill="#294b83">Saved</text>
+<path d="M300 100H355" stroke="#292d2c" stroke-width="2"/><path d="M348 93L356 100 348 107" stroke="#292d2c" fill="none"/>
+<rect x="380" y="55" width="68" height="91" fill="#f6f0df" stroke="#9b4e37" stroke-width="2"/><rect x="398" y="67" width="68" height="91" fill="#f6f0df" stroke="#9b4e37" stroke-width="2"/><path d="M410 89H455M410 105H455M410 121H455" stroke="#9b4e37"/>
+<text x="490" y="100" font-size="34" fill="#9b4e37">2</text><text x="528" y="100" font-size="20">receipts</text><text x="20" y="170" font-size="18">The message appears after the delay.</text>
+</g>
+<g transform="translate(58 522)">
+<rect width="684" height="184" fill="url(#dots)" stroke="#292d2c" stroke-width="1.4"/>
+<text x="20" y="35" font-size="22">03 / PENDING STATE</text>
+<rect x="20" y="55" width="260" height="90" fill="#f6f0df" stroke="#292d2c" stroke-width="1.5"/>
+<rect x="38" y="70" width="124" height="51" rx="3" fill="url(#h)" stroke="#294b83"/><text x="61" y="103" font-size="24" fill="#294b83">SAVE</text><text x="178" y="101" font-size="18" fill="#294b83">Saving…</text>
+<path d="M300 100H355" stroke="#292d2c" stroke-width="2"/><path d="M348 93L356 100 348 107" stroke="#292d2c" fill="none"/>
+<rect x="398" y="63" width="68" height="91" fill="#f6f0df" stroke="#294b83" stroke-width="2"/><path d="M410 89H455M410 105H455M410 121H455" stroke="#294b83"/>
+<text x="490" y="100" font-size="34" fill="#294b83">1</text><text x="528" y="100" font-size="20">receipt</text><text x="20" y="170" font-size="18">The second click has no effect.</text>
+</g>
+<text x="58" y="746" font-size="19" letter-spacing="1">SIMULATED RECEIPTS / TOOLGLASS BENCH</text>
+</g></svg>
