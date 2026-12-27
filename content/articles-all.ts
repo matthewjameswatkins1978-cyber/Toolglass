@@ -1,3 +1,4 @@
+import { machineryTurns } from './the-machinery-turns-the-lights-flash';
 import { ghostDrumMachine } from './the-ghost-in-the-drum-machine';
 import { closingBrace } from './the-sound-of-a-closing-brace';
 import { chipOnLoom } from './the-chip-on-the-loom';
@@ -251,6 +252,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  machineryTurns,
   ghostDrumMachine,
   closingBrace,
   chipOnLoom,
