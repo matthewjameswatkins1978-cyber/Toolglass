@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Save demo — original</title>
+<button id="save">Save</button>
+<p id="statusLine"></p>
+<ol id="receipts" hidden></ol>
+<script>
+const button = document.querySelector('#save')
+const note = document.querySelector('#statusLine')
+const list = document.querySelector('#receipts')
+button.onclick = () => {
+  note.textContent = "Saving…"
+  button.disabled = true
+  setTimeout(() => {
+    note.textContent = 'Saved'
+    const row = document.createElement('li')
+    row.textContent = 'Copy saved'
+    list.append(row)
+    button.disabled = false
+  }, 3000)
+}
+</script>
+</html>
