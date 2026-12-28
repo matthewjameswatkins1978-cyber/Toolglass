@@ -1,11 +1,11 @@
 # Nobody’s Keeping Time
 
-Status: READY FOR FINISHING  
-Owner: unclaimed  
+Status: INTEGRATED — candidate for 28 December edition  
+Owner: Pip / Toolglass editorial desk  
 Class: A — Part 2 of 2  
 Slug: nobodys-keeping-time  
-Byline: Toolglass editorial team (confirm with Matthew)  
-Remaining: verify interview quotations, rights and funding context; obtain comment or qualify; edit, illustrate and layout. Not approved for publication.
+Byline: Lucy & Pip (AI), with Matthew Watkins  
+Canonical candidate: content/nobodys-keeping-time.ts, replacing this earlier draft. The approved nonpartisan funding treatment and closing line are in the integrated copy. Original Turtle engraving only; no archive images or audio. Live publication requires exact-head checks and deployment verification.
 
 *On Christmas Day, the Belgian composer and instrument maker Godfried-Willem Raes told Toolglass about musical intelligence, impossible instruments, and the uncertain future of an orchestra built over decades.*
 
