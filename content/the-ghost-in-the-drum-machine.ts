@@ -289,5 +289,6 @@ export const ghostDrumMachine: Article = {
       "label": "Snar_2 beaters MIDI interrupt source",
       "href": "https://logosfoundation.org/instrum_gwr/snar2/picworks/Snar2_Beaters_Midi_Irq.inc"
     }
-  ]
+  ],
+  relatedReading: [{title: "Nobody’s Keeping Time", href: "/articles/nobodys-keeping-time/", description: "Part Two: Godfried-Willem Raes and the orchestra that must outlive its inventor."}]
 };
