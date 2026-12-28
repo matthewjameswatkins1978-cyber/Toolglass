@@ -51,6 +51,89 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  "slug": "pdfposter",
+  "name": "pdfposter",
+  "category": "Utilities / printing & PDF",
+  "headline": "A poster bigger than your printer",
+  "summary": "Four ordinary sheets become one large PDF drawing, with no new page-layout application.",
+  "what": "A command-line utility that scales and tiles a PDF page onto smaller sheets.",
+  "replaces": "Manually cropping and aligning a large diagram across several PDF pages.",
+  "notReplaces": "Checking printer margins and physical scale when assembling a paper poster.",
+  "audience": "Anyone needing a rehearsal chart, large drawing or noticeboard poster from a small printer.",
+  "platforms": "Tested on Linux, Python 3.13; documentation covers Linux and Windows.",
+  "licence": "GPL-3.0-or-later",
+  "version": "0.9.1 tested",
+  "sources": [
+    {
+      "label": "Project documentation",
+      "url": "https://pdfposter.readthedocs.io/en/stable/"
+    },
+    {
+      "label": "Usage and poster/media sizes",
+      "url": "https://pdfposter.readthedocs.io/en/stable/Usage.html"
+    },
+    {
+      "label": "Version 0.9.1 on PyPI",
+      "url": "https://pypi.org/project/pdfposter/0.9.1/"
+    },
+    {"label":"Input test PDF","url":"/art/pdfposter/fixture.pdf"},
+    {"label":"Four-page output PDF","url":"/art/pdfposter/tiled.pdf"}
+  ],
+  "catch": "The program scales and positions a PDF; your printer may still crop or rescale the pages.",
+  "paragraphs": [],
+  "nextTest": "Print four A4 sheets at actual size and measure the assembled reference line and seams.",
+  "status": "TESTED",
+  "evidenceStatus": "HANDS-ON / DIGITAL PDF",
+  "reviewedDate": "28 December 2026",
+  "evidenceNote": "Independent find. Verified PyPI wheel SHA-256, installed in an isolated venv with pypdf 6.21.4, and tested on our synthetic vector PDF. No printer was used.",
+  "leadScreenshot": {
+    "src": "/art/pdfposter/test-plate.jpg",
+    "alt": "Four rendered output PDF sheets in spatial order, pages 1 and 3 at the top and 2 and 4 at the bottom. The red reference line is divided across the top sheets near their bottom edges.",
+    "caption": "Actual rendered output from our test PDF, arranged in the order the sheets would be assembled. The narrow gaps and page labels are ours. Not a photograph of printed paper.",
+    "width": 960,
+    "height": 1060,
+    "kind": "TOOLGLASS / TEST EVIDENCE"
+  },
+  "intro": [
+    "Hartmut Goebel’s pdfposter has a pleasingly narrow job: make a drawing larger than your printer, without making you become a page-layout artist."
+  ],
+  "sections": [
+    {
+      "heading": "Four sheets, one drawing",
+      "paragraphs": [
+        "We made a one-page A4 fixture with four labelled quadrants and a 100 mm red line, then ran pdfposter -m A4 -p 2x2A4 fixture.pdf tiled.pdf. Four A4 pages came out. The order was north-west, south-west, north-east, south-east, rather than the reading order of this magazine. The reproduced render above shows how they fit.",
+        "The original drawing’s vector content remained present, with a scale transform of 1.99907404. That means our nominal 100 mm line became approximately 199.91 mm in PDF coordinates, a small difference from 200 mm due to the sheet dimensions used. The page boxes each measured 595 by 842 PDF points."
+      ]
+    },
+    {
+      "heading": "The part that still needs scissors",
+      "paragraphs": [
+        "This is a digital test, not four pieces of paper. Print at actual size rather than fit to page, and check your printer’s non-printable margins before expecting the edges to meet. A room-sized poster is still a physical object.",
+        "I like this little utility precisely because it stops where its job stops. It is not a design suite nor a print driver. If the thing you want is already a PDF, it gets you considerably closer to the wall."
+      ]
+    }
+  ],
+  "receipt": [
+    {
+      "label": "Input",
+      "value": "1 A4 vector PDF; 100 mm reference line"
+    },
+    {
+      "label": "Output",
+      "value": "4 A4 PDF sheets, columns first"
+    },
+    {
+      "label": "Scale",
+      "value": "1.99907404 × (from PDF content transform)"
+    },
+    {
+      "label": "Physical print",
+      "value": "Not tested"
+    }
+  ],
+  "evidenceBoundary": "Digital geometry and render only; no print, scissors or assembly test. No claims about colour reproduction, non-printable margins or physical scale."
+},
+{
   "slug": "opticalz",
   "name": "Opticalz",
   "category": "Personal productivity / daily briefing",
