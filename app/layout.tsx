@@ -80,7 +80,7 @@ export default function RootLayout({
         <header className="site-header">
           <div className="topline">
             <span>AN INDEPENDENT MAGAZINE</span>
-            <span>CURIOUS ABOUT COMPUTING</span>
+            <span>CURIOUS ABOUT CREATION</span>
           </div>
           <a className="masthead" href={sitePath('/')} aria-label="Toolglass home">
             {christmasMasthead ? <ChristmasWordmark /> : <MastheadWordmark />}<span className="brand-dot">↗</span>
