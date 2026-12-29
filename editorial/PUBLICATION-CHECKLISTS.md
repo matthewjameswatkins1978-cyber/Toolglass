@@ -21,6 +21,11 @@ Pick the checklist for the thing readers will get, not for its word count. Run *
 - [ ] Verify names, dates, quotations and technical claims against original sources where possible. Distinguish what we observed from what someone reported or what we inferred. Check byline and source links. In satire, separate the invention from the verified real-world material.
 - [ ] Read twice: once for the reader's journey and once for rhythm. Cut repetition without flattening the voice or stripping useful technical detail. Box-outs should reward a detour, not carry anything the story needs to make sense.
 
+## Software placement
+
+- Software Finds is for independently selected editorial discoveries, reviews and previews. Reader- or maker-submitted software belongs in The Readers’ Workbench: set `section: 'reader-workbench'` on the review record. It retains the normal evidence standard, author credit and existing canonical URL; don't promote an ordinary submission into an independent front-page rotation. Exceptionally strong submissions may still become articles or features on their merits, with their origin disclosed.
+- Keep Workbench notes concise and useful; give them an inviting Toolglass title about the actual problem or surprising result, not the name of the app or a marketing claim. Explain the concrete job or experiment, credit the maker and link the project. No automatic publication, promise of coverage or paid-placement implication. Check section index, return link, homepage shelf, and Press Counter totals.
+
 ## Hands-on review
 
 - [ ] Say what we tried, with the relevant version, environment and limits. Mention what was not exercised (e.g. a digital export is not a physical plot). Disclose if the maker asked us to look and note any material connection accurately.

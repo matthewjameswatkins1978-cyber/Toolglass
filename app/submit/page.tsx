@@ -49,6 +49,8 @@ export default function SubmitSoftware() {
             for that, and Toolglass has the final say on what we publish and how
             we cover it.
           </p>
+          <h2>From the Readers’ Workbench</h2>
+          <p>Software sent to us is considered for <a href={sitePath('/readers-workbench/')}>The Readers’ Workbench</a>, a dedicated section for reader and maker submissions. We still choose what is worth covering, and a particularly compelling story may become a feature. Software Finds is independently selected by the editorial desk.</p>
           <h2 id="review-access">Submitting paid software</h2>
           <p>
             If you’d like us to review paid software, please provide a free trial,

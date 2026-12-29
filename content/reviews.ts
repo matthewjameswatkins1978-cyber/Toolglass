@@ -4,6 +4,7 @@ type ReviewScreenshot = { src: string; alt: string; caption: string; width: numb
 
 export type Review = {
   slug: string;
+  section?: 'reader-workbench'; // Omitted for independently selected Software Finds.
   name: string;
   category: string;
   headline: string;
@@ -135,6 +136,7 @@ export const reviews: Review[] = [
 },
 {
   "slug": "opticalz",
+  "section": "reader-workbench",
   "name": "Opticalz",
   "category": "Personal productivity / daily briefing",
   "headline": "The inbox that talks back",
@@ -301,6 +303,7 @@ export const reviews: Review[] = [
 },
 {
   "slug": "bitpont-practice-server",
+  "section": "reader-workbench",
   "name": "Bitpont Practice Server",
   "category": "Developer tools / payment simulation",
   "headline": "The payment went through. The reply didn’t.",
@@ -349,6 +352,7 @@ export const reviews: Review[] = [
 },
 {
   "slug": "pngpond-transparency-checker",
+  "section": "reader-workbench",
   "name": "PNGPond Transparency Checker",
   "category": "Image utilities / PNG",
   "headline": "That checkerboard isn’t transparency",
@@ -604,6 +608,7 @@ export const reviews: Review[] = [
 },
 {
   "slug": "rysuppitch",
+  "section": "reader-workbench",
   "name": "RysUpPitch",
   "category": "Music / pitch editing",
   "headline": "The note was flat. The wobble was on purpose.",
@@ -662,6 +667,7 @@ export const reviews: Review[] = [
 },
 {
   "slug": "moodmello",
+  "section": "reader-workbench",
   "name": "MoodMello",
   "category": "Personal journals",
   "headline": "MoodMello: The photos you never post",
@@ -845,6 +851,7 @@ export const reviews: Review[] = [
   },
   {
     "slug": "locseek",
+    "section": "reader-workbench",
     "name": "Locseek",
     "category": "File finding",
     "headline": "Which drive was that on?",
@@ -893,6 +900,7 @@ export const reviews: Review[] = [
   },
   {
     "slug": "lo-rain",
+    "section": "reader-workbench",
     "name": "lo-rain",
     "category": "Desktop curiosities",
     "headline": "A Mac desktop with a chance of rain",
@@ -937,6 +945,7 @@ export const reviews: Review[] = [
   },
   {
     "slug": "openshelf",
+    "section": "reader-workbench",
     "name": "OpenShelf",
     "category": "Software discovery",
     "headline": "The shop window that points to the workshop",
@@ -1636,4 +1645,7 @@ export const reviews: Review[] = [
     status: 'SCOUTED',
   },
 ];
+// The catalogue retains every existing canonical URL; section is editorial provenance.
+export const readerWorkbench = reviews.filter((review) => review.section === 'reader-workbench');
+export const softwareFinds = reviews.filter((review) => review.section !== 'reader-workbench');
 export const checkedDate = '5 September 2026';

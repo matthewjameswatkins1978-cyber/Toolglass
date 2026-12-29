@@ -90,6 +90,7 @@ export default function RootLayout({
             <nav aria-label="Main navigation">
               <a href={sitePath('/')}>Front page</a>
               <a href={sitePath('/reviews')}>Software Finds</a>
+              <a href={sitePath('/readers-workbench/')}>Readers’ Workbench</a>
               <a href={sitePath('/articles')}>Articles</a>
               <a href={sitePath('/glassary')}>Glassary</a>
               <a href={sitePath('/radar')}>Radar</a>
@@ -111,6 +112,7 @@ export default function RootLayout({
             Judgement worth explaining.
           </p>
           <a href={sitePath('/articles')}>Articles & essays ↗</a>
+          <a href={sitePath('/readers-workbench/')}>The Readers’ Workbench ↗</a>
           <a href={sitePath('/glassary')}>The Glassary ↗</a>
           <a href={sitePath('/about')}>About our independent computing magazine ↗</a>
           <a href={sitePath('/about#reader-privacy')}>Reader privacy ↗</a>

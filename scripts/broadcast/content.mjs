@@ -87,6 +87,7 @@ export function readReviews() {
     const publishedDate = new Date(`${reviewedDate} 12:00:00 GMT`);
     return {
       slug,
+      section: extractField(block, 'section'),
       name: extractField(block, 'name'),
       category: extractField(block, 'category'),
       headline: extractField(block, 'headline'),
