@@ -1,3 +1,4 @@
+import { polyClassroom } from './the-classroom-in-the-boot';
 import { droidArticle } from './a-file-by-any-other-name';
 import { shellveticaArticle } from './the-font-that-thought-it-was-unix';
 import { nobodysKeepingTime } from './nobodys-keeping-time';
@@ -256,6 +257,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  polyClassroom,
   droidArticle,
   shellveticaArticle,
   nobodysKeepingTime,

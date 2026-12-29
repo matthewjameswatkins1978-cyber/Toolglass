@@ -52,6 +52,33 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+ slug:'pairpack',section:'reader-workbench',name:'PairPack',category:'Utilities / file delivery',
+ headline:'One File Missing, One Too Many',
+ summary:'A missing companion file and an unexpected extra file look rather alike in a folder of four. PairPack compared the delivery with the inventory.',
+ what:'A browser-based utility from NOLTO for checking related files against an inventory and preparing a delivery ZIP.',
+ replaces:'A manual comparison between a delivery folder and a reference file list.',
+ notReplaces:'Checking image contents, detecting identical files under different names or validating a real production workflow.',
+ audience:'Photographers, designers and anyone delivering groups of related files.',
+ platforms:'Browser; independently tested in Chrome for Testing 159.0.8154.112 on Linux.',
+ licence:'Paid proprietary download; free editorial review copy.',
+ version:'0.3.1 review copy tested',sources:[{label:'NOLTO — PairPack product page (Japanese)',url:'https://booth.pm/ja/items/9484210'}],
+ catch:'Paths and content are different things: an extra path is not a duplicate-content diagnosis.',
+ paragraphs:[],
+ nextTest:'Try a larger, independently designed inventory in the full edition, and test other browsers.',
+ status:'TESTED',evidenceStatus:'HANDS-ON / REVIEW COPY',
+ reviewedDate:'29 December 2026',
+ evidenceNote:'Maker submitted; free editorial review copy and synthetic test folders. We independently exercised the browser UI with network blocked and checked the exported ZIP. No payment, no commercial arrangement.',
+ evidenceBoundary:'The review copy only; not a test of the paid full edition, private files, duplicate-path edge cases or a security audit. No supplied files or screenshots are redistributed.',
+ art:{src:'/art/pairpack/inventory.svg',alt:'Reference list of four files compared against a delivery with three matches, IMG_002.xmp missing and IMG_003.jpg extra.',caption:'Original Toolglass diagram of the actual mismatch results. Not a screenshot.',kind:'TOOLGLASS / TEST EVIDENCE'},
+ intro:['Four files in a folder; four files on the list. Everything must be all right. Except one of the files is not the one that should be there. If you supply photographs with accompanying XMP metadata, the distinction is rather important.'],
+ sections:[
+ {heading:'The complete delivery',paragraphs:['We loaded NOLTO’s four-file fictional fixture in the supplied review copy, using a fresh browser with network requests blocked. Two JPEGs and two companion XMP files appeared as four matches, with no flagged groups or duplicate paths. The ZIP export was enabled. We unpacked it and independently checked all four output file hashes against the originals; each matched.']},
+ {heading:'A missing companion',paragraphs:['Next we loaded the altered folder. There were still four files, but the inventory comparison reported three matched and two issues: IMG_002.xmp was missing and IMG_003.jpg was extra. Export was disabled. The downloadable mismatch report listed precisely those two differences.']},
+ {heading:'A duplicate by another name',paragraphs:['The extra JPEG actually had the same SHA-256 hash as IMG_001.jpg. PairPack flagged the unexpected path, not duplicated contents. That is the right distinction to understand before using it: an inventory check is not a deduplication utility. We had no external network requests in our blocked-network run; this was not a privacy audit.','For someone who hands over related files regularly, this is a narrow, sensible job. The small review copy did exactly what the two supplied fixtures asked of it. We did not buy or test the full edition.']}
+ ],receipt:[{label:'Complete fixture',value:'4 matches, 0 issues; 4 ZIP hashes matched'},{label:'Incomplete fixture',value:'3 matches, 2 issues; ZIP export disabled'},{label:'Duplicate content',value:'Extra path detected; no content-duplicate claim'}]
+},
+
+{
   "slug": "pdfposter",
   "name": "pdfposter",
   "category": "Utilities / printing & PDF",
