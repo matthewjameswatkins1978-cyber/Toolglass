@@ -1,3 +1,4 @@
+import { droidArticle } from './a-file-by-any-other-name';
 import { shellveticaArticle } from './the-font-that-thought-it-was-unix';
 import { nobodysKeepingTime } from './nobodys-keeping-time';
 import { saveButtonArticle } from './the-button-that-worked-perfectly-for-the-wrong-person';
@@ -255,6 +256,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  droidArticle,
   shellveticaArticle,
   nobodysKeepingTime,
   saveButtonArticle,
