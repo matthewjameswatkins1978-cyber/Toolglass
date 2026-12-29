@@ -12,7 +12,7 @@ require.extensions['.ts'] = (module, filename) => {
     target: ts.ScriptTarget.ES2022,
   }), filename);
 };
-const { reviews } = require('../content/reviews.ts');
+const { reviews, readerWorkbench, softwareFinds } = require('../content/reviews.ts');
 const { articles } = require('../content/articles-all.ts');
 const { frontPageEdition } = require('../content/front-page-edition.ts');
 const root = path.resolve('dist/pages');
@@ -33,7 +33,7 @@ for (const review of reviews) {
   assert(review.name && review.headline && review.summary && review.status, 'Incomplete review: ' + review.slug);
 }
 for (const article of articles) route('articles', article);
-for (const index of ['index.html', 'reviews/index.html', 'articles/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
+for (const index of ['index.html', 'reviews/index.html', 'readers-workbench/index.html', 'articles/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
   assert(fs.existsSync(path.join(root, index)), 'Missing publication artifact: ' + index);
 }
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
@@ -64,6 +64,24 @@ for (let offset = 0; offset < 60; offset++) {
 }
 assert(notebookCycle.size === 6 && notebookCycle.has('termai'), 'Field Notebook did not retain all six finds');
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const findIndex = fs.readFileSync(path.join(root, 'reviews/index.html'), 'utf8');
+const readerIndex = fs.readFileSync(path.join(root, 'readers-workbench/index.html'), 'utf8');
+assert(readerWorkbench.length + softwareFinds.length === reviews.length, 'Review catalogue partition is incomplete');
+assert(sitemap.includes('https://toolglass.co.uk/readers-workbench/'), 'Missing workbench sitemap entry');
+for (const item of reviews) {
+  const link = new RegExp('href="[^"]*/reviews/' + item.slug + '/?"');
+  const fromReader = item.section === 'reader-workbench';
+  assert(link.test(fromReader ? readerIndex : findIndex), 'Missing section link: ' + item.slug);
+  assert(!link.test(fromReader ? findIndex : readerIndex), 'Duplicate section link: ' + item.slug);
+  const detail = fs.readFileSync(path.join(root, 'reviews', item.slug, 'index.html'), 'utf8');
+  assert(detail.includes(fromReader ? 'Back to <!-- -->The Readers’ Workbench' : 'Back to <!-- -->Software Finds') || detail.includes(fromReader ? 'Back to The Readers’ Workbench' : 'Back to Software Finds'), 'Wrong detail return link: ' + item.slug);
+}
+for (let offset = 0; offset < 60; offset++) {
+  const edition = frontPageEdition(new Date(Date.UTC(2026, 11, 9 + offset)));
+  const slugs = [...edition.findShelf.map(([slug]) => slug), edition.notebook.review.slug, edition.overlooked.slug, edition.archive.slug];
+  assert(!readerWorkbench.some(({ slug }) => slugs.includes(slug)), 'Reader submission in independent rotation');
+}
+console.log('Readers’ Workbench: section links, canonical routes and 60 days of independent rotation checked.');
 const block = home.match(/<section[^>]+aria-labelledby="field-notebook-title"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert(block && notebookCycle.has(block.match(/href="[^"]*\/reviews\/([^/"?]+)\/?"/)?.[1]), 'Missing rendered Field Notebook card/link');
 console.log('Field Notebook: 60 daily editions checked; all six finds present with no adjacent repeats or shelf duplicates.');
@@ -147,7 +165,7 @@ const emptyPress = pressCounter(new Date('2026-12-17T06:17:00Z'), [], []);
 assert(emptyPress.handsOnPercent === 0 && emptyPress.latest === null, 'Empty Press Counter did not handle missing data');
 assert(home.match(/id="press-article-count"[^>]*>\s*<strong>([0-9]+)<\/strong>/)?.[1] === String(articles.length), 'Rendered Press Counter article total is stale');
 const renderedFinds = home.match(/id="press-find-count"[^>]*>\s*<strong>([0-9]+)<\/strong>\s+of\s+<strong>([0-9]+)<\/strong>/);
-assert(renderedFinds?.[1] === String(reviews.filter(({ status }) => status === 'TESTED').length) && renderedFinds[2] === String(reviews.length), 'Rendered Press Counter find totals are stale');
+assert(renderedFinds?.[1] === String(softwareFinds.filter(({ status }) => status === 'TESTED').length) && renderedFinds[2] === String(softwareFinds.length), 'Rendered Press Counter find totals are stale');
 console.log('Press Counter: build totals agree with both catalogues; date and evidence boundaries checked.');
 
 const overlookedSeen = new Set();

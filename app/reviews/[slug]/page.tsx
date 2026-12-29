@@ -133,6 +133,7 @@ export default async function ReviewPage({
   const { slug } = await params;
   const r = reviews.find((r) => r.slug === slug);
   if (!r) notFound();
+  const fromWorkbench = r.section === 'reader-workbench';
   const sources = reviewSources(r);
   const heartService = heartsOrigin();
   const articleUrl = `${publicSiteUrl}/reviews/${r.slug}/`;
@@ -153,7 +154,7 @@ export default async function ReviewPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <div className="page-intro">
         <p className="eyebrow">
-          {r.category.toUpperCase()} / {r.name}{' '}
+          {fromWorkbench && 'READERS’ WORKBENCH / '}{r.category.toUpperCase()} / {r.name}{' '}
           <span className="badge">{r.evidenceStatus ?? r.status}</span>
         </p>
         <h1>{r.headline}</h1>
@@ -246,7 +247,7 @@ export default async function ReviewPage({
             acceptance tests.
           </p>
           <div className="article-nav">
-            <a href={sitePath('/reviews')}>← Back to Software Finds</a>
+            <a href={sitePath(fromWorkbench ? '/readers-workbench/' : '/reviews/')}>← Back to {fromWorkbench ? 'The Readers’ Workbench' : 'Software Finds'}</a>
           </div>
           <div className="support-prompt">
             <p className="eyebrow">KEEPING THE DESK OPEN</p>

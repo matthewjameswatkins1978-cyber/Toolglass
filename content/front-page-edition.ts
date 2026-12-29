@@ -1,5 +1,5 @@
 import { articles } from './articles-all';
-import { reviews } from './reviews';
+import { reviews, softwareFinds } from './reviews';
 
 // These are editorial selections from published articles, not new publications.
 // Keep illustrated covers separate from the green plates.
@@ -71,9 +71,9 @@ const plates = [
 
 // Small, varied shelves. A build shows one whole shelf, not a per-visit shuffle.
 const findShelves = [
-  [['pdfimages', 'magnifier'], ['rysuppitch', 'tape'], ['openshelf', 'folder']],
+  [['pdfimages', 'magnifier'], ['difftastic', 'branch'], ['pdfposter', 'floppy']],
   [['sprang-designer', 'tape'], ['ifmapper', 'branch'], ['ossuary', 'folder']],
-  [['moodmello', 'folder'], ['lo-rain', 'cursor'], ['waveflow', 'tape']],
+  [['sonic-visualiser', 'tape'], ['kurvengefahr', 'cursor'], ['waveflow', 'tape']],
 ] as const;
 
 // Curated evidence plates for the separate Field Notebook slot.
@@ -81,8 +81,8 @@ const findShelves = [
 const notebookNotes = [
   ['sprang-designer', 'THREADS THAT CROSS', 'Instructions inspected', 'No sample woven', 'Read the preview'],
   ['iannix', 'A SCORE WITH PATHS', 'Documentation checked', 'No score run', 'Read the preview'],
-  ['rysuppitch', 'ONE FLAT NOTE', 'Free browser editor tried', 'Export audio not verified', 'Read the hands-on note'],
-  ['moodmello', 'A PRIVATE PHOTO JOURNAL', 'Desktop session and export', 'Mobile not tested', 'Read the review'],
+  ['pdfposter', 'FOUR SHEETS, ONE DRAWING', 'Digital PDF test', 'No physical print', 'Read the hands-on note'],
+  ['kurvengefahr', 'A ROUTE FOR THE PEN', 'Digital toolpath and export', 'No physical plot', 'Read the hands-on note'],
   ['termai', 'BUILD BLOCKED', 'Windows / before first launch', 'No credentials · no runtime', 'Read the build-blocked note'],
   ['ifmapper', 'ROOMS MADE OF WORDS', 'Project manual inspected', 'No install or export test', 'Read the preview'],
 ] as const;
@@ -132,7 +132,7 @@ function published(slug: string) {
 export function pressCounter(
   now: Date,
   catalogue: readonly Pick<(typeof articles)[number], 'slug' | 'publishedDate'>[] = articles,
-  finds: readonly Pick<(typeof reviews)[number], 'status'>[] = reviews,
+  finds: readonly Pick<(typeof reviews)[number], 'status'>[] = softwareFinds,
 ) {
   const latest = catalogue.reduce<{ slug: string; time: number; date: string } | null>((newest, article) => {
     const time = Date.parse(article.publishedDate + ' 00:00:00 GMT');

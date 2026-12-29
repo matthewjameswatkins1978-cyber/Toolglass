@@ -45,6 +45,7 @@ const pages = [
   { url: SITE_URL + resolveComic.path, lastmod: '2026-12-15' },
   { url: `${SITE_URL}/`, lastmod: '2026-09-06' },
   { url: `${SITE_URL}/reviews/`, lastmod: '2026-09-06' },
+  { url: `${SITE_URL}/readers-workbench/`, lastmod: '2026-12-29' },
   { url: `${SITE_URL}/about/`, lastmod: '2026-09-06' },
   { url: `${SITE_URL}/submit/`, lastmod: '2026-09-06' },
   { url: `${SITE_URL}/radar/`, lastmod: radarEntries[0]?.publishedAt.slice(0, 10) ?? '2026-09-07' },
@@ -95,7 +96,7 @@ const feedEntries = [
       url: canonicalUrl(review.slug),
       publishedAt: review.publishedAt,
       summary: `${review.summary} Evidence: ${review.evidenceStatus}.`,
-      category: review.category,
+      category: review.section === 'reader-workbench' ? 'Readers’ Workbench' : review.category,
       author: AUTHOR_NAME,
     })),
   ...radarEntries.map((entry) => ({

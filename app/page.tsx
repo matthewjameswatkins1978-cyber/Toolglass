@@ -1,4 +1,4 @@
-import { reviews } from '@/content/reviews';
+import { reviews, readerWorkbench } from '@/content/reviews';
 import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
 import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
@@ -160,6 +160,10 @@ export default function Home() {
                 <div className="press-counter__tape" aria-hidden="true"><span style={{ width: `${press.handsOnPercent}%` }} /></div>
               </dd>
             </div>
+            <div className="index-receipt__slice">
+              <dt>Readers’ Workbench</dt>
+              <dd><a href={sitePath('/readers-workbench/')}>{readerWorkbench.length} software notes ↗</a></dd>
+            </div>
             {press.latest && (
               <div className="index-receipt__slice">
                 <dt>Newest article</dt>
@@ -197,6 +201,24 @@ export default function Home() {
           <span>{notebook.checked}</span>
           <span>{notebook.limit}</span>
         </div>
+      </section>
+      <section className="three-best" id="readers-workbench" aria-labelledby="readers-workbench-title">
+        <header>
+          <div>
+            <h2 id="readers-workbench-title">The Readers’ Workbench</h2>
+            <p className="three-best-strapline">Things people have made and sent our way.</p>
+          </div>
+          <a href={sitePath('/readers-workbench/')}>Browse the workbench ↗</a>
+        </header>
+        <ul>
+          {readerWorkbench.slice(0, 3).map((item) => (
+            <li key={item.slug}>
+              <a href={sitePath('/reviews/' + item.slug + '/')}>{item.name} ↗</a>
+              <p>{item.headline}</p>
+              <span className="review-meta">{item.evidenceStatus ?? item.status}</span>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="discovery">
         <div>

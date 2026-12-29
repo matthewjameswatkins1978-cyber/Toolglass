@@ -1,4 +1,4 @@
-import { reviews, reviewSources } from '@/content/reviews';
+import { softwareFinds, reviewSources } from '@/content/reviews';
 import { sitePath } from '@/lib/utils';
 import { publicSiteUrl } from '@/lib/site';
 import MachineGlyph from '@/components/MachineGlyph';
@@ -8,19 +8,20 @@ export const metadata = {
   alternates: { canonical: `${publicSiteUrl}/reviews/` },
 };
 export default function Reviews() {
-  const byName = [...reviews].sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
+  const byName = [...softwareFinds].sort((a, b) => a.name.localeCompare(b.name, 'en-GB'));
   return (
     <>
       <div className="page-intro">
-        <p className="eyebrow">THE INDEX / {reviews.length} ENTRIES</p>
+        <p className="eyebrow">THE INDEX / {softwareFinds.length} ENTRIES</p>
         <h1>
           Software Finds
         </h1>
         <p className="dek">
           Useful ideas, odd experiments and small projects worth knowing about.
           We say what caught our attention and whether we actually used it.
-          Our older evidence-backed reviews are here too.
+          Independently chosen by the editorial desk. Our older evidence-backed reviews are here too.
         </p>
+        <p className="small">Projects sent to us have their own home in <a className="read-link" href={sitePath('/readers-workbench/')}>The Readers’ Workbench ↗</a>.</p>
       </div>
       <details className="three-best" aria-label="Software Finds alphabetical index">
         <summary><strong>Find a tool by name (A–Z)</strong></summary>
@@ -39,10 +40,6 @@ export default function Reviews() {
         <p>Who doesn’t like a compact tool that grows with use?</p>
         <ul>
           <li>
-            <a href="https://panacalc.com/binary-numbers-and-two-s-complement-calculator/">PanaCalc ↗</a>
-            <p>Type <code>11111100</code>. It’s 252 unsigned and −4 in two’s complement. Add eight ones at the front and it stays −4; add eight zeros instead and it’s 252. Shane Zhang, PanaCalc’s editor, sent us the example. We tried all four.</p>
-          </li>
-          <li>
             <a href="https://aatishb.com/patterncollider/">Pattern Collider ↗</a>
             <p>Turn up Disorder at fivefold symmetry. The red construction grid changes on the left; on the right, little purple stars scatter across a cream carpet. Try sixfold next and watch both pictures change again.</p>
           </li>
@@ -53,7 +50,7 @@ export default function Reviews() {
         </ul>
       </section>
       <div className="review-list">
-        {reviews.map((r, i) => (
+        {softwareFinds.map((r, i) => (
           <article className="review-item find-item" key={r.slug}>
             <div className="eyebrow">
               {String(i + 1).padStart(2, '0')} / {r.name}
