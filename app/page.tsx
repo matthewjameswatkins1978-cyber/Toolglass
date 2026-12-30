@@ -26,13 +26,13 @@ export default function Home() {
       <ChristmasJazz />
       <div className="cover-plate">
         <EditorialArt
-          src="/art/toolglass-folklore-001.webp"
-          alt="A punched card, tape reel, CRT terminal, database cylinder and floppy disk interact in one strange technical museum apparatus linked by cables and plotted lines."
-          caption="A short history of computers, drawn as one machine with too much memory."
-          kind="MACHINE FOLKLORE / COVER ART"
+          src="/art/unfinished-machine/cover.webp"
+          alt="An engraved mechanical apparatus draws a flowing ribbon through punched instructions, waveforms, interlaced blue geometric curves and a single unfinished rust-coloured line."
+          caption="The Unfinished Machine. A ribbon of instructions becomes sound, geometry and a line still being drawn."
+          kind="THE UNFINISHED MACHINE / COVER ART"
           priority
-          width={2172}
-          height={724}
+          width={1800}
+          height={600}
         />
       </div>
       <section className="lead">
