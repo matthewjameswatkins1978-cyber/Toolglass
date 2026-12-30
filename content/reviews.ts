@@ -52,6 +52,32 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+ slug:'vpype',name:'vpype',category:'Creative tools / pen plotting',
+ headline:'The Pen That Takes the Scenic Route',
+ summary:'The same six strokes, in a different order. A plotter’s pen can travel much less without drawing anything differently.',
+ what:'Antoine Beyeler’s command-line toolkit for preparing and optimising vector drawings for pen plotters.',
+ replaces:'Manually rearranging paths to cut needless travel between strokes.',
+ notReplaces:'Physical plotter calibration, plotting-time measurement or a guarantee of the shortest possible route.',
+ audience:'Plotter artists, generative artists and anyone who sends vector geometry to a physical pen.',
+ platforms:'Python 3.11–3.13; tested on Linux with Python 3.12.',
+ licence:'MIT',version:'1.15.0',repo:'abey79/vpype',
+ sources:[{label:'Project documentation',url:'https://vpype.readthedocs.io/en/latest/'},{label:'Pinned release on PyPI',url:'https://pypi.org/project/vpype/1.15.0/'},{label:'Synthetic source drawing',url:'/art/vpype/fixture.svg'},{label:'Before output',url:'/art/vpype/before.svg'},{label:'After output',url:'/art/vpype/after.svg'},{label:'Independent measurement script',url:'/art/vpype/compare.py'},{label:'Actual independent measurements',url:'/art/vpype/evidence.txt'}],
+ catch:'Optimisation is about travel, not the appearance of the drawing. A physical machine still has acceleration, lifting and positioning costs.',
+ paragraphs:[],nextTest:'Measure a larger real plotted drawing, including real-world lift and acceleration costs.',
+ status:'TESTED',evidenceStatus:'HANDS-ON / SYNTHETIC GEOMETRY',reviewedDate:'30 December 2026',
+ evidenceNote:'Independently selected and tested with vpype 1.15.0 on Linux/Python 3.12, using our own six-line SVG.',
+ evidenceBoundary:'Geometry only, measured in SVG user units. No physical plotter, timing or global optimality claim.',
+ art:{src:'/art/vpype/route.svg',alt:'Two diagrams of the same six horizontal strokes. The before route zigzags across the page; the after route visits adjacent marks. Dashed blue pen-up travel falls from 596.97 to 226.03 SVG units; drawn length remains sixty.',caption:'Original Toolglass comparison of the real exported path order; dashed lines represent travel without ink.',kind:'TOOLGLASS / TEST EVIDENCE'},
+ intro:['A pen plotter interprets a picture as a series of movements. The lines you see are only half of the story. Between two strokes the pen must lift, wander off somewhere else and come down again. A drawing can look exactly the same while its unseen journey changes considerably.'],
+ sections:[
+ {heading:'Six small strokes',paragraphs:['We deliberately made a small SVG with six ten-unit horizontal strokes alternating from left to right across the page. We ran vpype read fixture.svg stat write before.svg, then vpype read fixture.svg linesort stat write after.svg. The built-in statistics reported 596.97 units of travel between strokes before sorting and 226.03 afterwards.']},
+ {heading:'No ink lost',paragraphs:['Our own Python script parsed the lines in both exported SVGs and compared the unordered endpoint pairs, allowing either direction. All six matched. It independently summed the distances between each successive endpoint and start, reproducing vpype’s figures. The drawn length stayed at sixty units; the unnecessary journey fell by 62.1 per cent.']},
+ {heading:'The point of the exercise',paragraphs:['The default linesort is a heuristic, not a proof of the shortest route. We did not measure elapsed plotting time or the journey from the home position. But if you are preparing thousands of small marks for a machine, it is useful to be able to improve what the pen does in between them. The best part is that you need not change the picture.']}
+ ],
+ receipt:[{label:'Version',value:'vpype 1.15.0'},{label:'Path count / drawn length',value:'6 / 60.00 before and after'},{label:'Pen-up distance',value:'596.97 → 226.03 (−62.1%)'}]
+},
+
+{
  slug:'pairpack',section:'reader-workbench',name:'PairPack',category:'Utilities / file delivery',
  headline:'One File Missing, One Too Many',
  summary:'A missing companion file and an unexpected extra file look rather alike in a folder of four. PairPack compared the delivery with the inventory.',
