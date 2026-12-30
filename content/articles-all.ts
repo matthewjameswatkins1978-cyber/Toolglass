@@ -1,3 +1,4 @@
+import { vancouverClock } from './the-clock-that-forgot-vancouver';
 import { polyClassroom } from './the-classroom-in-the-boot';
 import { droidArticle } from './a-file-by-any-other-name';
 import { shellveticaArticle } from './the-font-that-thought-it-was-unix';
@@ -257,6 +258,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  vancouverClock,
   polyClassroom,
   droidArticle,
   shellveticaArticle,
