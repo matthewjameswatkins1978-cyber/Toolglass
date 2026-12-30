@@ -34,3 +34,5 @@ jobs:
         run: npm run prepare:pages
       - name: Validate review slugs and exported routes
         run: node scripts/editorial-preflight.mjs
+      - name: Smoke-test SIMON live browser and fallback
+        run: node scripts/simon-browser-smoke.mjs
