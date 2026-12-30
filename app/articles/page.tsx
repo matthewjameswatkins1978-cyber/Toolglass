@@ -26,6 +26,7 @@ export default function ArticlesPage() {
           Long-form writing from the Toolglass desk: ideas, arguments, histories
           and working theories from the edges of computing.
         </p>
+        <p><a className="read-link" href={sitePath('/simon/')}>Programmes you can see — creative experiments made with SIMON ↗</a></p>
       </div>
 
       <section className="section" id="local-workshop" aria-labelledby="local-workshop-title">

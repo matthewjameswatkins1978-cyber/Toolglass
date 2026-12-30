@@ -1,0 +1,30 @@
+// Two ruled plates in a circular aperture. Move one over the other.
+// All visible geometry is calculated by SIMON, not a JavaScript drawing routine.
+type Plate = { pitch: num, angle: num, ink: text, weight: num }
+
+fn rule(i: num, p: Plate) -> list<action> {
+  let d = i * p.pitch
+  if abs(d) >= 99 { [] } else {
+    let half = sqrt(99 * 99 - d * d)
+    let c = cos(p.angle)
+    let s = sin(p.angle)
+    let x1 = -half * c - d * s
+    let y1 = -half * s + d * c
+    let x2 = half * c - d * s
+    let y2 = half * s + d * c
+    [gfx.segment(x1, y1, x2, y2, p.ink, p.weight)]
+  }
+}
+
+on render(e: { phase: num, angle: num, pitch: num }) -> list<action> {
+  let base = { pitch: 4.2, angle: -0.32, ink: "#c5b493", weight: 0.62 }
+  let turn = clamp(e.angle, 1, 18) * math.pi() / 180
+  let moving = {
+    pitch: clamp(e.pitch, 3, 7),
+    angle: -0.32 + turn + 0.06 * sin(e.phase * 0.31),
+    ink: "#78a7d5",
+    weight: 0.62
+  }
+  let indices = range(-33, 34)
+  concat(flatten(map_ctx(indices, base, rule)), flatten(map_ctx(indices, moving, rule)))
+}

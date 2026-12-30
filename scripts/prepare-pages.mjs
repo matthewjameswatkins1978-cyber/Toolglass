@@ -35,7 +35,7 @@ for (const entry of fs.readdirSync(source)) {
   }
   if (entry.endsWith('.html') || entry.endsWith('.rsc')) {
     const route = entry.replace(/\.(html|rsc)$/, '');
-    if (route === 'about' || route === 'reviews' || route === 'readers-workbench' || route === 'submit' || route === 'radar' || route === 'articles' || route === 'glassary' || route === 'tortoise') {
+    if (route === 'about' || route === 'reviews' || route === 'readers-workbench' || route === 'submit' || route === 'radar' || route === 'articles' || route === 'glassary' || route === 'tortoise' || route === 'simon') {
       copyFile(entry, `${route}/index.${entry.endsWith('.html') ? 'html' : 'rsc'}`);
     }
   }

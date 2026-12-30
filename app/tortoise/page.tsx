@@ -30,6 +30,10 @@ export default function TortoisePage() {
         </p>
       </div>
 
+      <p className="dek">
+        For our own programming language and its checked, portable drawing programmes,
+        see <a href={sitePath('/simon/')}>SIMON on Toolglass ↗</a>.
+      </p>
       <TortoiseStudio />
 
       <section className="section">

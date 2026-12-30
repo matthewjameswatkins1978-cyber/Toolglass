@@ -1,0 +1,39 @@
+{
+  "schema": "simon.cartridge.v1",
+  "metadata": {
+    "title": "The Interference Press",
+    "author": "Toolglass / SIMON Project",
+    "license": "MIT",
+    "version": "1.0.0",
+    "description": "Two ruled plates overlap; vary their angle and spacing to see the interference pattern change."
+  },
+  "source": "// Two ruled plates in a circular aperture. Move one over the other.\n// All visible geometry is calculated by SIMON, not a JavaScript drawing routine.\ntype Plate = { pitch: num, angle: num, ink: text, weight: num }\n\nfn rule(i: num, p: Plate) -> list<action> {\n  let d = i * p.pitch\n  if abs(d) >= 99 { [] } else {\n    let half = sqrt(99 * 99 - d * d)\n    let c = cos(p.angle)\n    let s = sin(p.angle)\n    let x1 = -half * c - d * s\n    let y1 = -half * s + d * c\n    let x2 = half * c - d * s\n    let y2 = half * s + d * c\n    [gfx.segment(x1, y1, x2, y2, p.ink, p.weight)]\n  }\n}\n\non render(e: { phase: num, angle: num, pitch: num }) -> list<action> {\n  let base = { pitch: 4.2, angle: -0.32, ink: \"#c5b493\", weight: 0.62 }\n  let turn = clamp(e.angle, 1, 18) * math.pi() / 180\n  let moving = {\n    pitch: clamp(e.pitch, 3, 7),\n    angle: -0.32 + turn + 0.06 * sin(e.phase * 0.31),\n    ink: \"#78a7d5\",\n    weight: 0.62\n  }\n  let indices = range(-33, 34)\n  concat(flatten(map_ctx(indices, base, rule)), flatten(map_ctx(indices, moving, rule)))\n}\n",
+  "modules": [],
+  "libraries": [],
+  "capabilities": {
+    "required": [
+      "gfx.segment"
+    ],
+    "optional": []
+  },
+  "presentation": {
+    "entryEvent": "render",
+    "canvas": {
+      "width": 240,
+      "height": 240,
+      "background": "#111318"
+    },
+    "role": "exhibit"
+  },
+  "resources": {
+    "maxFuel": 100000,
+    "maxAllocations": 50000,
+    "maxActions": 200,
+    "maxStateBytes": 4096,
+    "maxActionPayloadBytes": 32768,
+    "maxCallDepth": 32
+  },
+  "seed": 1,
+  "initialState": null,
+  "assets": {}
+}
