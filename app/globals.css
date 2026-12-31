@@ -2536,3 +2536,6 @@ footer > a:not(.footer-brand) {
 
 /* The small seasonal mark belongs to the new cover, never the old one. */
 body:has([data-season-cover="new"]) .brand-dot { color: #224e94; }
+
+/* Keep the expanding site index within the magazine's page width. */
+body > footer { flex-wrap: wrap; row-gap: 16px; }

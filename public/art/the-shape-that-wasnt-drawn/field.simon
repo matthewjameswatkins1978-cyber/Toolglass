@@ -1,0 +1,30 @@
+// @print
+// Original Toolglass experiment: two signed fields, a difference.
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+type Grid={mode:num,ox:num,oy:num}
+fn box(x:num,y:num)->num {let qx=abs(x)-6 let qy=abs(y)-5 sqrt(max(qx,0)*max(qx,0)+max(qy,0)*max(qy,0))+min(max(qx,qy),0)}
+fn disk(x:num,y:num)->num {sqrt((x-2)*(x-2)+(y+1)*(y+1))-3}
+fn field(x:num,y:num,mode:num)->num {if mode==0 {box(x,y)} else {if mode==1 {disk(x,y)} else {max(box(x,y),-disk(x,y))}}}
+fn tile(i:num,g:Grid)->Mark {
+ let x=(i%19)-9 let y=floor(i/19)-9
+ let d=field(x,y,g.mode)
+ let col=if d < -2 {"#224e94"} else {if d<0 {"#7294b1"} else {if abs(d)<0.01 {"#a94d33"} else {if d<2 {"#d7c7ac"} else {"#eee8d8"}}}}
+ scene.rect(g.ox+16*(x+9),g.oy+16*(y+9),15.5,15.5,col,"none")
+}
+fn label(x:num,y:num,t:text,size:num,ink:text)->Mark {scene.text(x,y,t,ink,size)}
+on render()->list<action>{[
+ print.paper(960,960,"#f4efdf"),
+ print.layer("Heading",print.group([
+ scene.line(52,83,908,83,"#a9a18e",1),
+ label(52,58,"TOOLGLASS / FIELD NOTES / 01",28,"#2c3537"),
+ label(52,126,"A question at every point",38,"#2c3537") ])),
+ print.layer("A rectangle",print.group(0..361 |> map_ctx({mode:0,ox:98,oy:170},tile))),
+ print.layer("B circle",print.group(0..361 |> map_ctx({mode:1,ox:558,oy:170},tile))),
+ print.layer("A minus B",print.group(0..361 |> map_ctx({mode:2,ox:328,oy:566},tile))),
+ print.layer("Legend",print.group([
+ label(98,510,"A / RECTANGLE",29,"#2c3537"),label(558,510,"B / CIRCLE",29,"#2c3537"),
+ label(328,552,"A MINUS B",29,"#2c3537"),label(328,908,"max(dA, -dB)",28,"#224e94"),
+ scene.line(52,925,908,925,"#a9a18e",1),
+ label(52,950,"BLUE: INSIDE   /   RUST: EDGE   /   PAPER: OUTSIDE",22,"#2c3537")
+ ]))
+]}

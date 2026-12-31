@@ -1,0 +1,6 @@
+All 1083 positions and colours match independent Python formula [Counter({'positive': 218, 'negative': 99, 'zero': 44}), Counter({'positive': 332, 'negative': 25, 'zero': 4}), Counter({'positive': 243, 'negative': 70, 'zero': 48})]
+(-4, 0) -2.0 3.083 -2.0
+(2, -1) -4.0 -3.0 3.0
+(8, 0) 2.0 3.083 2.0
+(5, -1) -1.0 0.0 -0.0
+(6, 4) 0.0 3.403 0.0
