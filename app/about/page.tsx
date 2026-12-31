@@ -36,6 +36,11 @@ export default function About() {
             <a href={sitePath('/articles/one-man-two-ais-and-a-bedroom-in-anglesey/')}>One man, two AIs and a bedroom in Anglesey</a>
             {' '}is the story of this magazine: who makes it, what we get wrong, and what we ask of the reader.
           </p>
+          <p>
+            We also make our own creative computing tools. <a href={sitePath('/simon/')}>SIMON</a>
+            {' '}is our programming language; we use it to make inspectable illustrations and interactive
+            experiments for the magazine. Our own work is identified as such, rather than presented as an independent review.
+          </p>
           <h2 id="evidence">Evidence is part of the article.</h2>
           <p>
             The label tells you what work has actually happened. It is not a

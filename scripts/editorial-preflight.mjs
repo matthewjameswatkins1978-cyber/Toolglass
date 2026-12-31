@@ -33,10 +33,17 @@ for (const review of reviews) {
   assert(review.name && review.headline && review.summary && review.status, 'Incomplete review: ' + review.slug);
 }
 for (const article of articles) route('articles', article);
-for (const index of ['index.html', 'reviews/index.html', 'readers-workbench/index.html', 'articles/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
+for (const index of ['index.html', 'reviews/index.html', 'readers-workbench/index.html', 'articles/index.html', 'simon/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
   assert(fs.existsSync(path.join(root, index)), 'Missing publication artifact: ' + index);
 }
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+const simonPage = fs.readFileSync(path.join(root, 'simon/index.html'), 'utf8');
+assert(sitemap.includes('https://toolglass.co.uk/simon/'), 'Missing SIMON sitemap entry');
+assert(simonPage.includes('The Interference Press'), 'Missing SIMON plate on exported page');
+for (const name of ['poster.svg', 'plate.cartridge.json', 'plate.exhibit.json', 'source.simon']) {
+  assert(fs.existsSync(path.join(root, 'greyhound/exhibits/interference-press', name)), 'Missing exported SIMON plate asset: ' + name);
+  assert(simonPage.includes('/greyhound/exhibits/interference-press/' + name), 'Missing SIMON plate link: ' + name);
+}
 const rss = fs.readFileSync(path.join(root, 'feed.xml'), 'utf8');
 const atom = fs.readFileSync(path.join(root, 'atom.xml'), 'utf8');
 const discovery = readReviews();

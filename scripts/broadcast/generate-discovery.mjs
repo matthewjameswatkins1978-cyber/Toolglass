@@ -50,6 +50,7 @@ const pages = [
   { url: `${SITE_URL}/submit/`, lastmod: '2026-09-06' },
   { url: `${SITE_URL}/radar/`, lastmod: radarEntries[0]?.publishedAt.slice(0, 10) ?? '2026-09-07' },
   { url: `${SITE_URL}/glassary/`, lastmod: '2026-10-05' },
+  { url: `${SITE_URL}/simon/`, lastmod: '2026-12-30' },
   { url: SITE_URL + '/articles/', lastmod: articles[0] ? articlePublishedAt(articles[0]).slice(0, 10) : '2026-10-07' },
   ...articles.map((article) => ({
     url: SITE_URL + '/articles/' + article.slug + '/',

@@ -1,0 +1,59 @@
+{
+  "schema": "greyhound.exhibit.v1",
+  "id": "interference-press",
+  "title": "The Interference Press",
+  "description": "Two ruled plates overlap; vary their angle and spacing to see the interference pattern change.",
+  "attribution": {
+    "author": "Toolglass / SIMON Project",
+    "license": "MIT"
+  },
+  "poster": {
+    "path": "poster.svg",
+    "width": 720,
+    "height": 720,
+    "alt": "A circular field of fine ivory and cobalt lines crossing to form a broad optical interference pattern on charcoal."
+  },
+  "fallback": {
+    "summary": "Two ruled plates overlap; vary their angle and spacing to see the interference pattern change."
+  },
+  "profile": "basic",
+  "playerVersion": "0.1.0",
+  "cartridge": {
+    "path": "plate.cartridge.json",
+    "rawSha256": "sha256:3a5bff99ef020d44edfee502ab718b6cfccfe5306acaa2697c378dda601929ec",
+    "canonicalDigest": "sha256:22e4655e35d33f30d8ba382a79c08f5af6e5c274789b64b964ed6263636f177a",
+    "bytes": 1926
+  },
+  "controls": [
+    {
+      "id": "angle",
+      "type": "number",
+      "label": "Angle (degrees)",
+      "event": "render",
+      "param": "angle",
+      "min": 1,
+      "max": 18,
+      "step": 1,
+      "initial": 7
+    },
+    {
+      "id": "pitch",
+      "type": "number",
+      "label": "Line spacing",
+      "event": "render",
+      "param": "pitch",
+      "min": 3,
+      "max": 7,
+      "step": 0.1,
+      "initial": 4.6
+    }
+  ],
+  "presentation": {
+    "mode": "svg",
+    "width": 240,
+    "height": 240,
+    "maxFps": 12,
+    "maxDurationSec": 30,
+    "reducedMotion": "manual-step"
+  }
+}

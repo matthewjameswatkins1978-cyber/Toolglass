@@ -114,6 +114,7 @@ export default function RootLayout({
           <a href={sitePath('/articles')}>Articles & essays ↗</a>
           <a href={sitePath('/readers-workbench/')}>The Readers’ Workbench ↗</a>
           <a href={sitePath('/glassary')}>The Glassary ↗</a>
+          <a href={sitePath('/simon/')}>Creative experiments with SIMON ↗</a>
           <a href={sitePath('/about')}>About our independent computing magazine ↗</a>
           <a href={sitePath('/about#reader-privacy')}>Reader privacy ↗</a>
           <a href={sitePath('/submit')}>Write to the editors ↗</a>
