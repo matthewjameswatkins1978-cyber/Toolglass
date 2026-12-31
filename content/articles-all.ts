@@ -1,3 +1,4 @@
+import { fieldShape } from "./the-shape-that-wasnt-drawn";
 import { paintedRoom } from './the-room-that-painted-back';
 import { vancouverClock } from './the-clock-that-forgot-vancouver';
 import { polyClassroom } from './the-classroom-in-the-boot';
@@ -259,6 +260,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  fieldShape,
   paintedRoom,
   vancouverClock,
   polyClassroom,

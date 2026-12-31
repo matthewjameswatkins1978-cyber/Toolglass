@@ -1,0 +1,50 @@
+{
+  "format": "simon.plate/1",
+  "compilerVersion": "0.1.0-exp",
+  "semanticsVersion": "simon-sem/2",
+  "frameworks": {
+    "baby.graphics": "1",
+    "std.print": "1",
+    "std.clock": "1",
+    "cap.print": "1"
+  },
+  "compilerBuild": "sha256:13bac7559ec7aba9dc9e372e1748a8a2e9e2276a35135e1dff6c4c0b528a36db",
+  "event": "render",
+  "logical": [
+    960,
+    960
+  ],
+  "viewBox": [
+    0,
+    0,
+    960,
+    960
+  ],
+  "svgSize": [
+    960,
+    960
+  ],
+  "width": 960,
+  "height": 960,
+  "heavy": false,
+  "modules": [],
+  "sha256": {
+    "source.simon": "c3ab55c50235da5deb1d220f0680296ec3699f42674413936f62bfb59024c2a3",
+    "parameters.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "artwork.svg": "88de558ef4aed29b815e5e99461aeec59dab5118b4ff2a7642b172b4ffd6d3de",
+    "budget.json": "37dd4d4929d69b8309ab948d808eb06cb3537e789b24c54c611d430d87072673",
+    "layer-1.svg": "b9160159d2bfbe80b5b839cf566021664ce6b104a1556bd66a333990b4727735",
+    "layer-2.svg": "34aa09ca40e8c839facdd29f3a79348d6e618bc519e5743b9598ce92c7a966c7",
+    "layer-3.svg": "2db4fb203a31e2e3e44071868b5d310392def903863a7712e23c70fd5a86bda3",
+    "layer-4.svg": "500c51b29bb55105c6899aa0b5238f8bb0dc108bdbc382060b0472b39c1f9f28",
+    "layer-5.svg": "feaaa91d1bce171822c7d456730b6fb4ed84d43c9502256942d9213e857f9026",
+    "proof.html": "1f3a9a261a694c4185acd35a7ee69f8c928ceb4b1974f05b7239c46209043418",
+    "artwork.png": "0b4c0132f26ff069bfb5abb01ddd9569ab65816b241f3bb49d4d6c2798682ae0"
+  },
+  "png": {
+    "width": 960,
+    "height": 960,
+    "rgbaBytes": 3686400,
+    "bytes": 68807
+  }
+}
