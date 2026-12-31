@@ -2526,3 +2526,10 @@ footer > a:not(.footer-brand) {
 .christmas-maker-star { font-size: 26px; line-height: 1; color: #8c2629; }
 .christmas-maker-mark strong { text-decoration: underline; text-underline-offset: 3px; }
 .christmas-maker-mark p span { color: #8c2629; font-weight: 500; }
+
+/* A one-day horological engraving: preserve the printed O and use its counter. */
+.midnight-o { position: relative; display: inline-block; }
+.midnight-dial { position: absolute; pointer-events: none; width: .46em; height: .46em; left: 55.5%; top: 50%; transform: translate(-50%, -50%); }
+.midnight-readout { position: absolute; pointer-events: none; top: 89%; left: 55.5%; transform: translateX(-50%); color: #224e94; white-space: nowrap; font: 500 clamp(8px, .07em, 11px)/1 var(--mono); letter-spacing: 0; }
+.masthead-wordmark:has([data-midnight-o]) .masthead-glint { display: none; }
+@media(prefers-reduced-motion: reduce) { .midnight-dial, .midnight-readout { animation: none; transition: none; } }

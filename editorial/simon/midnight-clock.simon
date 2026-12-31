@@ -1,0 +1,25 @@
+// A miniature 24-hour countdown instrument. Angles run backwards toward zero.
+// The aperture is 100 units across; no clock, network, or device input here.
+type Marks = { steps: num, inner: num, outer: num, ink: text, width: num }
+
+fn mark(i: num, m: Marks) -> list<action> {
+  let a = 2 * math.pi() * i / m.steps - math.pi() / 2
+  let length = if i % 6 == 0 { m.inner - 3 } else { m.inner }
+  [gfx.segment(50 + length * cos(a), 50 + length * sin(a),
+               50 + m.outer * cos(a), 50 + m.outer * sin(a), m.ink, m.width)]
+}
+on dial(e: { detail: num }) -> list<action> {
+  let hours = { steps: 24, inner: 36, outer: 45, ink: "#224e94", width: 2.15 }
+  let minutes = { steps: 60, inner: 29, outer: 32, ink: "#ad4c2d", width: 0.85 }
+  concat(flatten(map_ctx(range(0, 24), hours, mark)),
+         flatten(map_ctx(range(0, 60), minutes, mark)))
+}
+type Batch = { steps: num, radius: num, ink: text, weight: num }
+fn hand(i: num, b: Batch) -> list<action> {
+  let a = 2 * math.pi() * i / b.steps - math.pi() / 2
+  [gfx.segment(50, 50, 50 + b.radius * cos(a), 50 + b.radius * sin(a), b.ink, b.weight)]
+}
+on hands(e: { start: num, count: num, steps: num, radius: num, ink: text, weight: num }) -> list<action> {
+  let batch = { steps: e.steps, radius: e.radius, ink: e.ink, weight: e.weight }
+  flatten(map_ctx(range(e.start, e.start + e.count), batch, hand))
+}

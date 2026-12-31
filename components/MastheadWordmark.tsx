@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import MidnightClock from './MidnightClock';
 
 const interval = 30 * 24 * 60 * 60 * 1000;
 const key = 'toolglass:masthead-sweep';
@@ -22,7 +23,7 @@ export default function MastheadWordmark() {
   }, []);
 
   return <span className="masthead-wordmark" ref={wordmark}>
-    TOOLGLASS
+    TO<MidnightClock />LGLASS
     <span className="masthead-glint" aria-hidden="true" onAnimationEnd={() => wordmark.current?.removeAttribute('data-sweeping')}>TOOLGLASS</span>
   </span>;
 }
