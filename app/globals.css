@@ -2539,3 +2539,14 @@ body:has([data-season-cover="new"]) .brand-dot { color: #224e94; }
 
 /* Keep the expanding site index within the magazine's page width. */
 body > footer { flex-wrap: wrap; row-gap: 16px; }
+
+/* Human in the Loop has five unequal panels; retain the original gutters. */
+@media (max-width: 660px) {
+  .resolve-comic--human-in-the-loop .resolve-comic__panel { aspect-ratio: var(--panel-width) / 707; }
+  .resolve-comic--human-in-the-loop .resolve-comic__panel img { inset-block-start: calc(-100% * 174 / 707); }
+  .resolve-comic--human-in-the-loop .resolve-comic__panel--one { --panel-left: 5; --panel-width: 466; }
+  .resolve-comic--human-in-the-loop .resolve-comic__panel--two { --panel-left: 482; --panel-width: 358; }
+  .resolve-comic--human-in-the-loop .resolve-comic__panel--three { --panel-left: 850; --panel-width: 308; }
+  .resolve-comic--human-in-the-loop .resolve-comic__panel--four { --panel-left: 1168; --panel-width: 320; }
+  .resolve-comic--human-in-the-loop .resolve-comic__panel--five { --panel-left: 1499; --panel-width: 272; width: 72%; justify-self: center; }
+}

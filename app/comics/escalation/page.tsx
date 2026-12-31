@@ -41,6 +41,7 @@ export default function Escalation() {
         </ol>
       </details>
       <p><a className="read-link" href={sitePath('/comics/another-satisfied-customer/')}>Previous strip: Another Satisfied Customer ↗</a></p>
+      <p><a className="read-link" href={sitePath('/comics/human-in-the-loop/')}>Next strip: Human in the Loop ↗</a></p>
       <a className="read-link" href={sitePath('/#everybody-loves-resolve')}>Back to the front page ↗</a>
     </article>
   );
