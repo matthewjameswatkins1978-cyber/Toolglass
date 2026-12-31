@@ -1,0 +1,22 @@
+{
+  "format": "simon.render/1",
+  "compilerVersion": "0.1.0-exp",
+  "semanticsVersion": "simon-sem/2",
+  "frameworks": {
+    "baby.graphics": "1",
+    "std.print": "1",
+    "std.clock": "1",
+    "cap.print": "1"
+  },
+  "event": "render",
+  "width": 1584,
+  "height": 528,
+  "frames": 1,
+  "stepMs": 100,
+  "sha256": {
+    "source.simon": "c94b3078ccf153c6ca867bd39db0182c11f6af1897e311b999adcc8bcb5a413c",
+    "parameters.json": "9f1640a5679d319136774854dededb91d8f50ad7f3efd79887550f7b8dc80a4c",
+    "artwork.svg": "ff9d6c20a39807ab3a8ff109d085379bd7477f522274d626682091b93540dffb",
+    "proof.html": "e95cc28cdd67e9c4a9a2f0f13606411be8741db2cc9377c2de1b2c6385d3406b"
+  }
+}

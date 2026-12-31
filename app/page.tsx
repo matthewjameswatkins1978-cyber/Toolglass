@@ -3,6 +3,7 @@ import { localWorkshop } from '@/content/local-workshop';
 import { sitePath } from '@/lib/utils';
 import { commonRoomInvite, editorialEmail, publicSiteUrl } from '@/lib/site';
 import EditorialArt from '@/components/EditorialArt';
+import SeasonalCover from '@/components/SeasonalCover';
 import MachineGlyph from '@/components/MachineGlyph';
 import CtrlAltDespise from '@/components/CtrlAltDespise';
 import ChristmasJazz, { ChristmasJazzCredit } from '@/components/ChristmasJazz';
@@ -24,17 +25,7 @@ export default function Home() {
         <span>Curiosity first. Things appear when they are ready.</span>
       </div>
       <ChristmasJazz />
-      <div className="cover-plate">
-        <EditorialArt
-          src="/art/toolglass-folklore-001.webp"
-          alt="A punched card, tape reel, CRT terminal, database cylinder and floppy disk interact in one strange technical museum apparatus linked by cables and plotted lines."
-          caption="A short history of computers, drawn as one machine with too much memory."
-          kind="MACHINE FOLKLORE / COVER ART"
-          priority
-          width={2172}
-          height={724}
-        />
-      </div>
+      <SeasonalCover initiallyNew={Date.now() >= Date.UTC(2027, 0, 1)} />
       <section className="lead">
         <div>
           <p className="eyebrow">

@@ -1,0 +1,246 @@
+// @print
+// TOOLGLASS / The Unfinished Machine — seasonal cover plate.
+// One ribbon passes through number, signal, pattern and possibility.
+// All geometry, including the engraving and the transport, is made in SIMON.
+type P = {x:num,y:num}
+type Mark = {shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<P>}
+type Wheel = {x:num,y:num,r:num,n:num}
+type Curve = {x:num,y:num,rx:num,ry:num,a:num,b:num,steps:num}
+type Thread = {n:num,ink:text,offset:num}
+type Strip = {side:num,shift:num}
+type Grid = {x:num,y:num,dx:num,dy:num,ink:text}
+fn ink()->text {"#272b2c"}
+fn blue()->text {"#224e94"}
+fn dark()->text {"#173764"}
+fn paper()->text {"#f4efdf"}
+fn rust()->text {"#a94d33"}
+fn faint()->text {"#c7beab"}
+fn stroke(x:num,y:num,X:num,Y:num,col:text,w:num)->Mark {scene.line(x,y,X,Y,col,w)}
+fn pt(i:num,c:Curve)->P {
+ let a=c.a+(c.b-c.a)*i/c.steps
+ {x:c.x+c.rx*cos(a),y:c.y+c.ry*sin(a)}
+}
+fn curve(c:Curve,col:text,w:num)->Mark {scene.polyline(0..(c.steps+1) |> map_ctx(c,pt),col,w)}
+fn gearPoint(i:num,w:Wheel)->P {
+ let a=2*math.pi()*i/(w.n*4)
+ let z=i%4
+ let r=if z==1 || z==2 {w.r+4} else {w.r-4}
+ {x:w.x+r*cos(a),y:w.y+r*sin(a)}
+}
+fn bolt(i:num,w:Wheel)->Mark {
+ let a=2*math.pi()*i/w.n
+ scene.circle(w.x+w.r*cos(a),w.y+w.r*sin(a),2.5,paper(),ink())
+}
+fn spoke(i:num,w:Wheel)->Mark {
+ let a=2*math.pi()*i/w.n
+ stroke(w.x+15*cos(a),w.y+15*sin(a),w.x+w.r*cos(a),w.y+w.r*sin(a),dark(),2)
+}
+fn spokes(w:Wheel)->list<Mark> {0..w.n |> map_ctx(w,spoke)}
+fn wheel(w:Wheel)->list<Mark> {
+ let ring={x:w.x,y:w.y,r:w.r-9,n:12}
+ let inner={x:w.x,y:w.y,r:w.r-15,n:8}
+ flatten([
+  [scene.polygon(0..(w.n*4) |> map_ctx(w,gearPoint),ink(),ink()),
+   scene.circle(w.x,w.y,w.r-5,blue(),ink()),
+   scene.circle(w.x,w.y,w.r-13,paper(),ink()),
+   scene.circle(w.x,w.y,w.r-18,"none",dark())],
+  spokes(inner),0..12 |> map_ctx(ring,bolt),
+  [scene.circle(w.x,w.y,15,blue(),ink()),scene.circle(w.x,w.y,8,paper(),ink()),scene.circle(w.x,w.y,3,ink(),"none")]
+ ])
+}
+fn registration(i:num)->list<Mark> {
+ let x=42+i*110
+ [stroke(x-4,27,x+4,27,faint(),1),stroke(x,23,x,31,faint(),1),
+  stroke(x-4,570,x+4,570,faint(),1),stroke(x,566,x,574,faint(),1)]
+}
+fn ground(i:num)->Mark {stroke(52+i*16,540,80+i*16,523,"#c0b9a7",0.8)}
+fn vertical(i:num,g:Grid)->Mark {stroke(g.x+g.dx*i,g.y,g.x+g.dx*i,g.y+g.dy,g.ink,0.55)}
+fn horizontal(i:num,g:Grid)->Mark {stroke(g.x,g.y+g.dy*i,g.x+g.dx,g.y+g.dy*i,g.ink,0.55)}
+fn frameGrid()->list<Mark> {
+ flatten([0..19 |> map_ctx({x:64,y:57,dx:92,dy:474,ink:"#dfd7c5"},vertical),
+ 0..13 |> map_ctx({x:57,y:57,dx:1685,dy:40,ink:"#e3dac8"},horizontal)])
+}
+fn archSeg(i:num)->Mark {
+ let a=math.pi()+math.pi()*i/75
+ stroke(901+305*cos(a),320+259*sin(a),901+337*cos(a),320+291*sin(a),"#172e49",1)
+}
+fn arcGrain(i:num)->Mark {
+ let a=math.pi()+math.pi()*i/88
+ let b=a+0.035
+ stroke(901+307*cos(a),320+261*sin(a),901+335*cos(b),320+289*sin(b),"#4166a1",0.8)
+}
+fn archBolt(i:num)->Mark {
+ let a=math.pi()+math.pi()*(i+1)/20
+ scene.circle(901+321*cos(a),320+275*sin(a),3.4,paper(),ink())
+}
+fn yRibbon(x:num)->num {
+ let t=(x-48)/1704
+ 289-53*sin(t*2*math.pi())+13*sin(t*4*math.pi())-80*t*t*t*t*t
+}
+fn stripPoint(i:num,s:Strip)->P {
+ let x=48+1704*(if s.side>0 {i} else {120-i})/120
+ {x:x+s.shift,y:yRibbon(x)+s.side*59+s.shift*0.52}
+}
+fn stripOutline(shift:num)->list<P> {
+ concat(0..121 |> map_ctx({side:1,shift:shift},stripPoint),
+ 0..121 |> map_ctx({side:-1,shift:shift},stripPoint))
+}
+fn stripLine(i:num,dy:num)->P {
+ let x=48+1704*i/180
+ {x:x,y:yRibbon(x)+dy}
+}
+fn ribbonRule(i:num)->Mark {
+ let dy=-50+i*10
+ scene.polyline(0..181 |> map_ctx(dy,stripLine),"#d6cebc",0.65)
+}
+fn ribbonCross(i:num)->Mark {
+ let x=57+i*13.1
+ stroke(x,yRibbon(x)-58,x+7,yRibbon(x+7)+58,"#d8d0c0",0.6)
+}
+fn punch(i:num)->list<Mark> {
+ let x=67+12.4*i
+ let ys=yRibbon(x)
+ let dot=if (i*17+i*i)%13<6 {ink()} else {blue()}
+ [
+  scene.circle(x,ys-39,if i%5==0 {3.2} else {2},dot,"none"),
+  scene.circle(x+3,ys+39,2.1,ink(),"none"),
+  scene.circle(x,ys-15+((i*7)%5-2)*8,if i%4==0 {3.5}else{2.3},dot,"none"),
+  scene.circle(x-2,ys+17+((i*11)%3-1)*7,if i%3==0 {3.0}else{1.2},if i%3==0 {blue()}else{ink()},"none"),
+  scene.circle(x+1,ys-28,if i%7<3 {2.2}else{0.8},ink(),"none")
+ ]
+}
+fn wavePoint(i:num,j:num)->P {
+ let x=433+i*2.15
+ {x:x,y:yRibbon(x)+(j-3)*13+8*sin(i*0.125+j*0.35)+5*cos(i*0.06-j*0.3)}
+}
+fn wave(j:num)->Mark {
+ scene.polyline(0..145 |> map_ctx(j,wavePoint),if j%2==0 {blue()}else{ink()},1.25)
+}
+fn weavePoint(i:num,t:Thread)->P {
+ let a=2*math.pi()*i/84
+ let p=t.n*0.045
+ let x=1017+(265-0.8*t.n)*cos(a)+14*cos(3*a+p)
+ let y=(31+0.22*t.n)*sin(2*a+p)+9*sin(3*a-p)
+ {x:x,y:yRibbon(x)+y}
+}
+fn weave(i:num)->Mark {
+ let t={n:i,ink:if i%6==0 {dark()}else{blue()},offset:0}
+ scene.polyline(0..85 |> map_ctx(t,weavePoint),t.ink,0.92)
+}
+fn warpPoint(i:num,n:num)->P {
+ let a=2*math.pi()*i/80
+ let p=n*0.052
+ let x=1017+(246-0.5*n)*cos(a+0.20)+18*cos(2*a-p)
+ {x:x,y:yRibbon(x)+34*sin(2*a-p)+7*sin(4*a+0.3)}
+}
+fn warp(i:num)->Mark {scene.polyline(0..81 |> map_ctx(i,warpPoint),if i%4==0 {"#768b9c"}else{"#315eac"},0.68)}
+fn sprigPoint(i:num,n:num)->P {
+ let u=i/40
+ let x=1320+230*u
+ let spread=(n-9)*4.3*sin(math.pi()*u)*sin(math.pi()*u)
+ {x:x,y:yRibbon(x)+spread-13*u}
+}
+fn sprig(i:num)->Mark {
+ scene.polyline(0..41 |> map_ctx(i,sprigPoint),if i%3==0 {rust()}else{"#466da0"},0.85)
+}
+fn card(i:num)->list<Mark> {
+ let z=i*9
+ [scene.rect(90+z,55-z*0.38,265,121,paper(),ink()),
+  stroke(102+z,67-z*0.38,335+z,67-z*0.38,dark(),0.8)]
+}
+fn cardDot(i:num)->Mark {
+ let c=i%23
+ let r=floor(i/23)
+ let x=145+c*9.7
+ let y=63+r*12
+ scene.circle(x,y,if (c+r*17)%5==0 {2.8}else{1.5},if (c*7+r)%3==0 {blue()}else{ink()},"none")
+}
+fn screw(x:num,y:num)->list<Mark> {[scene.circle(x,y,5.5,paper(),ink()),stroke(x-3,y+1,x+3,y-1,dark(),1.1)]}
+fn paperClamp(x:num,y:num)->list<Mark> {
+ [scene.rect(x,y,66,30,blue(),ink()),scene.rect(x+7,y+4,52,19,dark(),ink()),
+ scene.circle(x+10,y+14,3.6,paper(),ink()),scene.circle(x+55,y+14,3.6,paper(),ink())]
+}
+// Print size limit is 1600. Work in a 1800-unit design coordinate system.
+type Sheet={kind:text,background:text,elements:list<Mark>}
+fn miniature(m:Mark)->Mark {scene.scale(m,0.88,0.88)}
+fn scaleSheet(s:Sheet)->Sheet {print.group(s.elements |> map(miniature))}
+fn layer(name:text,s:Sheet)->action {print.layer(name,scaleSheet(s))}
+fn detail(name:text,s:Sheet,min:num)->action {print.detail(name,scaleSheet(s),min)}
+on render(e:{seed:num})->list<action> {
+ let arc={x:901,y:320,rx:321,ry:275,a:math.pi(),b:2*math.pi(),steps:110}
+ let edge1={x:901,y:320,rx:305,ry:259,a:math.pi(),b:2*math.pi(),steps:110}
+ let edge2={x:901,y:320,rx:337,ry:291,a:math.pi(),b:2*math.pi(),steps:110}
+ [
+  print.paper(1584,528,"#eee8d8"),
+  detail("Registration and engraved ruling",print.group(flatten([
+    frameGrid(),flatten(0..16 |> map(registration)),0..104 |> map(ground),
+    [stroke(52,540,1748,540,ink(),1.05),stroke(42,43,1758,43,faint(),0.8)]
+  ])),520),
+  layer("Cast supports",print.group([
+    scene.polygon(print.points([138,485,399,485,449,510,105,510]),"#d7cebb",ink()),
+    scene.polygon(print.points([193,359,315,359,334,486,171,486]),blue(),ink()),
+    scene.polygon(print.points([533,476,659,476,691,512,491,512]),"#d7cebb",ink()),
+    scene.polygon(print.points([557,306,607,306,629,500,554,500]),ink(),ink()),
+    scene.polygon(print.points([1173,477,1280,477,1324,512,1146,512]),"#d7cebb",ink()),
+    scene.polygon(print.points([1201,311,1238,311,1241,500,1178,500]),ink(),ink()),
+    scene.polygon(print.points([1417,480,1583,480,1620,507,1381,507]),"#d7cebb",ink()),
+    scene.polygon(print.points([1460,380,1538,380,1555,489,1428,489]),blue(),ink()),
+    scene.rect(143,475,190,11,dark(),ink()),scene.rect(1423,479,142,11,dark(),ink()),
+    scene.polygon(print.points([385,472,503,472,538,500,365,500]),"#d7cebb",ink()),
+    scene.polygon(print.points([408,442,445,442,459,489,397,489]),dark(),ink()),
+    scene.polygon(print.points([495,448,529,448,537,489,488,489]),"#414a4d",ink())
+  ])),
+  detail("Cast iron crosshatch",print.tint(gfx.ink_hatch(print.points([193,359,315,359,334,475,171,475]),0.39,52,5,1,e.seed),ink()),720),
+  detail("Portal supports",print.tint(gfx.ink_hatch(print.points([557,306,607,306,629,500,554,500]),0.28,55,6,0.8,e.seed+9),"#78808a"),650),
+  detail("Right cast",print.tint(gfx.ink_hatch(print.points([1460,380,1538,380,1555,489,1428,489]),0.27,44,5,0.75,e.seed+15),dark()),650),
+  detail("Bearing plate",print.tint(gfx.ink_hatch(print.points([385,472,503,472,538,500,365,500]),0.4,48,5,0.7,e.seed+21),ink()),650),
+  detail("Foot castings",print.tint(gfx.ink_hatch(print.points([491,512,533,476,659,476,691,512]),0.5,48,6,0.8,e.seed+5),ink()),650),
+  layer("Back plates and archive",print.group(flatten([
+    flatten(0..6 |> map(card)),0..138 |> map(cardDot),
+    [scene.rect(126,169,244,20,dark(),ink()),scene.rect(155,188,194,10,blue(),ink()),
+     scene.rect(167,197,28,36,ink(),ink()),scene.rect(308,197,28,36,ink(),ink())],
+    screw(140,178),screw(356,178)
+  ]))),
+  layer("Transport wheels",print.group(flatten([
+    wheel({x:251,y:351,r:103,n:30}),wheel({x:430,y:440,r:56,n:22}),wheel({x:515,y:443,r:27,n:14}),
+    wheel({x:1499,y:384,r:73,n:26}),
+    [stroke(289,418,418,482,dark(),3),stroke(302,409,452,394,ink(),3),stroke(478,433,493,436,ink(),8)]
+  ]))),
+  detail("Spool engine turning",print.tint(gfx.ink_guilloche(251,351,63,12,1,e.seed+11),dark()),650),
+  layer("Portal",print.group(flatten([
+    [curve(arc,ink(),37),curve(arc,blue(),31),curve(edge1,dark(),2),curve(edge2,dark(),2)],
+    0..76 |> map(archSeg),0..89 |> map(arcGrain),0..19 |> map(archBolt),
+    wheel({x:703,y:95,r:48,n:22}),wheel({x:1014,y:90,r:32,n:16})
+  ]))),
+  layer("Ribbon back",print.group([
+    scene.polygon(stripOutline(8),"#c9bb9f",ink()),
+    scene.polygon(stripOutline(0),"#faf6e8",ink())
+  ])),
+  detail("Paper ruling",print.group(flatten([0..11 |> map(ribbonRule),0..130 |> map(ribbonCross)])),550),
+  layer("Encoded tape",print.group(flatten(0..29 |> map(punch)))),
+  layer("Signal engraved in ink",print.group(0..7 |> map(wave))),
+  layer("Woven phase I",print.group(0..34 |> map(weave))),
+  detail("Woven phase II",print.group(0..28 |> map(warp)),500),
+  layer("The line not yet made",print.group(flatten([
+    0..19 |> map(sprig),
+    [scene.polyline(0..41 |> map_ctx(9,sprigPoint),rust(),2.2),scene.polyline([{x:1550,y:yRibbon(1550)-13},{x:1610,y:yRibbon(1610)-13},{x:1660,y:yRibbon(1660)-13},{x:1720,y:yRibbon(1720)-13}],rust(),2.2),scene.circle(1720,yRibbon(1720)-13,4.6,paper(),rust())]
+  ]))),
+  layer("Guide roller and pen linkage",print.group(flatten([
+    paperClamp(202,189),wheel({x:238,y:219,r:34,n:16}),
+    wheel({x:1498,y:yRibbon(1498)+60,r:27,n:14}),
+    [stroke(703,95,923,158,ink(),26),stroke(703,95,923,158,blue(),20),
+     stroke(923,158,1030,244,ink(),19),stroke(923,158,1030,244,dark(),13)],
+    wheel({x:923,y:158,r:23,n:14}),
+    [scene.polygon(print.points([1017,228,1042,239,1062,327,1048,344,1027,261]),"#f3ecd9",ink()),
+     scene.polygon(print.points([1048,344,1062,327,1060,360]),ink(),ink()),
+     stroke(1025,244,1047,325,blue(),2.1),
+     scene.circle(1030,243,14,blue(),ink()),scene.circle(1030,243,5,paper(),ink()),
+     scene.circle(1060,360,3.5,rust(),ink())]
+  ]))),
+  detail("Arm engraving",print.tint(gfx.ink_hatch(print.points([714,90,911,146,907,162,710,106]),0.24,58,5,0.7,e.seed+18),"#718ebd"),650),
+  detail("Arm alignment marks",print.group([stroke(716,97,909,154,"#8aa0c2",0.9),stroke(934,161,1019,232,"#8293a8",0.8)]),650),
+  detail("Mount screws",print.group(flatten([
+    screw(179,490),screw(329,490),screw(552,502),screw(637,502),screw(1191,502),screw(1265,502),screw(1433,490),screw(1554,490)
+  ])),640)
+ ]
+}
