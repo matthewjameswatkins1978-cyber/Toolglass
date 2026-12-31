@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 560"><rect width="850" height="560" fill="#f3ecda"/>
+<rect x="35" y="105" width="365" height="250" fill="none" stroke="#262a2d"/>
+<text x="35" y="89" font-size="22" font-family="monospace" fill="#262a2d">BEFORE</text>
+<line x1="53.0" y1="132.0" x2="71.0" y2="132.0" stroke="#262a2d" stroke-width="5" />
+<text x="53.0" y="123.0" font-size="17" font-family="monospace" fill="#262a2d">1</text>
+<line x1="71.0" y1="132.0" x2="341.0" y2="168.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="341.0" y1="168.0" x2="359.0" y2="168.0" stroke="#262a2d" stroke-width="5" />
+<text x="341.0" y="159.0" font-size="17" font-family="monospace" fill="#262a2d">2</text>
+<line x1="359.0" y1="168.0" x2="89.0" y2="204.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="89.0" y1="204.0" x2="107.0" y2="204.0" stroke="#262a2d" stroke-width="5" />
+<text x="89.0" y="195.0" font-size="17" font-family="monospace" fill="#262a2d">3</text>
+<line x1="107.0" y1="204.0" x2="305.0" y2="240.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="305.0" y1="240.0" x2="323.0" y2="240.0" stroke="#262a2d" stroke-width="5" />
+<text x="305.0" y="231.0" font-size="17" font-family="monospace" fill="#262a2d">4</text>
+<line x1="323.0" y1="240.0" x2="125.0" y2="276.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="125.0" y1="276.0" x2="143.0" y2="276.0" stroke="#262a2d" stroke-width="5" />
+<text x="125.0" y="267.0" font-size="17" font-family="monospace" fill="#262a2d">5</text>
+<line x1="143.0" y1="276.0" x2="269.0" y2="294.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="269.0" y1="294.0" x2="287.0" y2="294.0" stroke="#262a2d" stroke-width="5" />
+<text x="269.0" y="285.0" font-size="17" font-family="monospace" fill="#262a2d">6</text>
+<text x="35" y="390" font-size="23" font-family="monospace" fill="#224e94">PEN UP: 596.97</text>
+<text x="35" y="420" font-size="21" font-family="monospace" fill="#262a2d">INK: 60.00</text>
+<rect x="450" y="105" width="365" height="250" fill="none" stroke="#262a2d"/>
+<text x="450" y="89" font-size="22" font-family="monospace" fill="#262a2d">AFTER LINESORT</text>
+<line x1="468.0" y1="132.0" x2="486.0" y2="132.0" stroke="#262a2d" stroke-width="5" />
+<text x="468.0" y="123.0" font-size="17" font-family="monospace" fill="#262a2d">1</text>
+<line x1="486.0" y1="132.0" x2="504.0" y2="204.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="504.0" y1="204.0" x2="522.0" y2="204.0" stroke="#262a2d" stroke-width="5" />
+<text x="504.0" y="195.0" font-size="17" font-family="monospace" fill="#262a2d">2</text>
+<line x1="522.0" y1="204.0" x2="540.0" y2="276.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="540.0" y1="276.0" x2="558.0" y2="276.0" stroke="#262a2d" stroke-width="5" />
+<text x="540.0" y="267.0" font-size="17" font-family="monospace" fill="#262a2d">3</text>
+<line x1="558.0" y1="276.0" x2="684.0" y2="294.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="684.0" y1="294.0" x2="702.0" y2="294.0" stroke="#262a2d" stroke-width="5" />
+<text x="684.0" y="285.0" font-size="17" font-family="monospace" fill="#262a2d">4</text>
+<line x1="702.0" y1="294.0" x2="720.0" y2="240.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="720.0" y1="240.0" x2="738.0" y2="240.0" stroke="#262a2d" stroke-width="5" />
+<text x="720.0" y="231.0" font-size="17" font-family="monospace" fill="#262a2d">5</text>
+<line x1="738.0" y1="240.0" x2="756.0" y2="168.0" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="756.0" y1="168.0" x2="774.0" y2="168.0" stroke="#262a2d" stroke-width="5" />
+<text x="756.0" y="159.0" font-size="17" font-family="monospace" fill="#262a2d">6</text>
+<text x="450" y="390" font-size="23" font-family="monospace" fill="#224e94">PEN UP: 226.03</text>
+<text x="450" y="420" font-size="21" font-family="monospace" fill="#262a2d">INK: 60.00</text>
+<text x="35" y="40" font-size="29" font-family="monospace" fill="#262a2d">THE PEN THAT TAKES THE SCENIC ROUTE</text>
+<text x="35" y="472" font-size="20" font-family="monospace" fill="#262a2d">SOLID: DRAWN LINE</text>
+<line x1="35" y1="491" x2="100" y2="491" stroke="#262a2d" stroke-width="5" />
+<text x="395" y="472" font-size="20" font-family="monospace" fill="#224e94">DASHED: PEN-UP MOVEMENT</text>
+<line x1="395" y1="491" x2="460" y2="491" stroke="#224e94" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="35" y="537" font-size="17" font-family="monospace" fill="#262a2d">TOOLGLASS / SIX IDENTICAL SEGMENTS, DIFFERENT ORDER</text>
+</svg>

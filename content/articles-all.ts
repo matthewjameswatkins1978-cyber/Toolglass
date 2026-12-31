@@ -1,3 +1,4 @@
+import { paintedRoom } from './the-room-that-painted-back';
 import { vancouverClock } from './the-clock-that-forgot-vancouver';
 import { polyClassroom } from './the-classroom-in-the-boot';
 import { droidArticle } from './a-file-by-any-other-name';
@@ -258,6 +259,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  paintedRoom,
   vancouverClock,
   polyClassroom,
   droidArticle,
