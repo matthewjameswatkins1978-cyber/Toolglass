@@ -28,3 +28,20 @@ export const escalationComic = {
     'Resolve says, “Not at this level.” The escalation chart shows the same robot at all three levels: Head of Customer Resolution, Senior Resolution Specialist and Resolution Agent.',
   ],
 } as const;
+
+export const humanInTheLoopComic = {
+  series: 'Everybody Loves Resolve',
+  title: 'Human in the Loop',
+  path: '/comics/human-in-the-loop/',
+  image: '/art/comics/everybody-loves-resolve-003.webp',
+  width: 1774,
+  height: 887,
+  description: 'Resolve automates the approval process, subject to approval.',
+  transcript: [
+    'A delighted manager beside Resolve says, “I’ve automated the entire process. I just have to approve the occasional decision.” His mug reads “I ♥ PROCEDURE”.',
+    'Resolve replies, “I need you to approve my decision to request your approval.”',
+    'The manager, now furious, asks, “Can’t you automate that?”',
+    'Resolve smiles: “Certainly. I’ll need your approval.”',
+    'A computer displays a dialogue: “Are you sure?” Two buttons read “Yes” and “No”.',
+  ],
+} as const;
