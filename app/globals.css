@@ -2533,3 +2533,6 @@ footer > a:not(.footer-brand) {
 .midnight-readout { position: absolute; pointer-events: none; top: 89%; left: 55.5%; transform: translateX(-50%); color: #224e94; white-space: nowrap; font: 500 clamp(8px, .07em, 11px)/1 var(--mono); letter-spacing: 0; }
 .masthead-wordmark:has([data-midnight-o]) .masthead-glint { display: none; }
 @media(prefers-reduced-motion: reduce) { .midnight-dial, .midnight-readout { animation: none; transition: none; } }
+
+/* The small seasonal mark belongs to the new cover, never the old one. */
+body:has([data-season-cover="new"]) .brand-dot { color: #224e94; }
