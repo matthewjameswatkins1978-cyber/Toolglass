@@ -950,6 +950,29 @@ footer > a:not(.footer-brand) {
   color: #c7cec3;
   margin-top: 16px;
 }
+/* Contributor prompt: distinguish instructions to the AI from the desk's voice. */
+.anti-waffle-quote {
+  position: relative;
+  margin: 22px 0 0;
+  padding: 32px clamp(18px, 3vw, 28px) 32px;
+  background: #252b27;
+  border: 1px solid #72806a;
+  font: clamp(14px, 1.25vw, 17px)/1.7 var(--mono);
+}
+.anti-waffle-quote p {
+  color: #f3f0e6;
+  margin: 0;
+}
+.anti-waffle-quote p + p { margin-top: 1em; }
+.anti-waffle-quote::before, .anti-waffle-quote::after {
+  position: absolute;
+  color: #c4ef66;
+  background: #252b27;
+  font: 58px/0.58 var(--serif);
+  padding: 0 5px;
+}
+.anti-waffle-quote::before { content: "“"; top: -8px; left: 10px; }
+.anti-waffle-quote::after { content: "”"; bottom: -8px; right: 10px; }
 .method-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
