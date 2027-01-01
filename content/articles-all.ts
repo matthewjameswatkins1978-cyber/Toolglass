@@ -65,6 +65,14 @@ export const anvilArticle: MagazineArticle = {
   byline: 'Matthew Watkins, with Lucy (ChatGPT)',
   publishedDate: '4 October 2026',
   readingTime: '13 min read',
+  heroImage: {
+    src: '/art/anvil-1024/artwork.svg',
+    alt: 'Original SIMON engraving of an anvil with a 32 by 32 grid on its face, rust-red proposed bytes, cobalt committed bytes, a verification seal and a measured receipt.',
+    caption: 'The Anvil: a one-kilobyte universe. Symbolic plate, not a hardware diagram. Original SIMON engraving by Pip.',
+    kind: 'FIG. 01 / SIMON',
+    width: 900,
+    height: 600,
+  },
   thesis:
     'The interesting future may not be an AI that becomes ever better at pretending to be a human terminal user. It may be software that tells an intelligent operator exactly what it can do, enforces the boundaries itself and returns evidence precise enough that the AI never has to guess what happened.',
   notes: [

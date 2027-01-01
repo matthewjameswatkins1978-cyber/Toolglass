@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<rect width="100%" height="100%" fill="#f3eddd"/>
+<g data-layer="Proposal and verification">
+<rect data-el="0" x="44" y="108" width="189" height="59" fill="#f3eddd" stroke="#262d31" stroke-width="1.5" opacity="1"/>
+<text data-el="1" x="57" y="130" font-size="18" font-family="serif" fill="#ae4e36" opacity="1">01  PROPOSE</text>
+<text data-el="2" x="57" y="151" font-size="12" font-family="serif" fill="#262d31" opacity="1">temporary journal</text>
+<polyline data-el="3" points="233,144 267,144 267,196 296,196" fill="none" stroke="#ae4e36" stroke-width="2.4" opacity="1"/>
+<polygon data-el="4" points="296,196 284,190 284,202" fill="#ae4e36" stroke="#ae4e36" stroke-width="1.5" opacity="1"/>
+<rect data-el="5" x="40" y="291" width="197" height="91" fill="#f3eddd" stroke="#262d31" stroke-width="1.5" opacity="1"/>
+<text data-el="6" x="54" y="314" font-size="18" font-family="serif" fill="#264c81" opacity="1">02  VERIFY</text>
+<text data-el="7" x="54" y="338" font-size="13" font-family="serif" fill="#262d31" opacity="1">Check the boundary.</text>
+<text data-el="8" x="54" y="358" font-size="13" font-family="serif" fill="#262d31" opacity="1">Commit or discard.</text>
+<polyline data-el="9" points="237,331 285,331 285,302 365,302" fill="none" stroke="#264c81" stroke-width="2.3" opacity="1"/>
+<polygon data-el="10" points="365,302 353,296 353,308" fill="#264c81" stroke="#264c81" stroke-width="1.5" opacity="1"/>
+<circle data-el="11" cx="452" cy="354" r="49" fill="#f3eddd" stroke="#262d31" stroke-width="1.5" opacity="1"/>
+<circle data-el="12" cx="452" cy="354" r="39" fill="none" stroke="#264c81" stroke-width="1.5" opacity="1"/>
+<circle data-el="13" cx="452" cy="354" r="29" fill="none" stroke="#264c81" stroke-width="1.5" opacity="1"/>
+<line data-el="14" x1="430" y1="354" x2="445" y2="368" fill="none" stroke="#264c81" stroke-width="4" opacity="1"/>
+<line data-el="15" x1="445" y1="368" x2="475" y2="335" fill="none" stroke="#264c81" stroke-width="4" opacity="1"/>
+<polyline data-el="16" points="501,354 693,354 693,267 734,267" fill="none" stroke="#264c81" stroke-width="2.2" opacity="1"/>
+<polygon data-el="17" points="734,267 722,261 722,273" fill="#264c81" stroke="#264c81" stroke-width="1.5" opacity="1"/>
+</g>
+</svg>
