@@ -1,3 +1,4 @@
+import Club27Figure from '@/components/Club27Figure';
 import VelvetFunkExhibit from '@/components/VelvetFunkExhibit';
 import { toastSatire, toastReleaseHeading, toastReleaseNotes } from '@/content/toast-satire';
 import ToastDocumentary from '@/components/ToastDocumentary';
@@ -65,7 +66,7 @@ export async function generateMetadata({
       type: 'article',
       url: canonical,
       publishedTime: new Date(
-        `${article.publishedDate} 12:00:00 GMT`,
+        `${article.publishedDate} ${article.publishedTimeUTC ?? "12:00:00"} GMT`,
       ).toISOString(),
       authors: [article.byline],
       images: [previewImage],
@@ -89,7 +90,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const publishedIso = new Date(
-    `${article.publishedDate} 12:00:00 GMT`,
+    `${article.publishedDate} ${article.publishedTimeUTC ?? "12:00:00"} GMT`,
   ).toISOString();
 
   const isOpeningSatire = article.slug === openAiSatire.slug;
@@ -223,6 +224,7 @@ export default async function ArticlePage({
             </div>
           ) : introduction}
           {article.slug === "velvet-funk" ? <VelvetFunkExhibit /> : null}
+          {article.slug === "club-27-straight-lines" ? <Club27Figure /> : null}
           {isToastSatire ? (
             <div className="toast-patent-plate">
               <EditorialArt

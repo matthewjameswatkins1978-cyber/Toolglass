@@ -2550,3 +2550,8 @@ body > footer { flex-wrap: wrap; row-gap: 16px; }
   .resolve-comic--human-in-the-loop .resolve-comic__panel--four { --panel-left: 1168; --panel-width: 320; }
   .resolve-comic--human-in-the-loop .resolve-comic__panel--five { --panel-left: 1499; --panel-width: 272; width: 72%; justify-self: center; }
 }
+
+.club27-figure { margin: 1.2rem 0 2rem; padding: .8rem; border: 1px solid var(--ink); background: #faf8f0; }
+.club27-figure iframe { display: block; width: 100%; border: 0; margin: .75rem 0; }
+.club27-figure figcaption { font: .75rem/1.4 var(--mono); }
+@media (max-width: 660px) { .club27-figure { padding: .4rem; } }

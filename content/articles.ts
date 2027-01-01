@@ -29,6 +29,7 @@ export type Article = {
   summary: string;
   byline: string;
   publishedDate: string;
+  publishedTimeUTC?: string; // Optional UTC time for a dated edition; legacy entries use noon.
   readingTime: string;
   thesis: string;
   intro: string[];

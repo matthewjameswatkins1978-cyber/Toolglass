@@ -1,3 +1,4 @@
+import { club27 } from "./club-27-straight-lines";
 import { fieldShape } from "./the-shape-that-wasnt-drawn";
 import { paintedRoom } from './the-room-that-painted-back';
 import { vancouverClock } from './the-clock-that-forgot-vancouver';
@@ -260,6 +261,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  club27,
   fieldShape,
   paintedRoom,
   vancouverClock,
