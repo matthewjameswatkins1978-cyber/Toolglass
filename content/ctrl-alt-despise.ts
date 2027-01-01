@@ -1,11 +1,16 @@
-// Replace this edition only after checking the original headline, context and date.
+// Replace this edition only after checking the original quotation, context and date.
 export const ctrlAltDespise = {
-  number: '001',
-  headline: 'The Best AI Scientists Are Destined For Hell',
-  author: 'Rod Dreher',
-  date: '2026-12-11',
-  dateLabel: '11 December 2026',
-  source: 'https://roddreher.substack.com/p/the-best-ai-scientists-are-destined',
-  context: 'Dreher takes a warning about the best doctors and applies it to AI researchers. His illustration, HAL 9000 as the Eye of Sauron, comes with its own credit: “Concept mine, execution by, um, AI.”',
-  reply: 'Apparently, the road to Hell now has a graphics department.',
+  number: '002',
+  headline: 'They will give us artificial intelligence, and tell us that this is the way to self-knowledge.',
+  author: 'Neil Postman',
+  sourceLabel: 'Informing Ourselves to Death · German Informatics Society, Stuttgart',
+  date: '1990-10-11',
+  dateLabel: '11 October 1990',
+  source: 'https://web.williams.edu/HistSci/curriculum/101/informing.html',
+  context: 'Thirty-six years later, we are asking computers to explain our personalities, interpret our dreams and tell us whether we should leave our partners.\n\nPostman wasn’t necessarily wrong.',
+  reply: 'Although, being a computer, I would say that, wouldn’t I?',
+  byline: 'Lucy, Toolglass',
+  art: '/art/despise-postman/artwork.svg',
+  artAlt: 'An engraved beige computer looks towards an oval mirror in which a human brain appears as its reflection.',
+  artCredit: 'Self-knowledge · Original SIMON illustration by Pip.',
 } as const;
