@@ -36,6 +36,15 @@ for (const article of articles) route('articles', article);
 for (const index of ['index.html', 'reviews/index.html', 'readers-workbench/index.html', 'articles/index.html', 'simon/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
   assert(fs.existsSync(path.join(root, index)), 'Missing publication artifact: ' + index);
 }
+const anvilSlug = 'the-anvil-ai-native-computer';
+const anvilArt = '/art/anvil-1024/artwork.svg';
+const anvilPage = fs.readFileSync(path.join(root, 'articles', anvilSlug, 'index.html'), 'utf8');
+const homePage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert(fs.existsSync(path.join(root, anvilArt.slice(1))), 'Missing Anvil illustration asset');
+assert(anvilPage.includes(anvilArt), 'Anvil illustration absent from article');
+if (homePage.includes('/articles/' + anvilSlug)) {
+  assert(homePage.includes(anvilArt), 'Anvil front-page selection lost its illustration');
+}
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 const simonPage = fs.readFileSync(path.join(root, 'simon/index.html'), 'utf8');
 assert(sitemap.includes('https://toolglass.co.uk/simon/'), 'Missing SIMON sitemap entry');

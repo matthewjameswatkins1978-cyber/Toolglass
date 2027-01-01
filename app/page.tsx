@@ -111,12 +111,16 @@ export default function Home() {
               {action} ↗
             </a>
           </div>
-          <div className="notebook-receipt" aria-label={label}>
-            <span>{plate[0]}</span>
-            <strong>{plate[1]}</strong>
-            <span>{plate[2]}</span>
-            <span>{plate[3]}</span>
-          </div>
+          {article.slug === 'the-anvil-ai-native-computer' && article.heroImage ? (
+            <EditorialArt {...article.heroImage} />
+          ) : (
+            <div className="notebook-receipt" aria-label={label}>
+              <span>{plate[0]}</span>
+              <strong>{plate[1]}</strong>
+              <span>{plate[2]}</span>
+              <span>{plate[3]}</span>
+            </div>
+          )}
         </section>
       ))}
       <section className="resolve-comic" id="everybody-loves-resolve" aria-labelledby="resolve-comic-title">
