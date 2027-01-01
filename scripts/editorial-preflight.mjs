@@ -36,6 +36,8 @@ for (const article of articles) route('articles', article);
 for (const index of ['index.html', 'reviews/index.html', 'readers-workbench/index.html', 'articles/index.html', 'simon/index.html', 'sitemap.xml', 'feed.xml', 'atom.xml']) {
   assert(fs.existsSync(path.join(root, index)), 'Missing publication artifact: ' + index);
 }
+const submitPage = fs.readFileSync(path.join(root, 'submit/index.html'), 'utf8');
+assert(submitPage.includes('id="anti-waffle-prompt"') && submitPage.includes('The Toolglass Anti-Waffle Prompt') && submitPage.includes('make me read the bloody thing before I send it.'), 'Missing contributor Anti-Waffle Prompt');
 const anvilSlug = 'the-anvil-ai-native-computer';
 const anvilArt = '/art/anvil-1024/artwork.svg';
 const anvilPage = fs.readFileSync(path.join(root, 'articles', anvilSlug, 'index.html'), 'utf8');
