@@ -113,6 +113,46 @@ try {
   await click('[data-greyhound-activate]');
   await waitFor(() => execute('return !!document.querySelector("#greyhound-interference-press .gh-error") && !!document.querySelector("#greyhound-interference-press img") && !document.querySelector("#greyhound-interference-press iframe")'),'failed fetch returns to poster');
   console.log('Failed cartridge request: static fallback passed.');
+
+  // Margin notes are anchored in reading order, but must never cover one
+  // another (or the main text) when longer copy wraps on the narrow rail.
+  // Exercise the actual published HTML/CSS, not a synthetic approximation.
+  await cdp('Network.setBlockedURLs',{urls:['https://*']});
+  const articlesRoot = path.join(root,'articles');
+  const marginalRoutes = fs.readdirSync(articlesRoot,{withFileTypes:true})
+    .filter(e => e.isDirectory())
+    .map(e => e.name)
+    .filter(slug => {
+      const file = path.join(articlesRoot,slug,'index.html');
+      return fs.existsSync(file) && fs.readFileSync(file,'utf8').includes('class="correspondence-margin-box');
+    });
+  assert(marginalRoutes.includes('when-the-playground-becomes-the-workplace'));
+  for (const width of [1440,960,390]) {
+    await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<680});
+    for (const slug of marginalRoutes) {
+      await command('/url',{url:'http://127.0.0.1:'+server.address().port+'/articles/'+slug+'/'});
+      await waitFor(() => execute('return document.readyState === "complete" && document.fonts.status === "loaded"'),'article styles and fonts: '+slug);
+      const issues = await execute(`
+        const article = document.querySelector('.magazine-article').getBoundingClientRect();
+        const boxes = [...document.querySelectorAll('.correspondence-margin-box')].map(x=>x.getBoundingClientRect());
+        const otherRail = [...document.querySelectorAll('.magazine-article-grid > aside, .article-margin-figure')]
+          .flatMap(e=>[...e.children]).map(e=>e.getBoundingClientRect());
+        const intersects=(r,s)=>r.left<s.right-1&&r.right>s.left+1&&r.top<s.bottom-1&&r.bottom>s.top+1;
+        const issues=[];
+        boxes.forEach((r,i)=>{
+          if (r.left<0 || r.right>innerWidth+1 || r.height<=0) issues.push('box outside viewport '+i);
+          if (innerWidth>=960 && r.left<article.right-1) issues.push('box inside main text '+i);
+          if (innerWidth<960 && (r.left<article.left-1 || r.right>article.right+1)) issues.push('box outside inline column '+i);
+          if (otherRail.some(s=>intersects(r,s))) issues.push('box overlaps other rail content '+i);
+          for(let j=i+1;j<boxes.length;j++) if(intersects(r,boxes[j])) issues.push('overlapping boxes '+i+' and '+j);
+        });
+        return issues;
+      `);
+      assert.deepEqual(issues,[],slug+' at '+width+'px: '+issues.join('; '));
+    }
+    console.log('Article box-outs: '+marginalRoutes.length+' routes at '+width+'px, no collisions.');
+  }
+
 } finally {
   if(session) await call('DELETE','/session/' + session).catch(()=>{});
   driver.kill();

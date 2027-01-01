@@ -2235,13 +2235,18 @@ footer > a:not(.footer-brand) {
     justify-content: start;
     column-gap: var(--correspondence-gap);
   }
-  .correspondence-margin-anchor { position: relative; height: 0; }
-  .correspondence-margin-box {
-    position: absolute;
-    top: 0;
-    left: calc(100% + var(--correspondence-gap));
-    box-sizing: border-box;
+  /* Keep marginalia in the same reading order but let the floats clear
+     each other. Negative outer margin places them on the right rail without
+     narrowing the text column; their actual height participates in clearance. */
+  .correspondence-margin-anchor {
+    float: right;
+    clear: right;
     width: var(--correspondence-rail);
+    margin: 0 calc(-1 * (var(--correspondence-rail) + var(--correspondence-gap))) 24px var(--correspondence-gap);
+  }
+  .correspondence-margin-box {
+    box-sizing: border-box;
+    width: 100%;
     margin: 0;
   }
 }
