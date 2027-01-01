@@ -11,7 +11,7 @@ This is the editorial desk's index of **what is displayed**, not the article pub
 | Seasonal art | The Unfinished Machine | 1 Jan | 0 | Seasonal, not weekly |
 | Class A cover | When the Playground Becomes the Workplace | 1 Jan | 0 | 8 Jan |
 | Class A lead 1 | Nobody’s Keeping Time (previously cover) | ~28 Dec | 4 | 4 Jan |
-| Class A lead 2 | The Ghost in the Drum Machine | ~26 Dec | 6 | 2 Jan — next |
+| Class A lead 2 (A−, third main feature) | The Anvil | ~1 Jan | 0 | 8 Jan |
 | Software Finds 1 | pdfimages — The picture is still inside the PDF | ~1 Jan | 0 | Daily shelf |
 | Software Finds 2 | Difftastic — The one number that changed | ~1 Jan | 0 | Daily shelf |
 | Software Finds 3 | pdfposter — A poster bigger than your printer | ~31 Dec (Field Notebook then Find) | 1 | Daily shelf |
@@ -26,7 +26,7 @@ This is the editorial desk's index of **what is displayed**, not the article pub
 | Editors' card 6 | The Smaller Square That Wasn't | 1 Jan | 0 | Daily rotation |
 | Editors' card 7 | Judy Malloy and the Novel With No Front Door | 1 Jan | 0 | Daily rotation |
 | Editors' card 8 | When the Tool Becomes the Teacher | 1 Jan | 0 | Daily rotation |
-| Editors' card 9 | The Anvil | ~1 Jan | 0 | Daily rotation |
+| Editors' card 9 | When AI Work Needs a Place to Live | 1 Jan | 0 | Daily rotation |
 | Comic | Everybody Loves Resolve #003: Human in the Loop | 31 Dec | 1 | 7 Jan |
 | From the Archive | Cynthia Solomon and the Computer That Wasn't the Lesson | ~1 Jan | 0 | 8 Jan |
 | Ctrl + Alt + Despise | No. 002: Neil Postman, Informing Ourselves to Death | 1 Jan | 0 | 8 Jan |
@@ -59,3 +59,5 @@ Masthead/wordmark, tagline, nav, issue strapline, footer, Readers' Corner/invita
 ## Reserved Ctrl + Alt + Despise ideas
 
 - Kevin KAL Kallaugher's *An AI Apology* (17 Dec 2026): he corrected a mistaken assumption that human writer Hank Kennedy was a bot; he had encountered an AI-generated account criticising AI cartoons which itself had an AI cartoon. Fair joke is the irony, not the honest correction. Original correction https://kaltoons.substack.com/p/an-ai-apology; independent contemporaneous report https://www.dailycartoonist.com/index.php/2026/11/22/ai-discusses-baltimore-suns-ai-cartoons/; actual AI-illustrated Noah Wire story https://tomorrowspublisher.today/news/baltimore-sun-s-ai-cartoons-sharpen-the-fight-over-authorship-and-accountability-955ce38c8209/index.html (AI-generated illustration disclosed). Hold for later; check freshness, attribution and original text before publication. No allegations of plagiarism beyond attributed claims.
+
+- 1 Jan late edition: Matthew explicitly selected The Anvil as the third principal feature (second A−), following Playground and Nobody’s Keeping Time. Promote with original SIMON art, displace The Ghost in the Drum Machine (no longer on front; canonical article remains), replace only the vacated lower card with When AI Work Needs a Place to Live, and preserve Anvil’s original exposure date. The third-slot override ends at the 8 Jan edition or earlier by editorial decision; ordinary ranking need not dictate a direct desk decision.

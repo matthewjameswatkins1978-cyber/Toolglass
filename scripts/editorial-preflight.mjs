@@ -167,8 +167,21 @@ for (let day = 0; day < 30; day++) {
   assert(edition.cards.every(({ article }) => !slugs.includes(article.slug)), 'A green card repeats a promoted pick');
   assert(new Set(edition.cards.map(({ article }) => article.slug)).size === edition.cards.length, 'Main editorial body contains a duplicate');
 }
+for (let day = 1; day <= 7; day++) {
+  const edition = frontPageEdition(new Date(Date.UTC(2027, 0, day, 23, 59)));
+  assert(edition.top[1]?.article.slug === anvilSlug, 'Anvil must be the third principal feature during the editorial override');
+  assert(edition.top[1].article.heroImage?.src === anvilArt, 'Anvil lead lost its original SIMON plate');
+  assert(edition.cards.every(({ article }) => article.slug !== anvilSlug), 'Promoted Anvil repeated in the lower cards');
+}
+assert(frontPageEdition(new Date('2027-01-08T00:00:00Z')).top[1]?.article.slug !== anvilSlug, 'Third lead override did not expire');
 const topOnPage = [...home.matchAll(/data-front-pick="(recent|editors)"/g)];
 assert(topOnPage.length === 2 && topOnPage[1].index < home.indexOf('Software Finds <'), 'Both desk slots must render above Software Finds');
+if (new Date().toISOString().slice(0, 10) >= '2027-01-01' && new Date().toISOString().slice(0, 10) <= '2027-01-07') {
+  const thirdSection = home.match(/<section[^>]*aria-labelledby="front-feature-the-anvil-ai-native-computer"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert(thirdSection?.includes(anvilArt) && home.indexOf(thirdSection) === home.lastIndexOf(thirdSection), 'Promoted Anvil missing or duplicated on the exported home');
+  assert(home.indexOf(thirdSection) < home.indexOf('Software Finds <'), 'Anvil is below the principal features');
+  assert(topOnPage[1].index >= home.indexOf(thirdSection) && topOnPage[1].index < home.indexOf(thirdSection) + thirdSection.length, 'Anvil is not the third principal feature');
+}
 console.log('Front-page desk: editorial cover, dated extensions, recent body and rotating fallbacks checked.');
 
 const pressFixture = pressCounter(new Date('2026-12-17T06:17:00Z'), [

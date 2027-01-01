@@ -53,6 +53,14 @@ export function selectFrontPageArticles<T extends { slug: string; publishedDate:
   };
 }
 
+// Direct desk instruction for the third of the three principal stories.
+// Dates are inclusive UTC edition days; ordinary selection resumes next week.
+const thirdLeadOverride = {
+  slug: 'the-anvil-ai-native-computer',
+  from: '2027-01-01',
+  through: '2027-01-07',
+} as const;
+
 const plates = [
   ['the-smaller-square-that-wasnt', 'Memory architecture feature summary', 'Read the feature', ['4F² / 6F²', 'AREA IS NOT THE WHOLE CELL', 'CAPACITOR PITCH', 'COMPLEXITY / COST / YIELD']],
   ['judy-malloy-and-the-novel-with-no-front-door', 'Judy Malloy profile summary', 'Read the profile', ['UNCLE ROGER', 'STORY AS RETRIEVAL SYSTEM', 'KEYWORDS / DATABASE / READER', 'SOFTWARE AS AUTHORSHIP']],
@@ -162,7 +170,12 @@ export function frontPageEdition(now = new Date()) {
   const cover = selected.cover ?? published(coverSlugs[wrap(day, coverSlugs.length)]);
   if (!cover.heroImage) throw new Error(`Missing artwork for cover: ${cover.slug}`);
   const excluded = new Set([cover.slug, archive.slug]);
-  const recent = selected.leads.filter(({ slug }) => !excluded.has(slug)).slice(0, 2);
+  const date = now.toISOString().slice(0, 10);
+  const thirdLead = date >= thirdLeadOverride.from && date <= thirdLeadOverride.through &&
+    !excluded.has(thirdLeadOverride.slug) ? published(thirdLeadOverride.slug) : undefined;
+  if (thirdLead) excluded.add(thirdLead.slug);
+  const ordinaryLeadCount = thirdLead ? 1 : 2;
+  const recent = selected.leads.filter(({ slug }) => !excluded.has(slug)).slice(0, ordinaryLeadCount);
   recent.forEach(({ slug }) => excluded.add(slug));
 
   // Put up to three recent B pieces first in the body; don't consume them as
@@ -172,21 +185,26 @@ export function frontPageEdition(now = new Date()) {
   const standby = plates.filter(([slug]) => !excluded.has(slug) && !bodySlugs.has(slug) && placement[slug]?.tier !== 'C');
   const top = [
     ...recent.map((article) => ({ article, fresh: true })),
-    ...Array.from({ length: 2 - recent.length }, (_, i) => ({
+    ...Array.from({ length: ordinaryLeadCount - recent.length }, (_, i) => ({
       article: published(standby[wrap(day * 2 + i, standby.length)][0]),
       fresh: false,
     })),
   ];
+  if (thirdLead) top.push({ article: thirdLead, fresh: false });
   top.forEach(({ article }) => excluded.add(article.slug));
-  const availablePlates = plates.filter(([slug]) => !excluded.has(slug) && !bodySlugs.has(slug) && placement[slug]?.tier !== 'C');
-  const start = wrap(day * 3, availablePlates.length);
+  // Keep the rotating shelf's original start even when today's third lead
+  // is promoted out of it; only its now-duplicate card needs replacing.
+  const rotationPlates = plates.filter(([slug]) => (!excluded.has(slug) || slug === thirdLead?.slug) && !bodySlugs.has(slug) && placement[slug]?.tier !== 'C');
+  const start = wrap(day * 3, rotationPlates.length);
+  const availablePlates = Array.from({ length: rotationPlates.length }, (_, i) =>
+    rotationPlates[(start + i) % rotationPlates.length]).filter(([slug]) => !excluded.has(slug));
   const cards = [
     ...body.map((article) => ({
       article, label: 'Publication details', action: 'Read the piece',
       plate: ['NEW ON TOOLGLASS', article.kicker, article.publishedDate, article.readingTime],
     })),
     ...Array.from({ length: Math.min(count - body.length, availablePlates.length) }, (_, i) => {
-      const [slug, label, action, plate] = availablePlates[(start + i) % availablePlates.length];
+      const [slug, label, action, plate] = availablePlates[i];
       return { article: published(slug), label, action, plate };
     }),
   ];
