@@ -968,11 +968,11 @@ footer > a:not(.footer-brand) {
   position: absolute;
   color: #c4ef66;
   background: #252b27;
-  font: 58px/0.85 var(--serif);
+  font: 58px/0.58 var(--serif);
   padding: 0 5px;
 }
 .anti-waffle-quote::before { content: "“"; top: -8px; left: 10px; }
-.anti-waffle-quote::after { content: "”"; bottom: -21px; right: 10px; }
+.anti-waffle-quote::after { content: "”"; bottom: -8px; right: 10px; }
 .method-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
