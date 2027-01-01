@@ -28,7 +28,7 @@ require.extensions['.ts'] = (module, filename) => {
 const { resolveComic, escalationComic, humanInTheLoopComic } = require('../../content/resolve-comic.ts');
 const { articles } = require('../../content/articles-all.ts');
 const articlePublishedAt = (article) => {
-  const publishedAt = new Date(article.publishedDate + ' 12:00:00 GMT');
+  const publishedAt = new Date(article.publishedDate + ' ' + (article.publishedTimeUTC ?? '12:00:00') + ' GMT');
   if (Number.isNaN(publishedAt.getTime())) {
     throw new Error('Invalid published date for article ' + article.slug + ': ' + article.publishedDate);
   }

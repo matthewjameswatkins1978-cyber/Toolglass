@@ -1,0 +1,57 @@
+// @print
+// @figure {"title":"Twenty-seven lines","question":"Rotate an affine slice of the Clebsch cubic's 27 straight lines.","caption":"The same 27 clipped lines are projected at each angle. Their apparent crossings can change, but their 3D geometry does not. Three colours distinguish the 15 paired lines and two groups of six pentagonal permutations.","alt":"Twenty-seven straight lines inside a circular field, in charcoal, cobalt, and rust.","stepMs":220,"controls":[{"name":"tilt","label":"Tilt (degrees)","values":[-30,0,30],"start":0},{"name":"angle","label":"Rotation (degrees)","values":[0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,225,240,255,270,285,300,315,330,345],"start":0}],"readouts":{"Lines":{"precision":0}}}
+type P={x:num,y:num,z:num}
+type Segment={a:P,b:P,f:num}
+type View={angle:num,tilt:num}
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn projection(p:P,v:View)->{x:num,y:num} {
+ let a=v.angle*math.pi()/180 let b=v.tilt*math.pi()/180
+ let X=p.x*cos(a)+p.z*sin(a) let Z=-p.x*sin(a)+p.z*cos(a)
+ let Y=p.y*cos(b)-Z*sin(b)
+ {x:340+280*X,y:340-280*Y}
+}
+fn stroke(s:Segment,v:View)->Mark {
+ let a=projection(s.a,v) let b=projection(s.b,v)
+ let c=if s.f==0 {"#2b3538"} else {if s.f==1 {"#224e94"} else {"#a94d33"}}
+ scene.line(a.x,a.y,b.x,b.y,c,2.0)
+}
+fn showLine(s:Segment,v:View)->list<Mark> {
+ let a=projection(s.a,v) let b=projection(s.b,v)
+ let c=if s.f==0 {"#2b3538"} else {if s.f==1 {"#224e94"} else {"#a94d33"}}
+ [stroke(s,v),scene.circle(a.x,a.y,3,"#f4efdf",c),scene.circle(b.x,b.y,3,"#f4efdf",c)]
+}
+fn lines()->list<Segment>{[
+{a:{x:-0.3101051041,y:0.6927462141,z:-0.6511048359},b:{x:0.5744751904,y:-0.1452660927,z:-0.8055284091},f:0},
+{a:{x:0.5893869585,y:0.6050311352,z:0.5353133088},b:{x:-0.3329462867,y:0.8482270673,z:-0.4118951474},f:0},
+{a:{x:0.6684020818,y:0.5302344027,z:0.5216225985},b:{x:0.7577717382,y:-0.1964223111,z:-0.6222541832},f:0},
+{a:{x:-0.7285143889,y:0.6741381376,z:0.1216739768},b:{x:0.7138814841,y:-0.6859495913,z:-0.1408771977},f:0},
+{a:{x:0.3082790957,y:0.9510703429,z:0.0207171892},b:{x:-0.9408270317,y:-0.3302432570,z:0.0760518744},f:0},
+{a:{x:0.9221659307,y:0.3759953499,z:-0.0907606365},b:{x:-0.2782689868,y:-0.9594549378,z:-0.0448619365},f:0},
+{a:{x:-0.6155740769,y:0.1714177213,z:0.7692103228},b:{x:0.3463465811,y:-0.7315486840,z:0.5872653308},f:0},
+{a:{x:-0.7725762280,y:0.1889988233,z:0.6061397666},b:{x:-0.7878448802,y:-0.4726336132,z:-0.3948644228},f:0},
+{a:{x:0.3415676768,y:-0.8421883799,z:0.4171933064},b:{x:-0.5115425135,y:-0.7329233759,z:-0.4484947960},f:0},
+{a:{x:0.1546507450,y:0.9797436405,z:-0.1272224270},b:{x:-0.1950708020,y:-0.5168270660,z:0.8335689330},f:0},
+{a:{x:-0.0365250971,y:0.5440872281,z:0.8382332644},b:{x:0.0191284453,y:-0.5426368374,z:-0.8397495848},f:0},
+{a:{x:-0.1663647056,y:-0.9830857462,z:0.0765845962},b:{x:0.1753343447,y:0.4827505030,z:-0.8580267009},f:0},
+{a:{x:0.9286191750,y:0.2515080478,z:-0.2727822020},b:{x:-0.3425009070,y:-0.3767928688,z:0.8606510691},f:0},
+{a:{x:0.6929515289,y:-0.1430145140,z:0.7066576451},b:{x:-0.6933884848,y:0.1300409531,z:-0.7087325022},f:0},
+{a:{x:-0.9453726015,y:-0.2465355835,z:0.2132858419},b:{x:0.3026628724,y:0.3636451051,z:-0.8809979700},f:0},
+{a:{x:0.3600314378,y:0.6268173465,z:0.6909973791},b:{x:-0.7510365774,y:-0.2465121780,z:-0.6125159634},f:1},
+{a:{x:0.7290050077,y:0.2799373354,z:0.6246493313},b:{x:-0.3314425958,y:-0.6435150293,z:-0.6899523264},f:2},
+{a:{x:-0.7846571831,y:0.4288253190,z:0.4476851022},b:{x:0.3762088746,y:-0.3587287481,z:-0.8542719520},f:2},
+{a:{x:0.5371947840,y:-0.8162049662,z:0.2126763200},b:{x:-0.5295221434,y:0.4934593215,z:-0.6900030417},f:1},
+{a:{x:-0.5099270388,y:-0.7208840705,z:-0.4693618774},b:{x:0.5776849741,y:-0.0726739811,z:-0.8130181813},f:1},
+{a:{x:-0.7779360980,y:-0.4648443043,z:-0.4227708601},b:{x:-0.2595912638,y:0.7002788204,z:-0.6649977063},f:2},
+{a:{x:0.5996488727,y:0.7237596626,z:0.3414574356},b:{x:-0.6177627802,y:0.0381924569,z:0.7854364924},f:2},
+{a:{x:0.7481719932,y:0.5848765935,z:0.3133018335},b:{x:0.2018291723,y:-0.7479127054,z:0.6323698051},f:1},
+{a:{x:-0.4164843319,y:0.3589415180,z:0.8352854530},b:{x:0.7678127408,y:-0.4386645566,z:-0.4669443241},f:1},
+{a:{x:0.5266505584,y:-0.5322352670,z:0.6628459926},b:{x:-0.5499603821,y:0.8052320488,z:-0.2216865482},f:2},
+{a:{x:0.2212852950,y:-0.8868729676,z:0.4055726292},b:{x:0.7881095852,y:-0.0948995237,z:-0.6081754370},f:2},
+{a:{x:-0.8056355443,y:0.0920557464,z:0.5852154384},b:{x:-0.2526338717,y:0.8757499170,z:-0.4113857189},f:1}
+]}
+on render(e:View)->list<action>{[
+ print.paper(680,680,"#f4efdf"),
+ print.layer("Registration",print.group([scene.circle(340,340,291,"none","#c7beab"),scene.circle(340,340,280,"none","#b9b2a1"),scene.text(32,35,"TOOLGLASS / TWENTY-SEVEN","#2b3538",16),scene.text(32,655,"CLEBSCH CUBIC / ORTHOGRAPHIC PROJECTION","#2b3538",16)])),
+ print.layer("27 projective lines",print.group(flatten(lines() |> map_ctx(e,showLine)))),
+ print.readout("Lines",27)
+]}
