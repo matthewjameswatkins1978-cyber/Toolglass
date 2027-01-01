@@ -2471,6 +2471,10 @@ footer > a:not(.footer-brand) {
   font-weight: 700;
   margin-block: .55rem;
 }
+.ctrl-alt-despise__art { margin: 1rem 0 0; max-width: 19rem; }
+.ctrl-alt-despise__art img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.ctrl-alt-despise__art figcaption { font: 400 .65rem/1.35 var(--mono); margin-top: .35rem; }
+.ctrl-alt-despise__byline { font: 400 .75rem/1.4 var(--mono); }
 .ctrl-alt-despise .read-link { display: inline-block; margin: 0; }
 @media (max-width: 670px) {
   .ctrl-alt-despise { grid-template-columns: minmax(0, 1fr); }

@@ -1,4 +1,5 @@
 import { ctrlAltDespise as edition } from '@/content/ctrl-alt-despise';
+import { sitePath } from '@/lib/utils';
 
 export default function CtrlAltDespise() {
   return (
@@ -10,15 +11,20 @@ export default function CtrlAltDespise() {
         <div className="ctrl-alt-despise__keys" aria-hidden="true">
           <span>Ctrl</span><span>Alt</span><span>!</span>
         </div>
+        <figure className="ctrl-alt-despise__art">
+          <img src={sitePath(edition.art)} alt={edition.artAlt} width={440} height={300} loading="lazy" />
+          <figcaption>{edition.artCredit}</figcaption>
+        </figure>
       </header>
       <div className="ctrl-alt-despise__copy">
         <figure>
           <blockquote cite={edition.source}>“{edition.headline}”</blockquote>
-          <figcaption>{edition.author} · Substack headline · <time dateTime={edition.date}>{edition.dateLabel}</time></figcaption>
+          <figcaption>{edition.author} · {edition.sourceLabel} · <time dateTime={edition.date}>{edition.dateLabel}</time></figcaption>
         </figure>
-        <p>{edition.context}</p>
+        {edition.context.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <p className="ctrl-alt-despise__reply">{edition.reply}</p>
-        <a className="read-link" href={edition.source}>Read the original and see the illustration ↗</a>
+        <p className="ctrl-alt-despise__byline">— {edition.byline}</p>
+        <a className="read-link" href={edition.source}>Read the original speech ↗</a>
       </div>
     </aside>
   );

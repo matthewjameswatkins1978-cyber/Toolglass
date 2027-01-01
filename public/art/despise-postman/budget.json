@@ -1,0 +1,154 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Desk and reflection rays",
+      "marks": 41,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 23.25,
+        "y1": 120.675,
+        "x2": 417.75,
+        "y2": 268.35
+      },
+      "svgBytes": 4826
+    },
+    {
+      "name": "Beige monitor",
+      "marks": 29,
+      "points": 35,
+      "masked": false,
+      "bounds": {
+        "x1": 44.25,
+        "y1": 71.25,
+        "x2": 217.75,
+        "y2": 252.75
+      },
+      "svgBytes": 3518
+    },
+    {
+      "name": "Mirror",
+      "marks": 34,
+      "points": 127,
+      "masked": false,
+      "bounds": {
+        "x1": 246.25,
+        "y1": 39.25,
+        "x2": 397.75,
+        "y2": 255.75
+      },
+      "svgBytes": 6191
+    },
+    {
+      "name": "Engraved brain",
+      "marks": 14,
+      "points": 621,
+      "masked": false,
+      "bounds": {
+        "x1": 272.99762113580096,
+        "y1": 102.76718718781069,
+        "x2": 369.6310416336564,
+        "y2": 184.36751255864428
+      },
+      "svgBytes": 11140
+    }
+  ],
+  "functionsInclusive": {
+    "arc": {
+      "fuel": 19045,
+      "allocations": 1131,
+      "calls": 13
+    },
+    "pt": {
+      "fuel": 17835,
+      "allocations": 615,
+      "calls": 615
+    },
+    "folds": {
+      "fuel": 13473,
+      "allocations": 792,
+      "calls": 9
+    },
+    "lobe": {
+      "fuel": 5289,
+      "allocations": 129,
+      "calls": 129
+    },
+    "seg": {
+      "fuel": 2668,
+      "allocations": 276,
+      "calls": 92
+    },
+    "mirrorEdge": {
+      "fuel": 1856,
+      "allocations": 87,
+      "calls": 29
+    },
+    "groundRule": {
+      "fuel": 1408,
+      "allocations": 96,
+      "calls": 32
+    },
+    "row": {
+      "fuel": 528,
+      "allocations": 36,
+      "calls": 12
+    },
+    "vent": {
+      "fuel": 405,
+      "allocations": 27,
+      "calls": 9
+    },
+    "rays": {
+      "fuel": 308,
+      "allocations": 21,
+      "calls": 7
+    },
+    "ink": {
+      "fuel": 52,
+      "allocations": 0,
+      "calls": 52
+    },
+    "blue": {
+      "fuel": 14,
+      "allocations": 0,
+      "calls": 14
+    },
+    "cream": {
+      "fuel": 2,
+      "allocations": 0,
+      "calls": 2
+    },
+    "paper": {
+      "fuel": 1,
+      "allocations": 0,
+      "calls": 1
+    }
+  },
+  "fuelUsed": 44008,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 3092,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 3,
+  "actionCount": 5,
+  "marks": 118,
+  "points": 783,
+  "svgBytes": 25824,
+  "svgChars": 25824,
+  "bounds": {
+    "x1": 23.25,
+    "y1": 39.25,
+    "x2": 417.75,
+    "y2": 268.35
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}
