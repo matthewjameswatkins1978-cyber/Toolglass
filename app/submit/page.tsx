@@ -68,6 +68,14 @@ export default function SubmitSoftware() {
           <p>
             <strong>AI assistance is welcome. Intellectual absenteeism is not.</strong>
           </p>
+          <section className="independence-callout" aria-labelledby="anti-waffle-prompt">
+            <h3 id="anti-waffle-prompt"><strong>The Toolglass Anti-Waffle Prompt</strong></h3>
+            <p>Working with an AI? Here’s a little something to give it before you send us a story. Entirely optional.</p>
+            <blockquote>
+              <p>Help me tell a true, interesting story about my subject. Ask me questions about what actually happened before you start writing. Find the moment something surprised me, went wrong or changed my understanding. Explain enough of the technical detail for the reader to learn something. Don’t invent experiences, turn it into a sales pitch or lecture the reader about the state of the world. Keep my voice, and challenge me if my claims aren’t supported.</p>
+              <p>And most importantly: make me read the bloody thing before I send it.</p>
+            </blockquote>
+          </section>
           <h2>Pitch an article</h2>
           <p>
             An overlooked piece of engineering, a strange subject worth taking
