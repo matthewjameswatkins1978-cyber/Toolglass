@@ -1,0 +1,190 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Printed field",
+      "marks": 307,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 17.25,
+        "y1": 17.25,
+        "x2": 882.75,
+        "y2": 582.75
+      },
+      "svgBytes": 34435
+    },
+    {
+      "name": "Forged body",
+      "marks": 206,
+      "points": 59,
+      "masked": false,
+      "bounds": {
+        "x1": 73.25,
+        "y1": 119.25,
+        "x2": 725.75,
+        "y2": 455.75
+      },
+      "svgBytes": 25697
+    },
+    {
+      "name": "Bounded memory",
+      "marks": 105,
+      "points": 136,
+      "masked": false,
+      "bounds": {
+        "x1": 244,
+        "y1": 119,
+        "x2": 726,
+        "y2": 244.2
+      },
+      "svgBytes": 13415
+    },
+    {
+      "name": "Proposal and verification",
+      "marks": 18,
+      "points": 21,
+      "masked": false,
+      "bounds": {
+        "x1": 39.25,
+        "y1": 107.25,
+        "x2": 735.1,
+        "y2": 403.75
+      },
+      "svgBytes": 2173
+    },
+    {
+      "name": "Measured receipt",
+      "marks": 12,
+      "points": 12,
+      "masked": false,
+      "bounds": {
+        "x1": 729.25,
+        "y1": 245.25,
+        "x2": 845.75,
+        "y2": 419.75
+      },
+      "svgBytes": 1497
+    },
+    {
+      "name": "Impression",
+      "marks": 87,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 36,
+        "y1": 30.4,
+        "x2": 827.4,
+        "y2": 570.6
+      },
+      "svgBytes": 10243
+    }
+  ],
+  "functionsInclusive": {
+    "l": {
+      "fuel": 12528,
+      "allocations": 1296,
+      "calls": 432
+    },
+    "stipple": {
+      "fuel": 9450,
+      "allocations": 675,
+      "calls": 225
+    },
+    "cell": {
+      "fuel": 5577,
+      "allocations": 594,
+      "calls": 33
+    },
+    "tick": {
+      "fuel": 4056,
+      "allocations": 234,
+      "calls": 78
+    },
+    "live": {
+      "fuel": 3660,
+      "allocations": 360,
+      "calls": 20
+    },
+    "poly": {
+      "fuel": 3494,
+      "allocations": 878,
+      "calls": 46
+    },
+    "upperhatch": {
+      "fuel": 3388,
+      "allocations": 231,
+      "calls": 77
+    },
+    "arm": {
+      "fuel": 2816,
+      "allocations": 192,
+      "calls": 64
+    },
+    "stemhatch": {
+      "fuel": 2805,
+      "allocations": 153,
+      "calls": 51
+    },
+    "gridrow": {
+      "fuel": 2640,
+      "allocations": 99,
+      "calls": 33
+    },
+    "gridcol": {
+      "fuel": 2640,
+      "allocations": 99,
+      "calls": 33
+    },
+    "pending": {
+      "fuel": 2379,
+      "allocations": 234,
+      "calls": 13
+    },
+    "topx": {
+      "fuel": 2376,
+      "allocations": 0,
+      "calls": 264
+    },
+    "foot": {
+      "fuel": 1980,
+      "allocations": 135,
+      "calls": 45
+    },
+    "topy": {
+      "fuel": 1320,
+      "allocations": 0,
+      "calls": 264
+    },
+    "sidehatch": {
+      "fuel": 1272,
+      "allocations": 72,
+      "calls": 24
+    }
+  },
+  "fuelUsed": 76130,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 4806,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 3,
+  "actionCount": 7,
+  "marks": 735,
+  "points": 228,
+  "svgBytes": 87611,
+  "svgChars": 87610,
+  "bounds": {
+    "x1": 17.25,
+    "y1": 17.25,
+    "x2": 882.75,
+    "y2": 582.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

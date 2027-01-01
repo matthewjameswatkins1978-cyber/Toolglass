@@ -1,0 +1,61 @@
+// @print
+// THE ANVIL / A SMALL WORLD THAT CAN BE MEASURED.
+// Symbolic 32x32 byte arena; no representation of actual hardware.
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn paper()->text {"#f3eddd"}
+fn ink()->text {"#262d31"}
+fn blue()->text {"#264c81"}
+fn rust()->text {"#ae4e36"}
+fn pale()->text {"#d9d4c5"}
+fn mid()->text {"#999e9b"}
+fn poly(p:list<num>,f:text,s:text)->Mark {scene.polygon(print.points(p),f,s)}
+fn l(x:num,y:num,a:num,b:num,c:text,w:num)->Mark {scene.line(x,y,a,b,c,w)}
+fn arm(i:num)->Mark {l(56+i*12,95,56+i*12,477,"#e3dcc9",0.5)}
+fn ground(i:num)->Mark {l(40,482+i*5,860,482+i*5,"#d1c5ae",0.6)}
+fn topx(a:num,b:num)->num {245+a*12.5+b*2.5}
+fn topy(a:num,b:num)->num {220-b*3.125}
+fn gridrow(i:num)->Mark {l(topx(0,i),topy(0,i),topx(32,i),topy(32,i),blue(),if i%8==0 {1.35} else {0.5})}
+fn gridcol(i:num)->Mark {l(topx(i,0),topy(i,0),topx(i,32),topy(i,32),blue(),if i%8==0 {1.35} else {0.5})}
+fn cell(a:num,b:num,c:text)->Mark {poly([topx(a,b),topy(a,b),topx(a+1,b),topy(a+1,b),topx(a+1,b+1),topy(a+1,b+1),topx(a,b+1),topy(a,b+1)],c,"none")}
+fn live(i:num)->Mark {cell(5+i%7,7+floor(i/7),blue())}
+fn pending(i:num)->Mark {cell(19+i%5,21+floor(i/5),rust())}
+fn upperhatch(i:num)->Mark {l(253+i*4.7,263,260+i*4.7,249,"#5f6b6c",0.9)}
+fn sidehatch(i:num)->Mark {l(650+i*3,218-i*3.75,650+i*3,255-i*3.75,ink(),0.65)}
+fn stemhatch(i:num)->Mark {
+ let x=371+i*3.1
+ l(x,292+abs(x-451)*0.15,x,399-abs(x-451)*0.13,"#5e686a",0.85)
+}
+fn foot(i:num)->Mark {l(300+i*6.1,425,314+i*6.1,452,"#5e686a",0.8)}
+fn ring(i:num)->Mark {scene.circle(450,307,160+i*12,"none","#dcd3be")}
+fn receiptline(i:num)->Mark {
+ let y=291+i*15
+ l(740,y,828-i%3*8,y,if i%4==0 {blue()} else {"#777e7a"},if i%4==0 {2.0} else {0.7})
+}
+fn stipple(i:num)->Mark {
+ let x=57+(i*73)%789
+ let y=96+(i*137)%370
+ scene.circle(x,y,0.55,"#c8baa0","none")
+}
+fn tick(i:num)->Mark {l(57+i*10,531,57+i*10,if i%5==0 {538} else {534},ink(),0.8)}
+on render(e:{seed:num})->list<action>{[
+ print.paper(900,600,paper()),
+ print.layer("Printed field",print.group(flatten([[scene.rect(18,18,864,564,"none",ink()),l(36,82,864,82,ink(),1),l(36,547,864,547,ink(),1)],0..64 |> map(arm),0..10 |> map(ground),0..5 |> map(ring),0..225 |> map(stipple)]))),
+ print.layer("Forged body",print.group(flatten([[poly([219,420,607,420,646,401,258,401],pale(),ink()),poly([607,420,646,401,646,434,607,455],mid(),ink()),scene.rect(219,420,388,35,"#bec1b7",ink()),
+ poly([245,246,645,246,611,288,535,307,521,375,551,402,592,420,285,420,335,398,371,376,365,313,315,286,252,273,198,258,120,222,74,204,130,200,209,210], "#aab0a9",ink()),
+ poly([645,246,725,146,725,184,689,228,650,289,568,309,555,375,592,399,646,401,607,420,551,402,521,375,535,307,611,288],"#758280",ink()),
+ poly([74,204,130,200,209,210,245,220,245,246,198,258,120,222],"#c8cabe",ink()),
+ poly([245,220,645,220,725,120,325,120],"#e7e4d5",ink()),
+ poly([245,220,645,220,645,246,245,246],"#d2d5ca",ink()),
+ poly([645,220,725,120,725,146,645,246],"#9aa6a5",ink())],0..77 |> map(upperhatch),0..24 |> map(sidehatch),0..51 |> map(stemhatch),0..45 |> map(foot)]))),
+ print.layer("Bounded memory",print.group(flatten([[poly([245,220,645,220,725,120,325,120],"#dfdfcf",blue())],0..33 |> map(gridrow),0..33 |> map(gridcol),0..20 |> map(live),0..13 |> map(pending),[l(245,220,645,220,ink(),2),l(645,220,725,120,ink(),2),l(725,120,325,120,ink(),2),l(325,120,245,220,ink(),2),scene.text(379,241,"32 × 32 / 1,024 BYTES",blue(),16)]]))),
+ print.layer("Proposal and verification",print.group([
+ scene.rect(44,108,189,59,paper(),ink()),scene.text(57,130,"01  PROPOSE",rust(),18),scene.text(57,151,"temporary journal",ink(),12),
+ scene.polyline(print.points([233,144,267,144,267,196,296,196]),rust(),2.4),poly([296,196,284,190,284,202],rust(),rust()),
+ scene.rect(40,291,197,91,paper(),ink()),scene.text(54,314,"02  VERIFY",blue(),18),scene.text(54,338,"Check the boundary.",ink(),13),scene.text(54,358,"Commit or discard.",ink(),13),scene.polyline(print.points([237,331,285,331,285,302,365,302]),blue(),2.3),poly([365,302,353,296,353,308],blue(),blue()),
+ scene.circle(452,354,49,paper(),ink()),scene.circle(452,354,39,"none",blue()),scene.circle(452,354,29,"none",blue()),
+ l(430,354,445,368,blue(),4),l(445,368,475,335,blue(),4),
+ scene.polyline(print.points([501,354,693,354,693,267,734,267]),blue(),2.2),poly([734,267,722,261,722,273],blue(),blue())
+ ])),
+ print.layer("Measured receipt",print.group(flatten([[poly([730,246,845,246,845,419,833,412,821,419,809,412,797,419,785,412,773,419,761,412,749,419,730,412],paper(),ink()),scene.text(740,269,"03  EVIDENCE",blue(),14),l(740,279,835,279,ink(),1)],0..7 |> map(receiptline),[scene.text(740,399,"MEASURED",blue(),12),l(734,405,839,405,rust(),1.5)]]))),
+ print.layer("Impression",print.group(flatten([[scene.text(36,60,"THE ANVIL",ink(),37),scene.text(450,58,"A ONE-KILOBYTE UNIVERSE",blue(),19),scene.text(36,507,"A small world that refuses to guess.",ink(),21),scene.rect(636,491,12,12,rust(),"none"),scene.text(653,502,"proposed",ink(),12),scene.rect(749,491,12,12,blue(),"none"),scene.text(766,502,"committed",ink(),12),scene.text(36,568,"TOOLGLASS / ORIGINAL SIMON ENGRAVING",blue(),13),scene.text(673,568,"PIP / STUDY 01",ink(),13)],0..78 |> map(tick)])))
+]}
