@@ -2,23 +2,23 @@ type Pick = { name: string; href: string; line: string };
 
 // One checked rotation at a time. Previous selections go in the editorial queue.
 export const threeOfTheBest = {
-  date: '2026-12-26',
-  label: '26 December 2026',
+  date: '2027-01-01',
+  label: '1 January 2027',
   picks: [
     {
-      name: 'Roughly Here',
-      href: 'https://roughlyhere.com/',
-      line: 'How far can a stopwatch and the speed of light take you? This experimental globe guesses your location from network delays. Requires WebGL.',
+      name: 'Got Papers?',
+      href: 'https://gotpapers.scene.org/?page_id=709',
+      line: 'Before the demoscene had the web, it had the post: explore its letters, disk covers, stickers and other surviving paper treasures.',
     },
     {
-      name: 'BBC Computer Literacy Project',
-      href: 'https://clp.bbcrewind.co.uk/',
-      line: 'Rediscover the programmes that taught a generation to use a computer, with searchable clips and a BBC Micro software archive.',
+      name: 'The Secret Life of Machines',
+      href: 'https://www.secretlifeofmachines.com/',
+      line: 'Tim Hunkin’s illustrated companion to the television series makes the machinery behind fax machines, fridges and photocopiers fascinating again.',
     },
     {
-      name: 'Computer Christmas Cards',
-      href: 'https://www.vam.ac.uk/blog/digital/seasons-greetings-cards-digital-art-from-patric-princes-personal-collection',
-      line: 'The V&A opens Patric Prince’s collection of festive greetings from pioneering computer artists, including Vera Molnar.',
+      name: 'The Computer Arts Society',
+      href: 'https://computer-arts-society.com/',
+      line: 'An excellent doorway into the history of computer art and the people still making it, with exhibitions, archive material and talks.',
     },
   ] satisfies [Pick, Pick, Pick],
 };
