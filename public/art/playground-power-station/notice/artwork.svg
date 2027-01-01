@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="290" viewBox="0 0 500 290">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Scale">
+<line data-el="0" x1="150" y1="61" x2="150" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="1" x1="177" y1="61" x2="177" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="2" x1="204" y1="61" x2="204" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="3" x1="231" y1="61" x2="231" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="4" x1="258" y1="61" x2="258" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="5" x1="285" y1="61" x2="285" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="6" x1="312" y1="61" x2="312" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="7" x1="339" y1="61" x2="339" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="8" x1="366" y1="61" x2="366" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="9" x1="393" y1="61" x2="393" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="10" x1="420" y1="61" x2="420" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="11" x1="447" y1="61" x2="447" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<line data-el="12" x1="474" y1="61" x2="474" y2="246" fill="none" stroke="#c5bcaa" stroke-width="0.65" opacity="1"/>
+<rect data-el="13" x="8" y="8" width="484" height="274" fill="none" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<text data-el="14" x="16" y="34" font-size="24" font-family="serif" fill="#303232" opacity="1">TIME TO ADAPT</text>
+<text data-el="15" x="150" y="52" font-size="11" font-family="serif" fill="#303232" opacity="1">0</text>
+<text data-el="16" x="299" y="52" font-size="11" font-family="serif" fill="#303232" opacity="1">6 mo</text>
+<text data-el="17" x="451" y="52" font-size="11" font-family="serif" fill="#303232" opacity="1">12 mo</text>
+</g>
+<g data-layer="Written arrangements">
+<text data-el="0" x="16" y="88" font-size="15" font-family="serif" fill="#303232" opacity="1">Google Cloud</text>
+<rect data-el="1" x="150" y="71" width="324" height="24" fill="#254d83" stroke="none" stroke-width="1.5" opacity="1"/>
+<text data-el="2" x="155" y="88" font-size="13" font-family="serif" fill="#f4efdf" opacity="1">12 months</text>
+<text data-el="3" x="16" y="133" font-size="15" font-family="serif" fill="#303232" opacity="1">AWS sunset</text>
+<rect data-el="4" x="150" y="116" width="324" height="24" fill="#254d83" stroke="none" stroke-width="1.5" opacity="1"/>
+<text data-el="5" x="155" y="133" font-size="13" font-family="serif" fill="#f4efdf" opacity="1">12 months</text>
+<text data-el="6" x="16" y="178" font-size="15" font-family="serif" fill="#303232" opacity="1">OpenAI API</text>
+<rect data-el="7" x="150" y="161" width="162" height="24" fill="#254d83" stroke="none" stroke-width="1.5" opacity="1"/>
+<text data-el="8" x="155" y="178" font-size="13" font-family="serif" fill="#f4efdf" opacity="1">6 months</text>
+<text data-el="9" x="16" y="223" font-size="15" font-family="serif" fill="#303232" opacity="1">Anthropic API</text>
+<rect data-el="10" x="150" y="206" width="54" height="24" fill="#254d83" stroke="none" stroke-width="1.5" opacity="1"/>
+<text data-el="11" x="155" y="223" font-size="13" font-family="serif" fill="#f4efdf" opacity="1">60 days</text>
+</g>
+<g data-layer="Caveat">
+<line data-el="0" x1="16" y1="254" x2="484" y2="254" fill="none" stroke="#303232" stroke-width="1" opacity="1"/>
+<text data-el="1" x="16" y="270" font-size="12" font-family="serif" fill="#303232" opacity="1">Selected service policies; different scopes and exceptions.</text>
+</g>
+</svg>

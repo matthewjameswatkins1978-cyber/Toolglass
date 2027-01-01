@@ -1,0 +1,165 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Border and bust",
+      "marks": 7,
+      "points": 32,
+      "masked": false,
+      "bounds": {
+        "x1": 7.25,
+        "y1": 7.25,
+        "x2": 492.75,
+        "y2": 312.75
+      },
+      "svgBytes": 982
+    },
+    {
+      "name": "Hair and face",
+      "marks": 9,
+      "points": 66,
+      "masked": false,
+      "bounds": {
+        "x1": 45.25,
+        "y1": 17.25,
+        "x2": 195.75,
+        "y2": 220.75
+      },
+      "svgBytes": 1359
+    },
+    {
+      "name": "Engraved hair, beard and cloth",
+      "marks": 100,
+      "points": 1292,
+      "masked": false,
+      "bounds": {
+        "x1": 26.7,
+        "y1": 38.22860531757807,
+        "x2": 205.425,
+        "y2": 269.3
+      },
+      "svgBytes": 28392
+    },
+    {
+      "name": "Spectacles and expression",
+      "marks": 11,
+      "points": 22,
+      "masked": false,
+      "bounds": {
+        "x1": 47.5,
+        "y1": 94.25,
+        "x2": 192.5,
+        "y2": 128.75
+      },
+      "svgBytes": 1363
+    },
+    {
+      "name": "Shared computer",
+      "marks": 73,
+      "points": 12,
+      "masked": false,
+      "bounds": {
+        "x1": 247.25,
+        "y1": 37,
+        "x2": 459.75,
+        "y2": 283
+      },
+      "svgBytes": 8524
+    },
+    {
+      "name": "Caption",
+      "marks": 3,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 17.5,
+        "y1": 286.5,
+        "x2": 482.5,
+        "y2": 307
+      },
+      "svgBytes": 387
+    }
+  ],
+  "functionsInclusive": {
+    "beard": {
+      "fuel": 10294,
+      "allocations": 2280,
+      "calls": 40
+    },
+    "hair": {
+      "fuel": 9084,
+      "allocations": 2052,
+      "calls": 36
+    },
+    "rack": {
+      "fuel": 1608,
+      "allocations": 150,
+      "calls": 6
+    },
+    "poly": {
+      "fuel": 1535,
+      "allocations": 405,
+      "calls": 15
+    },
+    "terminal": {
+      "fuel": 915,
+      "allocations": 111,
+      "calls": 3
+    },
+    "jacket": {
+      "fuel": 912,
+      "allocations": 84,
+      "calls": 12
+    },
+    "stroke": {
+      "fuel": 394,
+      "allocations": 96,
+      "calls": 6
+    },
+    "k": {
+      "fuel": 138,
+      "allocations": 0,
+      "calls": 138
+    },
+    "b": {
+      "fuel": 22,
+      "allocations": 0,
+      "calls": 22
+    },
+    "p": {
+      "fuel": 13,
+      "allocations": 0,
+      "calls": 13
+    },
+    "g": {
+      "fuel": 12,
+      "allocations": 0,
+      "calls": 12
+    }
+  },
+  "fuelUsed": 43235,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 7071,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 2,
+  "actionCount": 7,
+  "marks": 203,
+  "points": 1424,
+  "svgBytes": 41158,
+  "svgChars": 41156,
+  "bounds": {
+    "x1": 7.25,
+    "y1": 7.25,
+    "x2": 492.75,
+    "y2": 312.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

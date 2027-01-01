@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Distribution lines">
+<polyline data-el="0" points="600,475 600,505 94,505 94,564" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="1" points="600,475 600,512 185,512 185,579" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="2" points="600,475 600,519 276,519 276,594" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="3" points="600,475 600,526 367,526 367,564" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="4" points="600,475 600,505 458,505 458,579" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="5" points="600,475 600,512 549,512 549,594" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="6" points="600,475 600,519 640,519 640,564" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="7" points="600,475 600,526 731,526 731,579" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="8" points="600,475 600,505 822,505 822,594" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="9" points="600,475 600,512 913,512 913,564" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="10" points="600,475 600,519 1004,519 1004,579" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<polyline data-el="11" points="600,475 600,526 1095,526 1095,594" fill="none" stroke="#254d83" stroke-width="1.8" opacity="1"/>
+<line data-el="12" x1="45" y1="531" x2="1155" y2="531" fill="none" stroke="#254d83" stroke-width="2" opacity="1"/>
+<line data-el="13" x1="600" y1="531" x2="600" y2="480" fill="none" stroke="#254d83" stroke-width="4" opacity="1"/>
+<circle data-el="14" cx="600" cy="531" r="5" fill="#f4efdf" stroke="#254d83" stroke-width="1.5" opacity="1"/>
+</g>
+</svg>

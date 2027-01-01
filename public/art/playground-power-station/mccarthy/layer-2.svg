@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Hair and face">
+<polygon data-el="0" points="51,101 46,67 56,41 79,23 122,18 159,24 183,43 195,72 184,103 168,99 151,69 91,62 71,98" fill="#f4efdf" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="1" points="60,94 70,66 100,56 147,62 176,87 179,118 175,148 160,174 136,192 111,196 82,173 66,150" fill="#e8dac4" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="2" points="60,109 49,105 47,120 57,133 65,129" fill="#e8dac4" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="3" points="178,108 188,105 192,118 184,132 176,129" fill="#e8dac4" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="4" points="65,139 78,146 91,133 106,127 121,130 135,125 153,136 167,144 176,137 170,172 154,204 129,220 105,214 84,199 69,177" fill="#f4efdf" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polyline data-el="5" points="119,104 114,123 110,131 123,135 133,130" fill="none" stroke="#303232" stroke-width="1.4" opacity="1"/>
+<polyline data-el="6" points="92,151 111,148 123,149 140,150 150,155" fill="none" stroke="#303232" stroke-width="2" opacity="1"/>
+<polyline data-el="7" points="78,91 91,85 103,87" fill="none" stroke="#303232" stroke-width="2" opacity="1"/>
+<polyline data-el="8" points="137,87 151,84 166,91" fill="none" stroke="#303232" stroke-width="2" opacity="1"/>
+</g>
+</svg>

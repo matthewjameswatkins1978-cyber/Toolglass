@@ -12,7 +12,9 @@ import { threeOfTheBest } from '@/content/three-of-the-best';
 import { humanInTheLoopComic as comic } from '@/content/resolve-comic';
 import { frontPageEdition } from '@/content/front-page-edition';
 
-const atlas = reviews.find((review) => review.slug === 'atlas')!;
+// A dated rediscovery shelf; these are archive selections, not newly reported signals.
+const radarPicks = ['sova', 'archprint', 'pad-local'].map((slug) => radarEntries.find((entry) => entry.slug === slug)!);
+const radarArchive = radarEntries.find((entry) => entry.slug === 'gpty')!;
 
 export const metadata = { title: 'Independent UK computing magazine', alternates: { canonical: publicSiteUrl + '/' } };
 
@@ -170,11 +172,11 @@ export default function Home() {
       </section>
       <CtrlAltDespise />
       <section className="radar-pulse" aria-labelledby="radar-pulse-heading">
-        <div className="section-title"><h2 id="radar-pulse-heading">Latest from Radar <i>/ fresh signals</i></h2><a href={sitePath('/radar')}>Open the observatory ↗</a></div>
-        <div className="radar-pulse-grid">{radarEntries.slice(0, 3).map((entry) => <a href={sitePath(`/radar/${entry.slug}`)} key={entry.slug}><span className="eyebrow">{entry.status} / {entry.category}</span><h3>{entry.headline}</h3><p>{entry.standfirst}</p><span className="story-arrow">↗</span></a>)}</div>
+        <div className="section-title"><h2 id="radar-pulse-heading">From Radar <i>/ archive selections</i></h2><a href={sitePath('/radar')}>Open the observatory ↗</a></div>
+        <div className="radar-pulse-grid">{radarPicks.map((entry) => <a href={sitePath(`/radar/${entry.slug}`)} key={entry.slug}><span className="eyebrow">{entry.status} / {new Date(entry.publishedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span><h3>{entry.headline}</h3><p>{entry.standfirst}</p><span className="story-arrow">↗</span></a>)}</div>
         <p className="radar-archive">
-          <a href={sitePath('/reviews/atlas/')}>{atlas.name}: what if “done” had to be proved? ↗</a>
-          <span>From the Radar archive · {atlas.evidenceStatus}</span>
+          <a href={sitePath(`/radar/${radarArchive.slug}`)}>{radarArchive.name}: an agent-aware terminal ↗</a>
+          <span>From the Radar archive · 13 September 2026 · {radarArchive.status}</span>
         </p>
       </section>
       <section className="notebook-feature" aria-labelledby="field-notebook-title">
@@ -231,34 +233,33 @@ export default function Home() {
           </h2>
           <p>Three small projects worth a look. Stars are GitHub snapshots, not scores.</p>
           {[
-            ['Glyphbooth', '8', 'https://github.com/mrsarac/glyphbooth', 'Video and music in ASCII, braille and halftone.'],
-            ['ImWeb', '15', 'https://github.com/imweb-project/ImWeb', 'A browser revival of STEIM’s live video instrument.'],
-            ['Kurvengefahr', '24', 'https://github.com/tibordp/kurvengefahr', 'A pen-plotter workshop with a Logo turtle inside.'],
+            ['OpenTrailPaper', '304', 'https://github.com/RaemondBW/OpenTrailPaper', 'A DIY e-paper bicycle GPS head unit.'],
+            ['Patternflow', '392', 'https://github.com/engmung/Patternflow', 'An open-source LED synthesizer with physical controls; flashing-light warning.'],
+            ['ChronDB', '100', 'https://github.com/avelino/chrondb', 'A Git-backed key/value database with a sense of history.'],
           ].map(([name, stars, href, note]) => (
             <a className="index-row" key={href} href={href}>
               <span>{name}<small>{note}</small></span>
               <span>{stars}★ ↗</span>
             </a>
           ))}
-          <p className="review-meta">Checked 17 December 2026 · Scout picks, not tested</p>
+          <p className="review-meta">Checked 1 January 2027 · Scout picks, not tested</p>
         </div>
       </section>
       <section className="oddware" id="oddware" aria-labelledby="oddware-title">
         <div>
-          <p className="eyebrow">ODDWARE / FIELD NOTE 002</p>
-          <h2 id="oddware-title">A clock made out of noise.</h2>
+          <p className="eyebrow">ODDWARE / FIELD NOTE 003</p>
+          <h2 id="oddware-title">A calculator with a crank.</h2>
           <p>
-            Niels Leenheer’s Web Audio Oscilloscope turns the left and right channels into X and Y
-            coordinates. We selected Clock and switched the browser scope to X/Y: two wiggly lines
-            became a green clock face. No physical oscilloscope required for the demo.
+            Robert Cailliau’s SVG simulation of the Curta II makes arithmetic wonderfully tangible.
+            We slid one digit to 7, turned the crank twice and watched the result climb from 0 to 7 to 14.
+            A third register counted the two turns.
           </p>
-          <a className="read-link" href="https://scope.nielsleenheer.com/">Try the browser scope ↗</a>
+          <a className="read-link" href="https://www.sliderulemuseum.com/VirtualSR/Curta_Simulator.shtml">Turn the crank ↗</a>
           <p className="oddware-note">
-            Browser demo only; no hardware tested. If you route the signal to speakers or headphones,
-            turn the volume down first. <a href="https://github.com/NielsLeenheer/WebAudioOscilloscope">Source ↗</a>
+            Desktop browser simulation at the International Slide Rule Museum; no physical calculator or mobile test.
           </p>
         </div>
-        <div className="oddware-mark" aria-hidden="true"><span>∿</span><span>◷</span></div>
+        <div className="oddware-mark" aria-hidden="true"><span>7</span><span>×2</span></div>
       </section>
       <section className="lab">
         <p className="eyebrow">TOOLGLASS LAB / NOTEBOOK 001</p>

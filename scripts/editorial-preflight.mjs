@@ -110,8 +110,8 @@ assert(new Set(weeklyArchive).size === 4 && weeklyArchive.includes('spaghetti'),
 const archiveStart = home.indexOf('id="from-the-archive"');
 assert(home.indexOf('id="everybody-loves-resolve"') >= 0 && home.indexOf('id="everybody-loves-resolve"') < archiveStart, 'The comic no longer leads into the Archive');
 const radar = home.match(/<section[^>]*aria-labelledby="radar-pulse-heading"[^>]*>[\s\S]*?<\/section>/)?.[0];
-assert(radar?.includes('/reviews/atlas/') && radar.includes('/radar/'), 'Radar is missing its index or archive link');
-assert(home.includes('scope.nielsleenheer.com') && home.includes('id="oddware"'), 'Missing published Oddware feature');
+assert(radar?.includes('/radar/gpty') && radar.includes('/radar/sova') && radar.includes('/radar/archprint') && radar.includes('/radar/pad-local') && radar.includes('archive selections'), 'Radar is missing its index or archive link');
+assert(home.includes('sliderulemuseum.com/VirtualSR/Curta_Simulator.shtml') && home.includes('id="oddware"') && home.includes('A calculator with a crank.'), 'Missing published Oddware feature');
 assert(!home.includes('ADVERTISEMENT / EXAMPLE SPACE'), 'Unwanted sample ad is still present');
 console.log('Archive: all four selections held a full week, with no green-card duplicates; rendered homepage slots checked.');
 
