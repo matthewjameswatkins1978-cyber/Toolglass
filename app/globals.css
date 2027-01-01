@@ -2227,6 +2227,7 @@ footer > a:not(.footer-brand) {
 }
 .correspondence-margin-box > a { display: inline-block; margin-top: .6rem; font: .8rem/1.4 var(--sans); }
 .correspondence-margin-box .eyebrow { margin: 0 0 .65rem; }
+.correspondence-rail-start { display: none; }
 @media (min-width: 960px) {
   .magazine-article-grid.correspondence-grid {
     --correspondence-rail: clamp(210px, 22vw, 260px);
@@ -2238,7 +2239,20 @@ footer > a:not(.footer-brand) {
   /* Keep marginalia in the same reading order but let the floats clear
      each other. Negative outer margin places them on the right rail without
      narrowing the text column; their actual height participates in clearance. */
-  .correspondence-margin-anchor {
+  /* The leading plate/metadata shares this same float clearance context.
+     Narrow layouts retain the original single-column reading order. */
+  .correspondence-grid > aside, .correspondence-grid > .article-margin-figure {
+    display: none;
+  }
+  .correspondence-rail-start { display: block; font-size: 14px; }
+  .correspondence-rail-start .facts dd { margin: 6px 0 0; line-height: 1.6; overflow-wrap: anywhere; }
+  .correspondence-rail-start .article-margin-figure { margin: 0 0 24px; }
+  .article-with-side-art .correspondence-rail-start .editorial-art { margin-bottom: 24px; }
+  .article-with-side-art .correspondence-rail-start .editorial-art img { aspect-ratio: 1; object-fit: contain; }
+  .article-with-side-art .correspondence-rail-start .editorial-art figcaption { flex-direction: column; gap: .4rem; }
+  .article-with-side-art .correspondence-rail-start .editorial-art figcaption span:last-child { text-align: left; }
+  .welsh-speech-feature.article-with-side-art .correspondence-rail-start .editorial-art img { aspect-ratio: 960 / 530; }
+  .correspondence-rail-start, .correspondence-margin-anchor {
     float: right;
     clear: right;
     width: var(--correspondence-rail);

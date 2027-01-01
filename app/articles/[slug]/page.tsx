@@ -135,6 +135,50 @@ export default async function ArticlePage({
   const margin = isIntelligenceFeature ? null : articleMargin(article);
   const marginPlate = margin?.type === 'tortoise' ? <EditorialArt {...margin.art} priority /> :
     margin?.type === 'interactive' ? <ComputedPlate stats={extractStats(article)} /> : null;
+  const articleNotes = (
+    <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
+      {sideArt ? <EditorialArt {...sideArt} priority /> : null}
+      {isOpeningSatire ? <p><a href={sitePath('/art/technically-bollocks/machine-of-progress.turtle.js')} download>Get the Tortoise drawing programme ↗</a></p> : null}
+      {isToastSatire ? <p><a href={sitePath('/art/technically-bollocks/toast-002/bread-apparatus.turtle.js')} download>Get the toaster drawing programme ↗</a></p> : null}
+      {isCorrespondence ? (
+        <a className="correspondence-profile" href={sitePath('/articles/mark-tarver-and-the-art-of-thinking-otherwise/')}>
+          <img src={sitePath('/art/toolglass-mark-tarver.svg')} alt="" width="140" height="140" loading="lazy" />
+          <span>Read our Mark Tarver profile ↗</span>
+        </a>
+      ) : null}
+      {article.notes?.length !== 0 ? <>
+      <p className="eyebrow">
+        ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
+      </p>
+      <dl className="facts">
+        {(article.notes ?? [
+          ['Type', article.kicker],
+          ['Published', article.publishedDate],
+          ['Byline', article.byline],
+          ['Reading time', article.readingTime],
+        ]).map(([key, value]) => (
+          <div key={key}>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      </> : null}
+      {article.toolbox ? (
+        <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
+          <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
+          <dl>
+            {article.toolbox.map((item) => (
+              <div key={item.term}>
+                <dt>{item.term}</dt>
+                <dd>{item.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+    </aside>
+  );
   const introduction = (
     <div className="magazine-intro">
       {article.intro.map((paragraph) => (
@@ -215,6 +259,12 @@ export default async function ArticlePage({
 
       <div className={`article-grid magazine-article-grid${sideArt ? ' article-with-side-art' : ''}${isWelshSpeech ? ' welsh-speech-feature' : ''}${marginPlate ? ' article-with-margin-plate' : ''}${isIntelligenceFeature ? ' intelligence-grid' : ''}${hasMarginNotes ? ' correspondence-grid' : ''}`}>
         <article className="prose magazine-article">
+          {hasMarginNotes ? (
+            <div className="correspondence-rail-start">
+              {marginPlate ? <div className="article-margin-figure">{marginPlate}</div> : null}
+              {articleNotes}
+            </div>
+          ) : null}
           {portrait?.placement === 'opening' ? (
             <div className={portraitStyles.opening}>
               {introduction}
@@ -452,48 +502,7 @@ export default async function ArticlePage({
 
         {marginPlate ? <div className="article-margin-figure">{marginPlate}</div> : null}
 
-        <aside aria-label={sideArt ? 'Illustration and article notes' : 'Article notes'}>
-          {sideArt ? <EditorialArt {...sideArt} priority /> : null}
-          {isOpeningSatire ? <p><a href={sitePath('/art/technically-bollocks/machine-of-progress.turtle.js')} download>Get the Tortoise drawing programme ↗</a></p> : null}
-          {isToastSatire ? <p><a href={sitePath('/art/technically-bollocks/toast-002/bread-apparatus.turtle.js')} download>Get the toaster drawing programme ↗</a></p> : null}
-          {isCorrespondence ? (
-            <a className="correspondence-profile" href={sitePath('/articles/mark-tarver-and-the-art-of-thinking-otherwise/')}>
-              <img src={sitePath('/art/toolglass-mark-tarver.svg')} alt="" width="140" height="140" loading="lazy" />
-              <span>Read our Mark Tarver profile ↗</span>
-            </a>
-          ) : null}
-          {article.notes?.length !== 0 ? <>
-          <p className="eyebrow">
-            ARTICLE / {String(articles.findIndex((item) => item.slug === article.slug) + 1).padStart(3, '0')}
-          </p>
-          <dl className="facts">
-            {(article.notes ?? [
-              ['Type', article.kicker],
-              ['Published', article.publishedDate],
-              ['Byline', article.byline],
-              ['Reading time', article.readingTime],
-            ]).map(([key, value]) => (
-              <div key={key}>
-                <dt>{key}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          </> : null}
-          {article.toolbox ? (
-            <section className="toolbox-notes" aria-label={article.toolboxHeading ?? 'Toolbox'}>
-              <h2>{article.toolboxHeading ?? 'Joe’s toolbox, translated'}</h2>
-              <dl>
-                {article.toolbox.map((item) => (
-                  <div key={item.term}>
-                    <dt>{item.term}</dt>
-                    <dd>{item.description}</dd>
-                  </div>
-                ))}
-              </dl>
-            </section>
-          ) : null}
-        </aside>
+        {articleNotes}
       </div>
     </>
   );

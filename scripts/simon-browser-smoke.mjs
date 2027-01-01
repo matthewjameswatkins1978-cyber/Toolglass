@@ -135,8 +135,8 @@ try {
       const issues = await execute(`
         const article = document.querySelector('.magazine-article').getBoundingClientRect();
         const boxes = [...document.querySelectorAll('.correspondence-margin-box')].map(x=>x.getBoundingClientRect());
-        const otherRail = [...document.querySelectorAll('.magazine-article-grid > aside, .article-margin-figure')]
-          .flatMap(e=>[...e.children]).map(e=>e.getBoundingClientRect());
+        const otherRail = [...document.querySelectorAll('.magazine-article-grid > aside, .magazine-article-grid > .article-margin-figure, .correspondence-rail-start')]
+          .flatMap(e=>[...e.children]).filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect());
         const intersects=(r,s)=>r.left<s.right-1&&r.right>s.left+1&&r.top<s.bottom-1&&r.bottom>s.top+1;
         const issues=[];
         boxes.forEach((r,i)=>{
