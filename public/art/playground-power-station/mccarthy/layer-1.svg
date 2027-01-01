@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="320" viewBox="0 0 500 320">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Border and bust">
+<rect data-el="0" x="8" y="8" width="484" height="304" fill="none" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<circle data-el="1" cx="121" cy="137" r="104" fill="none" stroke="#bbb19c" stroke-width="1.5" opacity="1"/>
+<polygon data-el="2" points="20,269 31,228 80,202 97,190 148,190 164,205 204,225 224,269" fill="#c9c0ab" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="3" points="80,202 113,224 144,199 164,205 153,269 89,269" fill="#f4efdf" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="4" points="111,224 124,224 131,237 124,269 112,269 107,237" fill="#254d83" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="5" points="80,202 50,229 77,239 66,251 89,269 105,235" fill="#c9c0ab" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<polygon data-el="6" points="148,199 182,227 155,241 165,254 153,269 137,235" fill="#c9c0ab" stroke="#303232" stroke-width="1.5" opacity="1"/>
+</g>
+</svg>

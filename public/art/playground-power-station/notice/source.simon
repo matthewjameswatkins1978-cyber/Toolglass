@@ -1,0 +1,17 @@
+// @print
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn paper()->text {"#f4efdf"} fn ink()->text {"#303232"} fn blue()->text {"#254d83"}
+fn tick(i:num)->Mark{scene.line(150+i*27,61,150+i*27,246,"#c5bcaa",0.65)}
+fn row(i:num)->list<Mark>{
+ let v=if i<2 {12} else {if i==2 {6} else {2}}
+ let nm=if i==0 {"Google Cloud"} else {if i==1 {"AWS sunset"} else {if i==2 {"OpenAI API"} else {"Anthropic API"}}}
+ let t=if i==3 {"60 days"} else {if i==2 {"6 months"} else {"12 months"}}
+ let y=71+i*45
+ [scene.text(16,y+17,nm,ink(),15),scene.rect(150,y,27*v,24,blue(),"none"),scene.text(155,y+17,t,paper(),13)]
+}
+on render(e:{seed:num})->list<action>{[
+ print.paper(500,290,paper()),
+ print.layer("Scale",print.group(flatten([0..13 |> map(tick),[scene.rect(8,8,484,274,"none",ink()),scene.text(16,34,"TIME TO ADAPT",ink(),24),scene.text(150,52,"0",ink(),11),scene.text(299,52,"6 mo",ink(),11),scene.text(451,52,"12 mo",ink(),11)]]))),
+ print.layer("Written arrangements",print.group(flatten(0..4 |> map(row)))),
+ print.layer("Caveat",print.group([scene.line(16,254,484,254,ink(),1),scene.text(16,270,"Selected service policies; different scopes and exceptions.",ink(),12)]))
+]}

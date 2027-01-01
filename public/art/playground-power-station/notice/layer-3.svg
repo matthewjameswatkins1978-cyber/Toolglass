@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="290" viewBox="0 0 500 290">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Caveat">
+<line data-el="0" x1="16" y1="254" x2="484" y2="254" fill="none" stroke="#303232" stroke-width="1" opacity="1"/>
+<text data-el="1" x="16" y="270" font-size="12" font-family="serif" fill="#303232" opacity="1">Selected service policies; different scopes and exceptions.</text>
+</g>
+</svg>

@@ -1,0 +1,96 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Scale",
+      "marks": 18,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 7.25,
+        "y1": 7.25,
+        "x2": 492.75,
+        "y2": 282.75
+      },
+      "svgBytes": 2094
+    },
+    {
+      "name": "Written arrangements",
+      "marks": 12,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 16,
+        "y1": 71,
+        "x2": 474,
+        "y2": 230
+      },
+      "svgBytes": 1426
+    },
+    {
+      "name": "Caveat",
+      "marks": 2,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 15.5,
+        "y1": 253.5,
+        "x2": 484.5,
+        "y2": 272.4
+      },
+      "svgBytes": 303
+    }
+  ],
+  "functionsInclusive": {
+    "row": {
+      "fuel": 518,
+      "allocations": 40,
+      "calls": 4
+    },
+    "tick": {
+      "fuel": 481,
+      "allocations": 39,
+      "calls": 13
+    },
+    "ink": {
+      "fuel": 11,
+      "allocations": 0,
+      "calls": 11
+    },
+    "paper": {
+      "fuel": 5,
+      "allocations": 0,
+      "calls": 5
+    },
+    "blue": {
+      "fuel": 4,
+      "allocations": 0,
+      "calls": 4
+    }
+  },
+  "fuelUsed": 2716,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 187,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 2,
+  "actionCount": 4,
+  "marks": 32,
+  "points": 0,
+  "svgBytes": 3971,
+  "svgChars": 3971,
+  "bounds": {
+    "x1": 7.25,
+    "y1": 7.25,
+    "x2": 492.75,
+    "y2": 282.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

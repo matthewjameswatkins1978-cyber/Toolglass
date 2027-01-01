@@ -1,0 +1,216 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Plate and atmosphere",
+      "marks": 127,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 22.25,
+        "y1": 22.25,
+        "x2": 1177.75,
+        "y2": 767.75
+      },
+      "svgBytes": 15004
+    },
+    {
+      "name": "Distribution lines",
+      "marks": 15,
+      "points": 48,
+      "masked": false,
+      "bounds": {
+        "x1": 44,
+        "y1": 474.1,
+        "x2": 1156,
+        "y2": 594.9
+      },
+      "svgBytes": 1884
+    },
+    {
+      "name": "Chimneys",
+      "marks": 84,
+      "points": 16,
+      "masked": false,
+      "bounds": {
+        "x1": 304.25,
+        "y1": 99.25,
+        "x2": 961.75,
+        "y2": 419.75
+      },
+      "svgBytes": 10566
+    },
+    {
+      "name": "Masonry and roof",
+      "marks": 231,
+      "points": 12,
+      "masked": false,
+      "bounds": {
+        "x1": 364.25,
+        "y1": 225.55,
+        "x2": 918.75,
+        "y2": 484.75
+      },
+      "svgBytes": 27413
+    },
+    {
+      "name": "Machinery",
+      "marks": 100,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 394.25,
+        "y1": 310.25,
+        "x2": 811.75,
+        "y2": 481.75
+      },
+      "svgBytes": 11634
+    },
+    {
+      "name": "The small playground",
+      "marks": 68,
+      "points": 8,
+      "masked": false,
+      "bounds": {
+        "x1": 383.3,
+        "y1": 153.5,
+        "x2": 918.5,
+        "y2": 282.7
+      },
+      "svgBytes": 7976
+    },
+    {
+      "name": "The dependent town",
+      "marks": 266,
+      "points": 156,
+      "masked": false,
+      "bounds": {
+        "x1": 59.25,
+        "y1": 556.25,
+        "x2": 1143.75,
+        "y2": 710.4
+      },
+      "svgBytes": 32241
+    },
+    {
+      "name": "Letterpress",
+      "marks": 4,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 47,
+        "y1": 35,
+        "x2": 1027.6,
+        "y2": 757.4
+      },
+      "svgBytes": 570
+    }
+  ],
+  "functionsInclusive": {
+    "line": {
+      "fuel": 21315,
+      "allocations": 2205,
+      "calls": 735
+    },
+    "town": {
+      "fuel": 8577,
+      "allocations": 1011,
+      "calls": 12
+    },
+    "bricks": {
+      "fuel": 7728,
+      "allocations": 476,
+      "calls": 14
+    },
+    "house": {
+      "fuel": 4296,
+      "allocations": 546,
+      "calls": 6
+    },
+    "townhatch": {
+      "fuel": 4272,
+      "allocations": 192,
+      "calls": 48
+    },
+    "sky": {
+      "fuel": 4136,
+      "allocations": 282,
+      "calls": 94
+    },
+    "stackline": {
+      "fuel": 3348,
+      "allocations": 252,
+      "calls": 36
+    },
+    "dash": {
+      "fuel": 3124,
+      "allocations": 213,
+      "calls": 71
+    },
+    "poly": {
+      "fuel": 2972,
+      "allocations": 751,
+      "calls": 38
+    },
+    "workshop": {
+      "fuel": 2175,
+      "allocations": 255,
+      "calls": 3
+    },
+    "office": {
+      "fuel": 1935,
+      "allocations": 210,
+      "calls": 3
+    },
+    "sidehatch": {
+      "fuel": 1908,
+      "allocations": 108,
+      "calls": 36
+    },
+    "vent": {
+      "fuel": 1908,
+      "allocations": 156,
+      "calls": 12
+    },
+    "turbine": {
+      "fuel": 1804,
+      "allocations": 148,
+      "calls": 4
+    },
+    "fence": {
+      "fuel": 1804,
+      "allocations": 154,
+      "calls": 22
+    },
+    "roofhatch": {
+      "fuel": 1540,
+      "allocations": 105,
+      "calls": 35
+    }
+  },
+  "fuelUsed": 87653,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 5829,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 3,
+  "actionCount": 9,
+  "marks": 895,
+  "points": 240,
+  "svgBytes": 107443,
+  "svgChars": 107443,
+  "bounds": {
+    "x1": 22.25,
+    "y1": 22.25,
+    "x2": 1177.75,
+    "y2": 767.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

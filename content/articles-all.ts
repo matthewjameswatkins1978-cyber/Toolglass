@@ -1,3 +1,4 @@
+import { playgroundWorkplace } from "./when-the-playground-becomes-the-workplace";
 import { club27 } from "./club-27-straight-lines";
 import { fieldShape } from "./the-shape-that-wasnt-drawn";
 import { paintedRoom } from './the-room-that-painted-back';
@@ -261,6 +262,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  playgroundWorkplace,
   club27,
   fieldShape,
   paintedRoom,

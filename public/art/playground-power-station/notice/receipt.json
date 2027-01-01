@@ -1,0 +1,41 @@
+{
+  "format": "simon.plate/1",
+  "compilerVersion": "0.1.0-exp",
+  "semanticsVersion": "simon-sem/2",
+  "frameworks": {
+    "baby.graphics": "1",
+    "std.print": "1",
+    "std.clock": "1",
+    "cap.print": "1"
+  },
+  "compilerBuild": "sha256:17261d488c56a76d5c8888db31df92218771d2e13f60192dd06955686ec15fa2",
+  "event": "render",
+  "logical": [
+    500,
+    290
+  ],
+  "viewBox": [
+    0,
+    0,
+    500,
+    290
+  ],
+  "svgSize": [
+    500,
+    290
+  ],
+  "width": 500,
+  "height": 290,
+  "heavy": false,
+  "modules": [],
+  "sha256": {
+    "source.simon": "4ed2cee77c0f68adccace75df870cf6837b990c1ce10e1653abefb7e1373219c",
+    "parameters.json": "4de86816d991850508d0a1b51491baf2a3999388a7575901a310272d01d16c37",
+    "artwork.svg": "f018e0f47f1c46a961e810fcff5359696846bca9086ee0e2867aae712b885508",
+    "budget.json": "3642ae05dc51a8af0baad4b94cf161f5152402427cabcfde17d84ef7f7f7ec38",
+    "layer-1.svg": "f13a7a640ce7f328a1d1cbf39556f31bb4ac38983cfafdf38beb06d85740a98c",
+    "layer-2.svg": "474eef3a843f3af10c568579af012122a03cbd24e32444e663bd47588dccfd7f",
+    "layer-3.svg": "552b7c5f3982a8faebffb10038cbe20630609f59222484b8ab7597ad3c758dce",
+    "proof.html": "d908d67143cf87cd2d87750ccbd0754cf987bceb022d6b150b891ab8538d1b34"
+  }
+}

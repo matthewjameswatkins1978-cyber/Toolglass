@@ -1,0 +1,85 @@
+// @print
+// The Playground Power Station — original Toolglass engraving
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn paper()->text {"#f4efdf"}
+fn ink()->text {"#303232"}
+fn blue()->text {"#254d83"}
+fn rust()->text {"#a84a34"}
+fn light()->text {"#e7dfcc"}
+fn dark()->text {"#b5b0a1"}
+fn poly(p:list<num>,f:text,s:text)->Mark {scene.polygon(print.points(p),f,s)}
+fn line(x:num,y:num,a:num,b:num,c:text,w:num)->Mark {scene.line(x,y,a,b,c,w)}
+fn sky(i:num)->Mark {line(55,129+i*4,1145,129+i*4,"#e8dfcd",0.55)}
+fn floorline(i:num)->Mark {line(47,535+i*6,1153,535+i*6,"#ddd1bb",0.7)}
+fn wire(i:num)->Mark {
+ let x=94+i*91
+ scene.polyline(print.points([600,475,600,505+i%4*7,x,505+i%4*7,x,564+(i%3)*15]),blue(),1.8)
+}
+fn bricks(i:num)->list<Mark> {
+ let y=298+i*12
+ [line(370,y,808,y,"#9c998b",0.8),line(380+(i%2)*15,y,380+(i%2)*15,y+12,ink(),0.7),line(423+(i%2)*15,y,423+(i%2)*15,y+12,ink(),0.7),line(466+(i%2)*15,y,466+(i%2)*15,y+12,ink(),0.7),line(509+(i%2)*15,y,509+(i%2)*15,y+12,ink(),0.7),line(552+(i%2)*15,y,552+(i%2)*15,y+12,ink(),0.7),line(595+(i%2)*15,y,595+(i%2)*15,y+12,ink(),0.7),line(638+(i%2)*15,y,638+(i%2)*15,y+12,ink(),0.7),line(681+(i%2)*15,y,681+(i%2)*15,y+12,ink(),0.7),line(724+(i%2)*15,y,724+(i%2)*15,y+12,ink(),0.7),line(767+(i%2)*15,y,767+(i%2)*15,y+12,ink(),0.7)]
+}
+fn sidehatch(i:num)->Mark {line(811+i*3,278-i*1.45,811+i*3,467-i*1.45,ink(),0.6)}
+fn roofhatch(i:num)->Mark {line(371+i*12,278,481+i*12,226,"#aaa28a",0.9)}
+fn turbine(j:num)->list<Mark> {
+ let x=422+j*103
+ [scene.rect(x,342,80,105,paper(),ink()),scene.rect(x+4,346,72,96,"#d6d0bf",ink()),scene.circle(x+40,387,29,paper(),ink()),scene.circle(x+40,387,23,"none",blue()),scene.circle(x+40,387,7,blue(),ink()),line(x+9,427,x+71,427,ink(),1),line(x+9,432,x+71,432,ink(),1),line(x+9,437,x+71,437,ink(),1),line(x+40,358,x+40,365,blue(),2),line(x+40,409,x+40,416,blue(),2),line(x+11,387,x+18,387,blue(),2),line(x+62,387,x+69,387,blue(),2)]
+}
+fn vent(i:num)->list<Mark>{
+ let x=395+i*34
+ [scene.rect(x,311,24,17,"#7a796e",ink()),line(x+3,315,x+21,315,paper(),1),line(x+3,319,x+21,319,paper(),1),line(x+3,323,x+21,323,paper(),1)]
+}
+fn stack(i:num)->list<Mark>{
+ let x=305+i*610
+ [poly([x,419,x+46,419,x+34,110,x+12,110],light(),ink()),poly([x+30,110,x+34,110,x+46,419,x+34,419],dark(),ink()),scene.rect(x+7,100,32,12,ink(),ink()),scene.rect(x+3,200,41,7,dark(),ink()),scene.rect(x+2,241,43,7,dark(),ink()),scene.rect(x,284,46,7,dark(),ink())]
+}
+fn stackline(i:num)->list<Mark>{
+ let y=122+i*8 let d=(y-110)/309*12
+ [line(317-d,y,339+d,y,"#8b8779",0.75),line(927-d,y,949+d,y,"#8b8779",0.75)]
+}
+fn fence(i:num)->list<Mark>{
+ let x=384+i*18
+ [line(x,282,x,261,ink(),1.4),line(x,261,x+6,255,ink(),0.8)]
+}
+fn house(i:num)->list<Mark> {
+ let x=60+i*91 let y=588+(i%3)*15 let w=68 let h=37+(i%4)*7
+ [poly([x,y,x+34,y-24,x+w,y,x+w,y+h,x,y+h],paper(),ink()),
+ poly([x+w,y,x+w+14,y-7,x+w+14,y+h-7,x+w,y+h],dark(),ink()),
+ poly([x,y,x+34,y-24,x+48,y-31,x+w+14,y-7,x+w,y,x+34,y-24],light(),ink()),
+ scene.rect(x+10,y+7,13,14,blue(),ink()),scene.rect(x+42,y+7,13,14,blue(),ink()),scene.rect(x+29,y+h-23,13,23,"#b7b3a6",ink()),
+ line(x+16,y+7,x+16,y+21,paper(),1),line(x+48,y+7,x+48,y+21,paper(),1),
+ line(x+10,y+14,x+23,y+14,paper(),1),line(x+42,y+14,x+55,y+14,paper(),1),
+ scene.rect(x+10,y+h-6,12,2,ink(),"none"),scene.rect(x+46,y+h-6,12,2,ink(),"none")]
+}
+fn office(i:num)->list<Mark>{
+ let x=60+i*91 let y=588+(i%3)*15 let t=y-24
+ [scene.rect(x,t,68,78,light(),ink()),poly([x,t,x+14,t-7,x+82,t-7,x+68,t],paper(),ink()),poly([x+68,t,x+82,t-7,x+82,t+71,x+68,t+78],dark(),ink()),
+ scene.rect(x+5,t+11,58,13,blue(),ink()),scene.rect(x+5,t+31,58,13,blue(),ink()),scene.rect(x+5,t+51,58,13,blue(),ink()),
+ line(x+20,t+11,x+20,t+64,paper(),2),line(x+34,t+11,x+34,t+64,paper(),2),line(x+49,t+11,x+49,t+64,paper(),2),
+ scene.rect(x+26,t+66,17,12,ink(),ink()),line(x+70,t+2,x+70,t+76,ink(),0.8),line(x+73,t,x+73,t+74,ink(),0.8),line(x+76,t-2,x+76,t+72,ink(),0.8)]
+}
+fn workshop(i:num)->list<Mark>{
+ let x=60+i*91 let y=588+i%3*15
+ [poly([x,y,x+17,y-24,x+17,y,x+34,y-24,x+34,y,x+51,y-24,x+51,y,x+68,y-24,x+68,y+45,x,y+45],light(),ink()),
+ poly([x+68,y-24,x+82,y-31,x+82,y+38,x+68,y+45],dark(),ink()),
+ scene.rect(x+4,y+11,28,31,paper(),ink()),scene.rect(x+38,y+8,24,15,blue(),ink()),line(x+50,y+8,x+50,y+23,paper(),1),line(x+38,y+15,x+62,y+15,paper(),1),
+ line(x+5,y+18,x+31,y+18,ink(),0.8),line(x+5,y+25,x+31,y+25,ink(),0.8),line(x+5,y+32,x+31,y+32,ink(),0.8),
+ line(x+71,y-22,x+71,y+43,ink(),0.8),line(x+75,y-24,x+75,y+41,ink(),0.8),line(x+79,y-26,x+79,y+39,ink(),0.8)]
+}
+fn town(i:num)->list<Mark>{if i%4==0 {workshop(i)} else {if i%4==1 {office(i)} else {house(i)}}}
+fn townhatch(i:num)->list<Mark>{
+ let b=floor(i/4) let u=i%4 let x=60+b*91 let y=588+b%3*15
+ if b%4>=2 {[line(x+34+u*7,y-24+u*5,x+48+u*7,y-31+u*5,ink(),0.7),line(x+69+u*3,y-u*1.5,x+69+u*3,y+37+b%4*7-u*1.5,ink(),0.7)]} else {[]}
+}
+fn dash(i:num)->Mark {line(70+i*15,710,77+i*15,710,"#aaa28a",0.8)}
+on render(e:{seed:num})->list<action>{[
+ print.paper(1200,790,paper()),
+ print.layer("Plate and atmosphere",print.group(flatten([0..94 |> map(sky),0..29 |> map(floorline),[scene.rect(23,23,1154,744,"none",ink()),scene.line(45,105,1155,105,ink(),1),scene.line(45,735,1155,735,ink(),1),scene.circle(600,363,282,"none","#cabfa9")]]))),
+ print.layer("Distribution lines",print.group(flatten([0..12 |> map(wire),[line(45,531,1155,531,blue(),2),line(600,531,600,480,blue(),4),scene.circle(600,531,5,paper(),blue())]]))),
+ print.layer("Chimneys",print.group(flatten([flatten(0..2 |> map(stack)),flatten(0..36 |> map(stackline))]))),
+ print.layer("Masonry and roof",print.group(flatten([[poly([370,282,808,282,918,230,480,230],light(),ink()),poly([808,282,918,230,918,415,808,470],dark(),ink()),scene.rect(370,282,438,188,"#e6dfcc",ink())],0..35 |> map(roofhatch),flatten(0..14 |> map(bricks)),0..36 |> map(sidehatch),[scene.rect(365,277,449,11,ink(),ink()),scene.rect(365,468,449,16,ink(),ink()),poly([808,470,918,415,918,430,808,484],ink(),ink())]]))),
+ print.layer("Machinery",print.group(flatten([flatten(0..4 |> map(turbine)),flatten(0..12 |> map(vent)),[scene.rect(399,450,381,13,blue(),ink()),scene.rect(535,452,111,9,paper(),ink()),scene.text(553,460,"DISTRIBUTION",ink(),8),scene.circle(600,474,7,blue(),paper())]]))),
+ print.layer("The small playground",print.group(flatten([flatten(0..22 |> map(fence)),[line(384,261,762,261,ink(),1),line(480,230,918,230,ink(),1),line(520,235,543,156,rust(),4),line(543,156,568,235,rust(),4),line(640,235,617,156,rust(),4),line(617,156,592,235,rust(),4),line(543,156,617,156,rust(),5),line(563,157,563,211,rust(),2),line(580,157,580,211,rust(),2),scene.rect(560,211,23,6,rust(),rust()),line(596,157,596,209,rust(),2),line(613,157,613,209,rust(),2),scene.rect(593,209,23,6,rust(),rust()),line(671,231,671,179,rust(),3),line(691,231,691,179,rust(),3),line(671,182,691,182,rust(),2),line(671,193,691,193,rust(),2),line(671,204,691,204,rust(),2),line(671,215,691,215,rust(),2),scene.polyline(print.points([690,179,711,179,728,215,748,229,769,229]),rust(),4),poly([795,237,807,217,819,237],paper(),rust()),line(768,216,840,203,rust(),5),line(768,216,766,224,rust(),2),line(840,203,842,211,rust(),2)]]))),
+ print.layer("The dependent town",print.group(flatten([flatten(0..12 |> map(town)),flatten(0..48 |> map(townhatch)),0..71 |> map(dash)]))),
+ print.layer("Letterpress",print.group([scene.text(47,63,"THE PLAYGROUND POWER STATION",ink(),35),scene.text(48,91,"TOOLGLASS / INDUSTRIAL STUDIES / I",blue(),17),scene.text(47,754,"A small culture. A large responsibility.",ink(),17),scene.text(856,754,"ORIGINAL SIMON ENGRAVING",blue(),13)]))
+]}
