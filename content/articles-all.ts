@@ -1,3 +1,4 @@
+import { nameOnTape } from "./a-name-on-tape-less-one-accent";
 import { paintingThatBoots } from "./the-painting-that-boots";
 import { playgroundWorkplace } from "./when-the-playground-becomes-the-workplace";
 import { club27 } from "./club-27-straight-lines";
@@ -271,6 +272,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  nameOnTape,
   paintingThatBoots,
   playgroundWorkplace,
   club27,

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Two machine receipts">
+<rect data-el="0" x="39" y="109" width="400" height="144" fill="#eee6d3" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<rect data-el="1" x="461" y="109" width="400" height="144" fill="#e0e7e2" stroke="#284979" stroke-width="1.5" opacity="1"/>
+<text data-el="2" x="58" y="142" font-size="23" font-family="serif" fill="#303232" opacity="1">ACORN ARM2 / 1986</text>
+<text data-el="3" x="58" y="201" font-size="58" font-family="serif" fill="#303232" opacity="1">388</text>
+<text data-el="4" x="188" y="201" font-size="22" font-family="serif" fill="#303232" opacity="1">model cycles</text>
+<text data-el="5" x="58" y="233" font-size="23" font-family="serif" fill="#303232" opacity="1">Return value: 528</text>
+<text data-el="6" x="480" y="142" font-size="23" font-family="serif" fill="#284979" opacity="1">INTEL SKYLAKE / 2015</text>
+<text data-el="7" x="480" y="201" font-size="58" font-family="serif" fill="#284979" opacity="1">583</text>
+<text data-el="8" x="610" y="201" font-size="22" font-family="serif" fill="#303232" opacity="1">model cycles</text>
+<text data-el="9" x="480" y="233" font-size="21" font-family="serif" fill="#303232" opacity="1">Exit status: 0 (sum check)</text>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+{
+  "input": "Șapte Stele",
+  "embedded_text": "Sapte Stele",
+  "input_utf8_first_character": "c8 98",
+  "output_ascii_first_character": "53",
+  "tap_bytes": 127,
+  "header_bytes": 19,
+  "data_block_bytes": 104,
+  "program_bytes": 102,
+  "header_filename": "SAPTE STEL",
+  "autostart_line": 10,
+  "line_lengths": [
+    {
+      "line": 10,
+      "bytes": 29
+    },
+    {
+      "line": 20,
+      "bytes": 43
+    },
+    {
+      "line": 30,
+      "bytes": 18
+    }
+  ],
+  "xor_checksums": "both zero",
+  "wav": {
+    "channels": 1,
+    "rate_hz": 44100,
+    "bits": 16,
+    "frames": 423553,
+    "seconds": 9.60437641723356
+  },
+  "tap_sha256": "56025ca1599af8593653c8074cd51b5c020f45a7825e33f54a436f68f195500b",
+  "wav_sha256": "2bf4047ef3718a490675fb3e9ed4e64478d0d1ac45c6ef210962962c4148131d"
+}

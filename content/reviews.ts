@@ -52,6 +52,53 @@ export function reviewSources(review: Review) {
 
 export const reviews: Review[] = [
 {
+  slug: 'ooopsie', name: 'OoOpsie', category: 'Education / processor simulation',
+  headline: 'The Work the Processor Throws Away',
+  summary: 'Simulated Acorn ARM2 and Intel Skylake processors both add 32 numbers. OoOpsie lets us follow the work, including the instructions that never count.',
+  what: 'Matt Godbolt’s browser-based interactive processor pipeline simulator, with guided programs and a cycle-by-cycle timeline.',
+  replaces: 'Trying to infer the life of a processor instruction from a static diagram.',
+  notReplaces: 'A hardware benchmark, an exact microarchitecture model or a complete processor validation suite.',
+  audience: 'Curious programmers, students and anyone who remembers computers with rather fewer instructions in flight.',
+  platforms: 'Web browser; Chrome on Linux tested. The 3D view was unavailable in our browser (no WebGL/WebGPU); the timeline and text controls worked.',
+  licence: 'Public free-to-use web demonstration; no source-code licence verified.',
+  version: 'Live web edition, inspected 2 January 2027',
+  sources: [
+    { label: 'OoOpsie: Acorn ARM2 built-in sum-array', url: 'https://ooopsie.dev/#program=sum-array&core=arm2' },
+    { label: 'OoOpsie: end of the Skylake sum-array run', url: 'https://ooopsie.dev/#program=sum-array&cycle=582&core=skylake' },
+    { label: 'Matt Godbolt: introducing OoOpsie', url: 'https://xania.org/202701/introducing-ooopsie' },
+    { label: 'Original SIMON drawing source', url: '/art/ooopsie/source.simon' },
+    { label: 'SIMON render receipt', url: '/art/ooopsie/receipt.json' },
+  ],
+  catch: 'Different instruction sets, model assumptions and clock periods make raw simulated cycle counts unsuitable for comparing actual hardware speed.',
+  paragraphs: [],
+  nextTest: 'Compare an isolated dependency chain and an independent chain on the same calibrated model, then examine the author’s timing qualification.',
+  status: 'TESTED', evidenceStatus: 'HANDS-ON / BROWSER SIMULATION',
+  reviewedDate: '2 January 2027',
+  evidenceNote: 'Independently selected; stepped and scrubbed the two built-in sum-array programs on the public website. No account, paid service, custom compilation or real hardware.',
+  evidenceBoundary: 'Observed outputs and counters from the simulator only. ARM2 timing is explicitly approximate and unvalidated on actual hardware; Skylake uses some measured timings and estimated sizes. The whole program has not been independently benchmarked.',
+  art: { src: '/art/ooopsie/artwork.svg', alt: 'Two model receipts: Acorn ARM2 388 cycles and result 528; Skylake 583 cycles and exit status 0. Below, 137 cobalt instruction squares are retired and 46 rust squares are squashed in the Skylake simulation.', caption: 'Original SIMON plate of the observed model counters. Counts, not a hardware speed chart; each small square represents an instruction, not a cycle.', kind: 'TOOLGLASS / TEST EVIDENCE' },
+  intro: ['The Acorn Archimedes has a delightfully uncomplicated view of the next instruction. Fetch it, decode it, execute it. The interesting bit is what happens when it has to wait. In a modern processor, a rather different answer to that same problem is to find something else to do.'],
+  sections: [
+    { heading: 'An old acquaintance', paragraphs: [
+      'We opened OoOpsie’s built-in sum-array on the Acorn ARM2 model. The little strip shows fetch, decode and execute, with the instructions and register values alongside. We stepped from cycle 0 to 1, then moved the cycle slider to the end. The program reported 528, the sum of the integers from one to 32. The last cycle was numbered 387, which makes 388 cycles including cycle zero.',
+      'The application is quite frank about the limits of this model: its timing has not been checked on a real ARM2. It is an invitation to explore a processor, not to measure an Archimedes we do not have.'
+    ] },
+    { heading: 'Work that never happened', paragraphs: [
+      'We changed the core to Skylake and used the same named example. The instructions differ, and this one checks the sum before exiting. At the end it reported status 0. Its statistics showed 583 simulated cycles, 137 instructions retired, 46 squashed and two branches mispredicted. An instruction may be fetched and even executed before the processor knows that this path should never have been taken. To retire is to become part of the program’s committed results; squashed work does not get that privilege.',
+      'Curiously the newer model used more cycles for this little example. That is not a result about either machine’s speed. Different instruction sets, memory assumptions, clock periods and the additional check make the raw totals incomparable. The statistics do show the cache activity and mistaken predictions, precisely the sort of thing a simple instruction count hides.'
+    ] },
+    { heading: 'A window into the machine', paragraphs: [
+      'Godbolt explains that most of the out-of-order models check the results of instructions against a simpler interpreter when they retire. Timing is a harder question: the author reports tests on short instruction snippets, but not whole-program comparisons with hardware. That distinction between computing the right answer and accounting for the time it took is a useful lesson in itself.',
+      'The three-dimensional display could not run in our cloud browser, which lacked the graphics capability it requires. The timeline, program and statistics still worked. We would start with the old Acorn, then give ourselves a little more work to do with one of the newer cores. A processor has a story worth telling even when all it has done is add up 32 numbers.'
+    ] }
+  ],
+  receipt: [
+    {label:'ARM2 model',value:'388 cycles; returned 528'},
+    {label:'Skylake model',value:'583 cycles; exit 0; 137 retire, 46 squash, 2 mispredictions'},
+    {label:'Environment limit',value:'No 3D; timeline and statistics worked'}
+  ]
+},
+{
  slug:'vpype',name:'vpype',category:'Creative tools / pen plotting',
  headline:'The Pen That Takes the Scenic Route',
  summary:'The same six strokes, in a different order. A plotter’s pen can travel much less without drawing anything differently.',

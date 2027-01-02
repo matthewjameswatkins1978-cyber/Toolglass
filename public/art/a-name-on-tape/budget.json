@@ -1,0 +1,129 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Frame",
+      "marks": 4,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 8.25,
+        "y1": 8.25,
+        "x2": 611.75,
+        "y2": 431.75
+      },
+      "svgBytes": 486
+    },
+    {
+      "name": "Characters",
+      "marks": 8,
+      "points": 3,
+      "masked": false,
+      "bounds": {
+        "x1": 35,
+        "y1": 87.4,
+        "x2": 564.4,
+        "y2": 148
+      },
+      "svgBytes": 941
+    },
+    {
+      "name": "Cassette",
+      "marks": 159,
+      "points": 12,
+      "masked": false,
+      "bounds": {
+        "x1": 35.25,
+        "y1": 161.95,
+        "x2": 584.75,
+        "y2": 346.75
+      },
+      "svgBytes": 19316
+    },
+    {
+      "name": "Result",
+      "marks": 7,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 23.5,
+        "y1": 356.5,
+        "x2": 596.5,
+        "y2": 426
+      },
+      "svgBytes": 892
+    }
+  ],
+  "functionsInclusive": {
+    "teeth": {
+      "fuel": 3710,
+      "allocations": 245,
+      "calls": 35
+    },
+    "tick": {
+      "fuel": 1596,
+      "allocations": 114,
+      "calls": 38
+    },
+    "dots": {
+      "fuel": 1240,
+      "allocations": 93,
+      "calls": 31
+    },
+    "spool": {
+      "fuel": 238,
+      "allocations": 26,
+      "calls": 2
+    },
+    "poly": {
+      "fuel": 237,
+      "allocations": 60,
+      "calls": 3
+    },
+    "b": {
+      "fuel": 103,
+      "allocations": 0,
+      "calls": 103
+    },
+    "k": {
+      "fuel": 68,
+      "allocations": 0,
+      "calls": 68
+    },
+    "p": {
+      "fuel": 11,
+      "allocations": 0,
+      "calls": 11
+    },
+    "r": {
+      "fuel": 9,
+      "allocations": 0,
+      "calls": 9
+    }
+  },
+  "fuelUsed": 16208,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 1027,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 2,
+  "actionCount": 5,
+  "marks": 178,
+  "points": 15,
+  "svgBytes": 21784,
+  "svgChars": 21783,
+  "bounds": {
+    "x1": 8.25,
+    "y1": 8.25,
+    "x2": 611.75,
+    "y2": 431.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

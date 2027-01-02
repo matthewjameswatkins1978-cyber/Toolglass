@@ -1,0 +1,29 @@
+// @print
+// Observed values from OoOpsie's built-in sum-array program, 2 January 2027.
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn ink()->text {"#303232"}
+fn paper()->text {"#f4efdf"}
+fn blue()->text {"#284979"}
+fn rust()->text {"#a94d33"}
+fn ruling(i:num)->Mark {scene.line(26,94+i*10,874,94+i*10,"#e8deca",0.6)}
+fn kept(i:num)->Mark {scene.rect(54+(i%24)*24,348+floor(i/24)*23,17,15,blue(),"none")}
+fn discarded(i:num)->Mark {scene.rect(668+(i%8)*24,348+floor(i/8)*23,17,15,rust(),"none")}
+on render(e:{seed:num})->list<action>{[
+ print.paper(900,600,paper()),
+ print.layer("Ruled stock",print.group(flatten([0..43 |> map(ruling),[scene.rect(16,16,868,568,"none",ink()),scene.line(35,87,865,87,ink(),1),scene.line(35,275,865,275,ink(),1),scene.line(35,530,865,530,ink(),1)]]))),
+ print.layer("Two machine receipts",print.group([
+  scene.rect(39,109,400,144,"#eee6d3",ink()),scene.rect(461,109,400,144,"#e0e7e2",blue()),
+  scene.text(58,142,"ACORN ARM2 / 1986",ink(),23),scene.text(58,201,"388",ink(),58),scene.text(188,201,"model cycles",ink(),22),scene.text(58,233,"Return value: 528",ink(),23),
+  scene.text(480,142,"INTEL SKYLAKE / 2015",blue(),23),scene.text(480,201,"583",blue(),58),scene.text(610,201,"model cycles",ink(),22),scene.text(480,233,"Exit status: 0 (sum check)",ink(),21)
+ ])),
+ print.layer("Retirement and discard",print.group(flatten([0..137 |> map(kept),0..46 |> map(discarded),[
+  scene.text(54,310,"SKYLAKE MODEL: 137 RETIRED",blue(),25),
+  scene.text(668,310,"46 SQUASHED",rust(),24),
+  scene.text(54,334,"One square = one instruction",ink(),19),
+  scene.text(668,334,"Discarded work",ink(),19)
+ ]]))),
+ print.layer("Letterpress",print.group([
+  scene.text(36,52,"ONE SUM / TWO MACHINES",ink(),35),scene.text(36,76,"TOOLGLASS / OoOpsie / BUILT-IN SUM-ARRAY",blue(),18),
+  scene.text(36,558,"Simulator observations, not a hardware speed comparison.",rust(),22)
+ ]))
+]}
