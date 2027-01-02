@@ -1,0 +1,119 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Ruled stock",
+      "marks": 47,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 15.25,
+        "y1": 15.25,
+        "x2": 884.75,
+        "y2": 584.75
+      },
+      "svgBytes": 5469
+    },
+    {
+      "name": "Two machine receipts",
+      "marks": 10,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 38.25,
+        "y1": 108.25,
+        "x2": 861.75,
+        "y2": 253.75
+      },
+      "svgBytes": 1228
+    },
+    {
+      "name": "Retirement and discard",
+      "marks": 187,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 54,
+        "y1": 290,
+        "x2": 853,
+        "y2": 478
+      },
+      "svgBytes": 22566
+    },
+    {
+      "name": "Letterpress",
+      "marks": 3,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 36,
+        "y1": 24,
+        "x2": 713.6,
+        "y2": 562.4
+      },
+      "svgBytes": 458
+    }
+  ],
+  "functionsInclusive": {
+    "kept": {
+      "fuel": 5891,
+      "allocations": 411,
+      "calls": 137
+    },
+    "discarded": {
+      "fuel": 1978,
+      "allocations": 138,
+      "calls": 46
+    },
+    "ruling": {
+      "fuel": 1591,
+      "allocations": 129,
+      "calls": 43
+    },
+    "blue": {
+      "fuel": 142,
+      "allocations": 0,
+      "calls": 142
+    },
+    "rust": {
+      "fuel": 48,
+      "allocations": 0,
+      "calls": 48
+    },
+    "ink": {
+      "fuel": 14,
+      "allocations": 0,
+      "calls": 14
+    },
+    "paper": {
+      "fuel": 1,
+      "allocations": 0,
+      "calls": 1
+    }
+  },
+  "fuelUsed": 21474,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 1267,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 2,
+  "actionCount": 5,
+  "marks": 247,
+  "points": 0,
+  "svgBytes": 29870,
+  "svgChars": 29870,
+  "bounds": {
+    "x1": 15.25,
+    "y1": 15.25,
+    "x2": 884.75,
+    "y2": 584.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

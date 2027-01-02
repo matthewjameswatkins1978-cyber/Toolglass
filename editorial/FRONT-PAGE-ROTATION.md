@@ -12,15 +12,15 @@ This is the editorial desk's index of **what is displayed**, not the article pub
 | Class A cover | When the Playground Becomes the Workplace | 1 Jan | 1 | 8 Jan |
 | Class A lead 1 | Nobody’s Keeping Time (previously cover) | ~28 Dec | 5 | 4 Jan |
 | Class A lead 2 (A−, third main feature) | The Anvil | ~1 Jan | 1 | 8 Jan |
-| Software Finds 1 | Sprang Designer — A drafting board for threads that cross themselves | 2 Jan | 0 | Daily shelf |
+| Software Finds 1 | OoOpsie — The Work the Processor Throws Away | 2 Jan | 0 | Daily shelf |
 | Software Finds 2 | IFMapper — A map for a room made of words | 2 Jan | 0 | Daily shelf |
 | Software Finds 3 | Ossuary — A filing cabinet that remembers what you used to think | 2 Jan | 0 | Daily shelf |
 | Three of the Best 1 | Got Papers? | 1 Jan | 1 | 8 Jan |
 | Three of the Best 2 | The Secret Life of Machines | 1 Jan | 1 | 8 Jan |
 | Three of the Best 3 | The Computer Arts Society | 1 Jan | 1 | 8 Jan |
-| Class B card 1 | The Painting That Boots | 2 Jan | 0 | 9 Jan |
-| Class B card 2 | Club 27: Straight Lines | 1 Jan | 1 | 8 Jan |
-| Class B card 3 | The Shape That Wasn't Drawn | ~31 Dec | 2 | 7 Jan |
+| Class B card 1 | A Name on Tape, Less One Accent | 2 Jan | 0 | 9 Jan |
+| Class B card 2 | The Painting That Boots | 2 Jan | 0 | 9 Jan |
+| Class B card 3 | Club 27: Straight Lines | 1 Jan | 1 | 8 Jan |
 | Editors' card 4 | Judy Malloy and the Novel With No Front Door | 1 Jan | 1 | Daily rotation |
 | Editors' card 5 | When the Tool Becomes the Teacher | 1 Jan | 1 | Daily rotation |
 | Editors' card 6 | When AI Work Needs a Place to Live | 1 Jan | 1 | Daily rotation |
@@ -63,3 +63,5 @@ Masthead/wordmark, tagline, nav, issue strapline, footer, Readers' Corner/invita
 - 1 Jan late edition: Matthew explicitly selected The Anvil as the third principal feature (second A−), following Playground and Nobody’s Keeping Time. Promote with original SIMON art, displace The Ghost in the Drum Machine (no longer on front; canonical article remains), replace only the vacated lower card with When AI Work Needs a Place to Live, and preserve Anvil’s original exposure date. The third-slot override ends at the 8 Jan edition or earlier by editorial decision; ordinary ranking need not dictate a direct desk decision.
 
 - 2 Jan morning: The Painting That Boots (Class B) enters the body. Main feature and both A− leads remain exactly as requested. Date-driven independent Finds, Field Notebook and fallback cards change; preserve continuous dates of moved Club 27, Shape, Judy Malloy, Teacher and AI Work. The Room That Painted Back and January 1 fallback cards leave the homepage without deletion. The first Workbench refresh remains due 5 Jan.
+
+- 2 Jan evening: A Name on Tape, Less One Accent and OoOpsie added; main three unchanged. Painting and Club 27 move without resetting exposure, Shape and Sprang leave the front page (canonical routes remain). The third independent Find this week is OoOpsie.

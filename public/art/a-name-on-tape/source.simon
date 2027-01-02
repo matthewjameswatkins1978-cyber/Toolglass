@@ -1,0 +1,28 @@
+// @print
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn p()->text {"#f3eedf"} fn k()->text {"#303232"} fn b()->text {"#254d83"} fn r()->text {"#a35c41"}
+fn poly(v:list<num>,f:text,s:text)->Mark {scene.polygon(print.points(v),f,s)}
+fn teeth(i:num)->list<Mark>{
+ let a=i*6.283185/36
+ [scene.line(183+31*cos(a),225+31*sin(a),183+41*cos(a),225+41*sin(a),b(),0.9),
+ scene.line(437+31*cos(a),225+31*sin(a),437+41*cos(a),225+41*sin(a),b(),0.9)]
+}
+fn spool(x:num)->list<Mark>{[scene.circle(x,225,61,"#e6dac6",k()),scene.circle(x,225,50,"none",k()),scene.circle(x,225,31,p(),b()),scene.circle(x,225,11,p(),k())]}
+fn tick(i:num)->Mark {let x=100+i*9 scene.line(x,333,x,if i%5==0 {344} else {339},k(),0.7)}
+fn dots(i:num)->Mark{scene.circle(105+i*13,291,2.2,if i%5==0 {r()} else {b()},"none")}
+on render(e:{seed:num})->list<action>{[
+ print.paper(620,440,p()),
+ print.layer("Frame",print.group([scene.rect(9,9,602,422,"none",k()),scene.line(23,60,597,60,k(),1),scene.text(24,43,"A NAME ON TAPE",b(),24),scene.text(452,42,"HC-85 / 1985",k(),12)])),
+ print.layer("Characters",print.group([scene.text(35,97,"INPUT / UTF-8",k(),12),scene.text(35,127,"Șapte Stele",b(),28),scene.text(395,97,"TAPE / ASCII",k(),12),scene.text(395,127,"Sapte Stele",r(),28),scene.line(223,117,379,117,k(),1.3),poly([379,117,368,111,368,123],k(),k()),scene.text(37,145,"C8 98",b(),15),scene.text(397,145,"53",r(),15)])),
+ print.layer("Cassette",print.group(flatten([
+ [poly([56,174,564,174,584,190,584,323,564,346,56,346,36,323,36,190], "#d5ccb8",k()),
+ scene.rect(81,187,458,91,p(),k()),scene.rect(258,207,104,36,b(),k()),
+ scene.circle(61,198,7,p(),k()),scene.circle(559,198,7,p(),k()),
+ scene.circle(61,323,7,p(),k()),scene.circle(559,323,7,p(),k()),
+ scene.line(183,163,437,163,k(),2.1),scene.line(183,286,437,286,k(),2.1),
+ poly([183,286,437,286,483,332,137,332],"#efe5d1",k()),
+ scene.rect(228,299,164,18,b(),k()),scene.text(250,312,"SAPTE STEL",p(),14)],
+ spool(183),spool(437),flatten(0..35 |> map(teeth)),0..38 |> map(tick),0..31 |> map(dots)
+ ]))),
+ print.layer("Result",print.group([scene.line(24,357,596,357,k(),1),scene.text(28,379,"127 B / TAP CONTAINER",k(),14),scene.text(28,398,"102 B BASIC PROGRAM",b(),14),scene.text(400,379,"9.604 s / WAV",k(),14),scene.text(400,398,"44.1 kHz MONO",b(),14),scene.line(24,409,596,409,k(),0.7),scene.text(24,424,"Original SIMON illustration / not an HC-85 photograph",k(),10)]))
+ ]}

@@ -81,7 +81,7 @@ const plates = [
 // Small, varied shelves. A build shows one whole shelf, not a per-visit shuffle.
 const findShelves = [
   [['pdfimages', 'magnifier'], ['difftastic', 'branch'], ['pdfposter', 'floppy']],
-  [['sprang-designer', 'tape'], ['ifmapper', 'branch'], ['ossuary', 'folder']],
+  [['ooopsie', 'cursor'], ['ifmapper', 'branch'], ['ossuary', 'folder']],
   [['sonic-visualiser', 'tape'], ['kurvengefahr', 'cursor'], ['waveflow', 'tape']],
 ] as const;
 
