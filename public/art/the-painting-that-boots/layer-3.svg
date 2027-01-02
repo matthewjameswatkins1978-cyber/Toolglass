@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+<rect width="100%" height="100%" fill="#f4efdf"/>
+<g data-layer="Two file inventories">
+<rect data-el="0" x="43" y="351" width="296" height="38" fill="#e7ddc7" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<rect data-el="1" x="43" y="389" width="296" height="92" fill="#d7e3df" stroke="#284979" stroke-width="1.5" opacity="1"/>
+<rect data-el="2" x="43" y="481" width="296" height="38" fill="#e7ddc7" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<rect data-el="3" x="381" y="351" width="296" height="38" fill="#e7ddc7" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<rect data-el="4" x="381" y="389" width="296" height="56" fill="#ead2c2" stroke="#a94d33" stroke-width="1.5" opacity="1"/>
+<rect data-el="5" x="381" y="445" width="296" height="92" fill="#d7e3df" stroke="#284979" stroke-width="1.5" opacity="1"/>
+<rect data-el="6" x="381" y="537" width="296" height="24" fill="#e7ddc7" stroke="#303232" stroke-width="1.5" opacity="1"/>
+<line data-el="7" x1="339" y1="435" x2="359" y2="435" fill="none" stroke="#284979" stroke-width="1.5" opacity="1"/>
+<line data-el="8" x1="359" y1="435" x2="359" y2="490" fill="none" stroke="#284979" stroke-width="1.5" opacity="1"/>
+<line data-el="9" x1="359" y1="490" x2="381" y2="490" fill="none" stroke="#284979" stroke-width="1.5" opacity="1"/>
+</g>
+</svg>

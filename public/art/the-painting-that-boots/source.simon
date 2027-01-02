@@ -1,0 +1,28 @@
+// @print
+// Two ordinary PNG files, the same 32 RGB pixels, one extra description.
+type Mark={shape:text,x:num,y:num,x1:num,y1:num,x2:num,y2:num,cx:num,cy:num,r:num,width:num,height:num,strokeWidth:num,size:num,opacity:num,fill:text,stroke:text,content:text,transform:text,points:list<{x:num,y:num}>}
+fn ink()->text {"#303232"}
+fn paper()->text {"#f4efdf"}
+fn blue()->text {"#284979"}
+fn rust()->text {"#a94d33"}
+fn colour(i:num)->text {let x=i%8 let y=floor(i/8) if y==2 {"#ffffff"} else {if y==3 {if x<2 {"#000000"} else {if x==3 || x==4 {"#ff0000"} else {if x>5 {"#0000ff"} else {"#ffffff"}}}} else {if x<3 {"#ff0000"} else {if x<5 {"#ffff00"} else {if x==5 {"#ffffff"} else {"#0000ff"}}}}}}
+fn leftPixel(i:num)->Mark {scene.rect(43+(i%8)*37,126+floor(i/8)*37,37,37,colour(i),"#303232")}
+fn rightPixel(i:num)->Mark {scene.rect(381+(i%8)*37,126+floor(i/8)*37,37,37,colour(i),"#303232")}
+fn ruled(i:num)->Mark {scene.line(40,314+i*8,680,314+i*8,"#e8deca",0.6)}
+fn tick(i:num)->Mark {scene.line(51+i*35,630,51+i*35,640,"#aba89b",0.8)}
+on render(e:{seed:num})->list<action>{[
+ print.paper(720,720,paper()),
+ print.layer("Grid and register",print.group(flatten([0..34 |> map(ruled),0..18 |> map(tick),[scene.rect(22,22,676,676,"none",ink()),scene.line(39,94,681,94,ink(),1),scene.line(39,569,681,569,ink(),1)]]))),
+ print.layer("Identical pixels",print.group(flatten([0..32 |> map(leftPixel),0..32 |> map(rightPixel)]))),
+ print.layer("Two file inventories",print.group([
+  scene.rect(43,351,296,38,"#e7ddc7",ink()),scene.rect(43,389,296,92,"#d7e3df",blue()),scene.rect(43,481,296,38,"#e7ddc7",ink()),
+  scene.rect(381,351,296,38,"#e7ddc7",ink()),scene.rect(381,389,296,56,"#ead2c2",rust()),scene.rect(381,445,296,92,"#d7e3df",blue()),scene.rect(381,537,296,24,"#e7ddc7",ink()),
+  scene.line(339,435,359,435,blue(),1.5),scene.line(359,435,359,490,blue(),1.5),scene.line(359,490,381,490,blue(),1.5)])),
+ print.layer("Letterpress",print.group([
+  scene.text(40,59,"THE SAME PICTURE",ink(),32),scene.text(40,83,"TOOLGLASS / FILE SPECIMENS / PNG",blue(),15),
+  scene.text(43,114,"SPECIMEN A",ink(),17),scene.text(381,114,"SPECIMEN B",ink(),17),
+  scene.text(43,309,"97 bytes",ink(),28),scene.text(381,309,"166 bytes",ink(),28),
+  scene.text(55,376,"IHDR — dimensions",ink(),17),scene.text(55,442,"IDAT — image data",blue(),19),scene.text(55,505,"IEND",ink(),17),
+  scene.text(393,376,"IHDR — dimensions",ink(),17),scene.text(393,422,"tEXt — description",rust(),19),scene.text(393,495,"IDAT — image data",blue(),19),scene.text(393,555,"IEND",ink(),16),
+  scene.text(43,606,"32 pixels. Identical image data.",ink(),25),scene.text(43,661,"69 additional bytes, no change to the picture.",rust(),20),scene.text(43,682,"Chunk blocks are schematic, not byte scale.",ink(),15)]))
+]}
