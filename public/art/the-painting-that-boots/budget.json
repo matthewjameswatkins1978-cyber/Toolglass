@@ -1,0 +1,129 @@
+{
+  "mode": "normal",
+  "limits": {
+    "marks": 3500,
+    "fuel": 1500000,
+    "allocations": 80000,
+    "actions": 33,
+    "svgChars": 1300000,
+    "payloadBytes": 2000000
+  },
+  "layers": [
+    {
+      "name": "Grid and register",
+      "marks": 55,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 21.25,
+        "y1": 21.25,
+        "x2": 698.75,
+        "y2": 698.75
+      },
+      "svgBytes": 6421
+    },
+    {
+      "name": "Identical pixels",
+      "marks": 64,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 42.25,
+        "y1": 125.25,
+        "x2": 677.75,
+        "y2": 274.75
+      },
+      "svgBytes": 7892
+    },
+    {
+      "name": "Two file inventories",
+      "marks": 10,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 42.25,
+        "y1": 350.25,
+        "x2": 677.75,
+        "y2": 561.75
+      },
+      "svgBytes": 1248
+    },
+    {
+      "name": "Letterpress",
+      "marks": 16,
+      "points": 0,
+      "masked": false,
+      "bounds": {
+        "x1": 40,
+        "y1": 33.4,
+        "x2": 581.1,
+        "y2": 685
+      },
+      "svgBytes": 2001
+    }
+  ],
+  "functionsInclusive": {
+    "leftPixel": {
+      "fuel": 2150,
+      "allocations": 96,
+      "calls": 32
+    },
+    "rightPixel": {
+      "fuel": 2150,
+      "allocations": 96,
+      "calls": 32
+    },
+    "colour": {
+      "fuel": 1548,
+      "allocations": 0,
+      "calls": 64
+    },
+    "ruled": {
+      "fuel": 1258,
+      "allocations": 102,
+      "calls": 34
+    },
+    "tick": {
+      "fuel": 666,
+      "allocations": 54,
+      "calls": 18
+    },
+    "ink": {
+      "fuel": 18,
+      "allocations": 0,
+      "calls": 18
+    },
+    "blue": {
+      "fuel": 8,
+      "allocations": 0,
+      "calls": 8
+    },
+    "rust": {
+      "fuel": 3,
+      "allocations": 0,
+      "calls": 3
+    },
+    "paper": {
+      "fuel": 1,
+      "allocations": 0,
+      "calls": 1
+    }
+  },
+  "fuelUsed": 13759,
+  "fuelLimit": 1500000,
+  "allocationsUsed": 758,
+  "allocationsLimit": 80000,
+  "maxCallDepthReached": 2,
+  "actionCount": 5,
+  "marks": 145,
+  "points": 0,
+  "svgBytes": 17711,
+  "svgChars": 17701,
+  "bounds": {
+    "x1": 21.25,
+    "y1": 21.25,
+    "x2": 698.75,
+    "y2": 698.75
+  },
+  "boundsMethod": "Transformed element boxes including half stroke, before clipping. Text extents estimated."
+}

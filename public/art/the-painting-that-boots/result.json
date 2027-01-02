@@ -1,0 +1,55 @@
+[
+  {
+    "name": "plain.png",
+    "bytes": 97,
+    "sha256": "9080876e3aafe5a8c38ad5f543b004dc2c3447df514ef7a7702e5c68d8a00231",
+    "pixel_sha256": "18100789355d28f3faa37dfacb09937242da8dccffa2c8125a8fb27c7e84f294",
+    "description": null,
+    "chunks": [
+      [
+        "IHDR",
+        13,
+        "379fbae2bb77cfc7613415beafc61063796c8d309dafdcaa1e80a309db7e7f24"
+      ],
+      [
+        "IDAT",
+        40,
+        "fb3bb9aa2fe57a64d4cb00f29d257e557d0672676d8be58e6596e722c2a263e2"
+      ],
+      [
+        "IEND",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    ]
+  },
+  {
+    "name": "described.png",
+    "bytes": 166,
+    "sha256": "07c120fff21e05b651366381aa79bc41b5e7c2e362255e3720096cffaddfa5cd",
+    "pixel_sha256": "18100789355d28f3faa37dfacb09937242da8dccffa2c8125a8fb27c7e84f294",
+    "description": "A small picture with an ordinary description.",
+    "chunks": [
+      [
+        "IHDR",
+        13,
+        "379fbae2bb77cfc7613415beafc61063796c8d309dafdcaa1e80a309db7e7f24"
+      ],
+      [
+        "tEXt",
+        57,
+        "229b1c73f431429f402cf00f16ed00acc7155aa0ea7edaed5d0aa0cf0156a10c"
+      ],
+      [
+        "IDAT",
+        40,
+        "fb3bb9aa2fe57a64d4cb00f29d257e557d0672676d8be58e6596e722c2a263e2"
+      ],
+      [
+        "IEND",
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    ]
+  }
+]

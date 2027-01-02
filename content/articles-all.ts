@@ -1,3 +1,4 @@
+import { paintingThatBoots } from "./the-painting-that-boots";
 import { playgroundWorkplace } from "./when-the-playground-becomes-the-workplace";
 import { club27 } from "./club-27-straight-lines";
 import { fieldShape } from "./the-shape-that-wasnt-drawn";
@@ -270,6 +271,7 @@ export const anvilArticle: MagazineArticle = {
 };
 
 export const articles: MagazineArticle[] = [
+  paintingThatBoots,
   playgroundWorkplace,
   club27,
   fieldShape,
